@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "notes": "Deductive grouping of the 20 categories (config/categories.json) into 8 macro-categories, following the major-topic logic of the Comparative Agendas Project (policy area of the issue, not the actor). Every category belongs to exactly one macro-category (checked when loaded). name_short is the label used in the manuscript's tables and figures. Validated against the data by the macro_validation analysis (Table S5).",
+  "macro_categories": [
+    {
+      "id": "POLITICS",
+      "name_ro": "Politică și guvernare",
+      "name_en": "Politics and governance",
+      "name_short": "Politics and governance",
+      "definition": "Who holds and contests power and how it is exercised: the executive, parties and elections, Parliament and legislation.",
+      "categories": [
+        "GUVERNARE",
+        "POLITICA_ALEGERI",
+        "PARLAMENT_LEGISLATIE"
+      ]
+    },
+    {
+      "id": "JUSTICE_ORDER",
+      "name_ro": "Justiție și ordine publică",
+      "name_en": "Justice and public order",
+      "name_short": "Justice and public order",
+      "definition": "Law enforcement in the broad sense: courts, prosecutors and corruption cases, police, crime, accidents and emergency services.",
+      "categories": [
+        "JUSTITIE_CORUPTIE",
+        "ORDINE_PUBLICA"
+      ]
+    },
+    {
+      "id": "ECONOMY",
+      "name_ro": "Economie, finanțe publice și infrastructură",
+      "name_en": "Economy, public finance and infrastructure",
+      "name_short": "Economy, public finance, infrastructure",
+      "definition": "Material conditions and their management: the economy, taxes and the budget, energy and environment, infrastructure and transport.",
+      "categories": [
+        "ECONOMIE",
+        "FISCAL_BUGET",
+        "ENERGIE_MEDIU",
+        "INFRASTRUCTURA"
+      ]
+    },
+    {
+      "id": "GEOPOLITICS",
+      "name_ro": "Geopolitică și securitate",
+      "name_en": "Geopolitics and security",
+      "name_short": "Geopolitics and security",
+      "definition": "Romania among states: foreign relations and the EU, defence and national security, Russia and the war in Ukraine.",
+      "categories": [
+        "RELATII_EXTERNE_UE",
+        "APARARE_SECURITATE",
+        "RUSIA_UCRAINA"
+      ]
+    },
+    {
+      "id": "SOCIAL",
+      "name_ro": "Societate și servicii publice",
+      "name_en": "Society and public services",
+      "name_short": "Society and public services",
+      "definition": "Living conditions and the services citizens use: health, education, social groups, migration and protest.",
+      "categories": [
+        "SANATATE",
+        "EDUCATIE",
+        "SOCIETATE"
+      ]
+    },
+    {
+      "id": "IDENTITY_VALUES",
+      "name_ro": "Identitate, suveranitate și valori",
+      "name_en": "Identity, sovereignty and values",
+      "name_short": "Identity, sovereignty, values",
+      "definition": "Symbolic and moral claims: national sovereignty and identity, religion, family and 'traditional values' debates.",
+      "categories": [
+        "SUVERANITATE_IDENTITATE",
+        "RELIGIE_VALORI"
+      ]
+    },
+    {
+      "id": "INFORMATION_SCIENCE",
+      "name_ro": "Informare, media și știință",
+      "name_en": "Information, media and science",
+      "name_short": "Information, media, science",
+      "definition": "The knowledge and information space: media, platforms and disinformation, science, research and technology.",
+      "categories": [
+        "MEDIA_INFORMARE",
+        "STIINTA_TEHNOLOGIE"
+      ]
+    },
+    {
+      "id": "OTHER",
+      "name_ro": "Altele",
+      "name_en": "Other",
+      "name_short": "Other",
+      "definition": "Aspects outside public affairs: sport, culture, entertainment, celebrities, lifestyle, weather.",
+      "categories": [
+        "ALTELE"
+      ]
+    }
+  ]
+}

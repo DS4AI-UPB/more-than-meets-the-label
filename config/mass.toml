@@ -1,0 +1,13 @@
+[paths]
+raw = "data/mass/raw"
+data = "data/mass"
+cleaning = "data/mass/cleaning"
+annotations = "data/mass/annotations"
+results = "results/mass"
+
+[annotation]
+per_outlet = 5000
+outlets = ["@stratum=mass", "@stratum=late"]
+
+[sample]
+exclude = []

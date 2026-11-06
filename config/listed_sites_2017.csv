@@ -1,0 +1,71 @@
+rank_in_list,domain,status,reason
+1,fluierul.ro,crawled: no articles,the domain no longer loads (September 2026)
+2,vremuritulburi.com,crawled: no articles,"site loads but published nothing in 2026 (sitemap: 1,001 URLs, none from 2026); dormant (scraper: docs/CRAWL_DIAGNOSIS.md)"
+3,nedreptate.net,not crawled: offline,the domain name does not resolve (October 2026)
+4,expunere.com,not crawled: parked,parked domain page with no content (October 2026)
+5,descrieri.ro,not crawled: parked,"parked domain page ('domain owner here', October 2026)"
+6,cunoastelumea.ro,collected,non-news domain: excluded a priori from the analyses
+7,activenews.ro,collected,in the analytic sample
+8,aflasitu.ro,not crawled: not news,re-registered: an empty WordPress install with only 'Hello world!' (November 2025) (October 2026)
+9,infoalert.ro,not crawled: offline,"hosting account suspended ('Account Suspended' page, October 2026)"
+10,cyd.ro,crawled: no articles,"dormant since December 2023; the 11 listing URLs dated 2026 were false positives, all rejected as not 2026 (docs/CRAWL_DIAGNOSIS.md)"
+11,efemeride.ro,crawled: no articles,parked domain ('Contact the domain owner') on 29 September 2026 (docs/CRAWL_DIAGNOSIS.md)
+12,nationalisti.ro,not crawled: offline,the domain name does not resolve (October 2026)
+13,nasul.ro,crawled: no articles,domain for sale ('nasul.ro este de vânzare!') on 29 September 2026 (docs/CRAWL_DIAGNOSIS.md)
+14,nuv.ro,crawled: no articles,"the domain name no longer resolves (ERR_NAME_NOT_RESOLVED, 29 September 2026)"
+15,social-media-romania.eu,not crawled: offline,the domain name does not resolve (October 2026)
+16,searchnewsglobal.wordpress.com,not crawled: dormant,blog online but its newest post is from April 2016 (October 2026)
+17,lovendal.ro,collected,in the analytic sample
+18,ziaristionline.ro,crawled: no articles,"site loads but published nothing in 2026 (wp-sitemap: 5,357 URLs, none from 2026); dormant (docs/CRAWL_DIAGNOSIS.md)"
+19,yno.ro,not crawled: not news,"fashion and diet blog, newest post December 2023: neither news nor active in 2026 (October 2026)"
+20,caplimpede.ro,not crawled: offline,no site: the server answers only 'webserver is functioning normally' (October 2026)
+21,secretele.com,collected,in the analytic sample
+22,napocanews.ro,collected,in the analytic sample
+23,stirinefiltrate.ro,crawled: no articles,"the domain name no longer resolves (ERR_NAME_NOT_RESOLVED, 29 September 2026)"
+24,dzr.org.ro,not crawled: not news,"now a business and lifestyle content site (sections Auto, Beauty, Imobiliare, Home & Deco), not news (October 2026)"
+25,stiri-extreme.ro,not crawled: not news,"now travel and home-decor posts, newest October 2024: neither news nor active in 2026 (October 2026)"
+26,ro.blastingnews.com,not crawled: not news,"the Romanian edition is gone: redirects to blastingnews.com, an English 'AI-only newsroom' (October 2026)"
+27,onlinereport.ro,not crawled: not news,"publishes about one sponsored article a month in 2026 (advertorials), not news (October 2026)"
+28,obiectiv.info,collected,non-news domain: excluded a priori from the analyses
+29,dailynewsro.com,not crawled: offline,the domain name does not resolve (October 2026)
+30,soim.ro,not crawled: parked,"parked domain page ('domain owner here', October 2026)"
+31,gandeste.org,collected,in the analytic sample
+32,recentnews.ro,"not crawled: live, not in the crawl list","live news and entertainment site publishing daily in 2026; it was never added to the scraper's resources/news-sites.json, so it was not crawled"
+33,eufrosin.wordpress.com,not crawled: dormant,blog online but its newest post is from January 2023 (October 2026)
+34,criterii.ro,collected,in the analytic sample
+35,reporteronline.net,not crawled: not news,"now a different, Ukrainian-language outlet, Cyrillic title 'Reporter - online' (October 2026)"
+36,lupuldacicblogg.wordpress.com,not crawled: dormant,"blog moved to lupuldacicblogg.org; its newest posts are from December 2025, none from 2026 on the home page (October 2026)"
+37,incorect.org,not crawled: offline,the domain name does not resolve (October 2026)
+38,stireazilei.com,not crawled: offline,"the site does not load: Cloudflare error 526, the origin server is unreachable (October 2026)"
+39,flux24.ro,collected,in the analytic sample
+40,deretinut.net,not crawled: not news,"curiosities and spam posts, newest April 2025: neither news nor active in 2026 (October 2026)"
+41,ziaruldegarda.ro,"not crawled: live, not in the crawl list","live local news site (Bacău) with about one article a month in 2026; never added to resources/news-sites.json, so it was not crawled"
+42,presalibera.net,not crawled: not news,hijacked: serves Chinese-language gambling spam (October 2026)
+43,teinformam.ro,not crawled: not news,"lifestyle blog, newest post October 2022: neither news nor active in 2026 (October 2026)"
+44,perfectmedia.tv,not crawled: not news,"publishes SEO and marketing how-to articles in 2026, not news (October 2026)"
+45,stiriblana.pw,not crawled: offline,the domain name does not resolve (October 2026)
+46,impactpress.ro,"not crawled: live, not in the crawl list","live news site (Timiș, national justice and politics) publishing daily in 2026; never added to resources/news-sites.json, so it was not crawled"
+47,us24.ro,not crawled: offline,the domain name does not resolve (October 2026)
+48,sokant.ro,not crawled: not news,"publishes general-knowledge and trivia articles in 2026, not news (October 2026)"
+49,comunitatea.stampenet.com,not crawled: offline,the domain name does not resolve (October 2026)
+50,stirea.ru,not crawled: offline,the domain name does not resolve (October 2026)
+51,oliviasteer.ro,not crawled: dormant,personal blog online but its newest post is from February 2022 (October 2026)
+52,comisarul.ro,collected,in the analytic sample
+53,luju.ro,collected,in the analytic sample
+54,exclusivenews.ro,not crawled: not news,now an online shop for clothes and shoes (October 2026)
+55,infopuls.ro,collected,non-news domain: excluded a priori from the analyses
+56,invectiva.ro,not crawled: parked,"parked domain page ('domain owner here', October 2026)"
+57,explozivnews24.ro,"not crawled: live, not in the crawl list","live local news site (Teleorman) publishing in 2026; never added to resources/news-sites.json, so it was not crawled"
+58,alternativenews.ro,not crawled: not news,"repurposed as a marketing blog in 2024 ('Hello world!', June 2024), newest post November 2024 (October 2026)"
+59,exclusiv24.ro,not crawled: not news,publishes home and lifestyle advertorials and service ads in 2026 despite its 'Știri' title (October 2026)
+60,rol.ro,not collected for the main corpus; collected as the mass-audience stratum,publishes at the scale of mainstream newsrooms (config/mass.toml)
+61,grupul.ro,"not crawled: live, not in the crawl list","live (Grupul de Investigații Politice), a few investigations in 2026, newest July 2026; never added to resources/news-sites.json, so it was not crawled"
+62,stiripesurse.ro,not collected for the main corpus; collected as the mass-audience stratum,publishes at the scale of mainstream newsrooms (config/mass.toml)
+63,romaniatv.net,not collected for the main corpus; collected as the mass-audience stratum,publishes at the scale of mainstream newsrooms (config/mass.toml)
+64,antena3.ro,not collected for the main corpus; collected as the mass-audience stratum,publishes at the scale of mainstream newsrooms (config/mass.toml)
+65,curentul.info,collected,in the analytic sample
+66,justitiarul.ro,crawled: no articles,"the domain name no longer resolves (ERR_NAME_NOT_RESOLVED, 29 September 2026)"
+67,stiri.rol.ro,subdomain of rol.ro,counted with rol.ro
+68,dcnews.ro,not collected for the main corpus; collected as the mass-audience stratum,publishes at the scale of mainstream newsrooms (config/mass.toml)
+69,rdo.ro,not crawled: parked,"parked domain page ('domain owner here', October 2026)"
+70,bzi.ro,not collected for the main corpus; collected as the mass-audience stratum,publishes at the scale of mainstream newsrooms (config/mass.toml)

@@ -1,0 +1,352 @@
+seed = 13
+
+[paths]
+raw = "data/raw"
+data = "data"
+cleaning = "data/cleaning"
+annotations = "data/annotations"
+results = "results"
+outlets = "config/outlets.csv"
+macro_categories = "config/macro_categories.json"
+taxonomy = "config/taxonomy.json"
+prompts = "config/prompts"
+other_split = "config/other_split.json"
+
+[cleaning]
+min_words = 50
+min_share = 0.03
+min_docs = 5
+keep_duplicates = false
+
+[verification]
+period_start = "2026-01-01"
+period_end = "2026-09-30"
+max_outside_period = 0.01
+max_undated = 0.20
+max_cleaning_loss = 0.50
+max_failure = 0.02
+max_failure_gap = 0.01
+audit_articles = 5000
+
+[annotation]
+source = "gemma4_31b"
+model = "google/gemma-4-31B-it"
+base_url = "http://127.0.0.1:8000/v1"
+api_key_env = ""
+structured = "json_schema"
+temperature = 0.0
+seed = 13
+max_tokens = 2048
+timeout = 600
+retries = 4
+concurrency = 48
+per_outlet = 0
+min_words = 0
+outlets = []
+mask_titles = true
+
+[annotation.chat_template_kwargs]
+enable_thinking = false
+
+[annotation.passages]
+prompt = "passage_selection_v1"
+max_passages = 5
+max_words = 300
+min_words = 40
+window_words = 1200
+random_control = 1
+random_control_share = 0.10
+
+[annotation.aspects]
+prompt = "aspect_extraction_v1"
+
+[classification]
+per_outlet = 1000
+folds = 5
+max_features = 200000
+variants = ["plain", "masked", "normalized", "entities", "content", "function", "masked_lead"]
+leave_one_outlet_out = true
+released_split = true
+outlet_id_min_articles = 5
+outlet_id_test_size = 0.2
+top_features = 25
+heldout_repeats = 20
+
+[transformer]
+models = [
+  "dumitrescustefan/bert-base-romanian-cased-v1",
+  "readerbench/RoBERT-base",
+  "FacebookAI/xlm-roberta-base",
+]
+variant = "masked"
+epochs = 5
+early_stopping = true
+validation = 0.1
+evals_per_epoch = 2
+patience = 2
+learning_rate = 2e-5
+batch_size = 16
+micro_batch_size = 0
+eval_batch_size = 128
+gradient_checkpointing = false
+precision = "auto"
+max_length = 512
+warmup = 0.1
+probe_outlets = true
+
+[style]
+per_outlet = 2000
+min_outlets = 3
+leave_one_out = true
+
+[style.sensitivity]
+"all listed outlets (non-news domains included)" = []
+"main sample without secretele.com" = ["@non_news", "secretele.com"]
+
+[vocabulary]
+min_outlets = 3
+top_terms = 30
+similarity_vocabulary = 5000
+neighbour_permutations = 100000
+signature_top = 8
+signature_min_count = 20
+matched_min_articles = 50
+matched_tokens = 20000
+
+[specifications.main]
+macros = "all"
+min_outlet_articles = 10
+min_outlet_mentions = 10
+fallback_to_suggested = true
+
+[specifications.strict]
+macros = "substantive"
+min_outlet_articles = 20
+min_outlet_mentions = 10
+fallback_to_suggested = false
+
+[specifications.power]
+macros = "all"
+min_outlet_articles = 20
+min_outlet_mentions = 10
+fallback_to_suggested = false
+
+[specifications.identity_split]
+macros = "all"
+min_outlet_articles = 10
+min_outlet_mentions = 10
+fallback_to_suggested = true
+split_macros = ["IDENTITY_VALUES"]
+
+[specifications.main_fractional]
+macros = "all"
+min_outlet_articles = 10
+min_outlet_mentions = 10
+fallback_to_suggested = true
+assignment = "fractional"
+
+[outlet_tests]
+permutations = 10000
+bootstrap = 2000
+exact = true                               # exact p of the studentized tests on the observed data; simulations stay random
+
+[topics]
+specifications = ["main", "strict", "identity_split", "main_fractional"]
+
+[tone]
+specifications = ["main", "strict", "identity_split"]
+
+[power]
+specification = "power"
+sesoi = 0.05
+sesoi_relative = 0.25
+power = 0.8
+reps = 200
+permutations = 499
+step = 0.01
+max_effect = 0.30
+bootstrap = 4000
+ci_level = 0.90
+shift = "additive"
+
+[models]
+primary = "gemma4_31b"
+specification = "strict"
+
+[models.names]
+e4b = "Gemma 4 E4B"
+gemma4_31b = "Gemma 4 31B"
+qwen36_27b = "Qwen3.6 27B"
+
+[robustness]
+specification = "main"
+jackknife_permutations = 2000
+wild_bootstrap = 9999
+common_window = ["2026-07-01", "2026-09-30"]
+
+leave_two_out = ["IDENTITY_VALUES", "INFORMATION_SCIENCE", "ECONOMY"]
+
+[[robustness.group_definitions]]
+name = "main sample (non-news domains excluded)"
+unreliable = ["@group=unreliable", "-@non_news"]
+
+[[robustness.group_definitions]]
+name = "all listed outlets (non-news domains included)"
+
+[[robustness.group_definitions]]
+name = "listed news outlets without secretele.com"
+unreliable = ["@group=unreliable", "-@non_news", "-secretele.com"]
+
+[[robustness.group_definitions]]
+name = "established: externally rated (MBFC high)"
+reliable = ["@mbfc_rating=high"]
+unreliable = ["@group=unreliable", "-@non_news"]
+
+[[robustness.group_definitions]]
+name = "established: the three news agencies"
+reliable = ["@agency"]
+unreliable = ["@group=unreliable", "-@non_news"]
+
+[[robustness.group_definitions]]
+name = "established without libertatea.ro (captcha-limited crawl)"
+reliable = ["@group=reliable", "-libertatea.ro"]
+unreliable = ["@group=unreliable", "-@non_news"]
+
+[[robustness.group_definitions]]
+name = "listed: externally corroborated news outlets"
+unreliable = ["@corroborated_by", "-@non_news"]
+
+[embeddings]
+name = "bge_m3"
+model = "BAAI/bge-m3"
+max_length = 512
+batch_size = 256
+precision = "auto"
+article_words = 300
+dimensions = 256
+chunk = 20000
+
+[themes]
+min_share = 0.0
+min_count = 30
+min_outlets = 3
+systems = ["categories", "bertopic", "lda", "nmf", "targets"]
+fit_sample = 60000
+vocabulary = 20000
+top_words = 10
+stability_runs = 3
+
+[themes.bertopic]
+reduce = "umap"
+components = 5
+neighbors = 15
+min_cluster_size = 150
+topics = 30
+outliers = "nearest"
+
+[themes.lda]
+topics = 30
+
+[themes.nmf]
+topics = 30
+
+[themes.targets]
+themes = 50
+min_mentions = 1
+max_cluster = 6000
+context_weight = 0.5
+
+[unsupervised]
+per_outlet = 2000
+permutations = 9999
+max_k = 8
+neighbours = 10
+knn_sample = 20000
+function_words = 150
+
+[selection]
+specification = "strict"
+
+[sample]
+exclude = ["@non_news", "@stratum=mass", "@stratum=late"]
+
+[strata]
+data = "data/mass"
+
+[[strata.comparisons]]
+name = "established vs mass-audience listed outlets"
+reliable = ["@group=reliable"]
+unreliable = ["@stratum=mass"]
+label_a = "established newsrooms"
+label_b = "mass-audience listed outlets"
+
+[[strata.comparisons]]
+name = "small and mid-sized listed vs mass-audience listed outlets"
+reliable = ["@group=unreliable", "-@non_news", "-@stratum=mass", "-@stratum=late"]
+unreliable = ["@stratum=mass"]
+label_a = "small and mid-sized listed outlets"
+label_b = "mass-audience listed outlets"
+
+[[strata.comparisons]]
+name = "established vs listed news outlets, with the five collected later"
+reliable = ["@group=reliable"]
+unreliable = ["@group=unreliable", "-@non_news", "-@stratum=mass"]
+label_a = "established newsrooms"
+label_b = "small and mid-sized listed outlets, with the five collected later"
+
+[calibration]
+specification = "main"
+sims = 2000
+permutations = 999
+wild_reps = 999
+mde = true
+mde_reps = 200
+mde_step = 0.01
+null_mean = "all"
+hold = "concentration"
+sensitivity = true
+
+[simstudy]
+designs = [[5, 5], [10, 10], [21, 10], [42, 20]]
+ratios = [1.0, 4.0, 16.0]
+volume_sd = [0.0, 1.5]
+rho = [-0.5, 0.0, 0.5]
+distributions = ["beta", "logitnormal", "mixture"]
+mean = 0.30
+tau = 0.05
+sims = 1000
+power_sims = 400
+interval_sims = 200
+effect = 1.0
+glmm_sims = 200
+glmm_designs = [[21, 10], [10, 10]]
+calibrated_outer = 300
+calibrated_inner = 199
+calibrated_designs = [[21, 10], [10, 10]]
+calibrated_ratios = [4.0, 16.0]
+calibrated_volume_sd = 1.5
+tail_designs = [[21, 10]]
+tail_sims = 2000
+tail_permutations = 1999
+tail_alphas = [0.05, 0.01, 0.005]
+bootstrap_outer = 200
+bootstrap_reps = 99
+workers = 0
+
+[primary]
+tests = [
+  "style/outlet_tests[specification=main sample]: p_student",
+  "topics/main_tests: p_mean_student",
+  "tone/strict_tests: p_mean_student",
+  "themes/bertopic_tests: topic_p_mean_student",
+  "unsupervised/tests: p_welch_wd",
+]
+
+[validation]
+design = "outlet_polarity"
+per_outlet = 30
+recall_per_outlet = 10
+double_coded = 0.3
+bootstrap = 1000
+sample_size = 300
+min_per_stratum = 5

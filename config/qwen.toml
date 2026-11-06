@@ -1,0 +1,7 @@
+[annotation]
+source = "qwen36_27b"
+model = "Qwen/Qwen3.6-27B"
+passages_from = "gemma4_31b"
+per_outlet = 600
+outlets = ["@group=reliable", "@group=unreliable", "-@non_news"]
+chat_template_kwargs = { enable_thinking = false }

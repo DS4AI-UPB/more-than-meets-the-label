@@ -1,0 +1,46 @@
+outlet,group,agency,mbfc_rating,corroborated_by,non_news,crawl_dated,stratum,aliases,notes
+ziare.com,reliable,false,,,false,false,,,
+news.ro,reliable,false,high,,false,false,,,
+mediafax.ro,reliable,true,,,false,false,,,news agency; true-news source of Buzea et al. (2022)
+g4media.ro,reliable,false,,,false,false,,G4 Media,
+digi24.ro,reliable,false,high,,false,false,,Digi 24,
+stirileprotv.ro,reliable,false,,,false,false,,Știrile ProTV|Știrile Pro TV|ProTV|Pro TV,most trusted news brand in the Reuters DNR 2026
+hotnews.ro,reliable,false,high,,false,false,,,
+spotmedia.ro,reliable,false,,,false,false,,,
+rador.ro,reliable,true,,,false,false,,,news agency; true-news source of Buzea et al. (2022)
+tvrinfo.ro,reliable,false,,,false,false,,TVR Info|TVRInfo,public broadcaster
+edupedu.ro,reliable,false,,,false,false,,,education outlet
+romania.europalibera.org,reliable,false,,,false,false,,Europa Liberă|Radio Europa Liberă|Radio Free Europe|RFE/RL,Romanian service of Radio Free Europe
+adevarul.ro,reliable,false,,,false,false,,,
+agerpres.ro,reliable,true,high,,false,false,,,news agency; true-news source of Buzea et al. (2022); dates match the dates in the URLs (all 448 articles; October 2026)
+libertatea.ro,reliable,false,,,false,false,,,new crawl: 25109 of 26159 pages outside the period (dropped as too short); about 1000 articles kept
+euronews.ro,reliable,false,,,false,false,,,
+context.ro,reliable,false,,,false,false,,,investigative outlet
+zf.ro,reliable,false,,,false,false,,Ziarul Financiar,economic outlet
+pressone.ro,reliable,false,,,false,false,,,investigative outlet
+biziday.ro,reliable,false,,,false,false,,,
+recorder.ro,reliable,false,,,false,false,,Recorder,investigative outlet; added 2026-10-13
+comisarul.ro,unreliable,false,,,false,false,,,largest unreliable outlet
+napocanews.ro,unreliable,false,,,false,false,,,regional news (Cluj); religious commentary
+flux24.ro,unreliable,false,,Context.ro (2023),false,false,,,regional news (Mehedinți)
+luju.ro,unreliable,false,,,false,false,,,court and anticorruption reporting; writes without diacritics; dates from the byline (the first crawl took the header's date; re-dated October 2026)
+secretele.com,unreliable,false,,,false,false,,,serialized first-person stories
+criterii.ro,unreliable,false,,,false,false,,,regional news (Vâlcea and Argeș)
+gandeste.org,unreliable,false,,Context.ro (2023),false,false,,,
+lovendal.ro,unreliable,false,,,false,false,,,alternative-science content
+curentul.info,unreliable,false,,,false,false,,,court and anticorruption reporting
+activenews.ro,unreliable,false,,Context.ro (2023); DFRLab (2026); Veridica (2026),false,false,,,religious commentary
+infopuls.ro,unreliable,false,,,true,false,,,game guides; domain now hosts an unrelated content site
+obiectiv.info,unreliable,false,,,true,false,,,product descriptions
+cunoastelumea.ro,unreliable,false,,Context.ro (2023),true,false,,Cunoaște Lumea,casino promotion
+stiripesurse.ro,unreliable,false,,,false,false,mass,,"Știri pe surse; national news site, mass audience; on the 2017 list; not collected for the main corpus: the mass-audience stratum (config/mass.toml)"
+romaniatv.net,unreliable,false,mixed,,false,false,mass,,România TV; national news television; on the 2017 list; not collected for the main corpus: the mass-audience stratum (config/mass.toml)
+antena3.ro,unreliable,false,,,false,false,mass,,Antena 3 CNN; national news television; on the 2017 list; not collected for the main corpus: the mass-audience stratum (config/mass.toml)
+dcnews.ro,unreliable,false,,,false,false,mass,,DCNews; national news site; on the 2017 list; not collected for the main corpus: the mass-audience stratum (config/mass.toml)
+bzi.ro,unreliable,false,,,false,false,mass,,"BZI (Bună Ziua Iași); regional daily, Iași; on the 2017 list; not collected for the main corpus: the mass-audience stratum (config/mass.toml)"
+rol.ro,unreliable,false,,,false,false,mass,,Rol.ro; national news and lifestyle portal; on the 2017 list; not collected for the main corpus: the mass-audience stratum (config/mass.toml)
+recentnews.ro,unreliable,false,,,false,false,late,,"RecentNews; news and entertainment, publishing daily in 2026; on the 2017 list; missed by the crawl list, collected in October 2026 as a check (config/mass.toml)"
+impactpress.ro,unreliable,false,,,false,false,late,,"ImpactPress; regional news (Timiș), justice and politics, publishing daily in 2026; on the 2017 list; missed by the crawl list, collected in October 2026 as a check (config/mass.toml)"
+ziaruldegarda.ro,unreliable,false,,,false,false,late,,"Ziarul de Gardă; local news (Bacău), about one article a month in 2026; on the 2017 list; missed by the crawl list, collected in October 2026 as a check (config/mass.toml)"
+explozivnews24.ro,unreliable,false,,,false,false,late,,"ExplozivNews24; local news (Teleorman); on the 2017 list; missed by the crawl list, collected in October 2026 as a check (config/mass.toml)"
+grupul.ro,unreliable,false,,,false,false,late,,"Grupul de Investigații Politice; a few investigations in 2026; on the 2017 list; missed by the crawl list, collected in October 2026 as a check (config/mass.toml)"

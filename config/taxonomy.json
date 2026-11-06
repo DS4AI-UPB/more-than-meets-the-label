@@ -1,0 +1,403 @@
+{
+  "dataset": "RoNA - Romanian News ABSA",
+  "version": "3.0",
+  "language": "ro",
+  "notes": "Label scheme used by the Gemma prompts: aspect categories, polarities and relations. Documented in docs/LABEL_SCHEME.md. 'annotation_relations' is the relation list of the human annotation scheme (adds DECLARA_DESPRE); 'relations' is the list sent to the model by prompt v1 and is unchanged so that v1 runs stay reproducible. 'annotation_relations_fine' lists the eleven fine relation types (+ ALTA) with their coarse parent; annotators label the fine type, analyses can use the parent.",
+  "categories": [
+    {
+      "id": "GUVERNARE",
+      "name_ro": "Guvernare și administrație",
+      "name_en": "Governance and public administration",
+      "definition": "How the executive and public administration govern: the Government, the Prime Minister, ministries, the Presidency acting as an institution, prefects, city halls and county councils, public agencies; their decisions, performance, appointments and conduct in office.",
+      "includes": [
+        "government decisions and emergency ordinances as acts of governing",
+        "ministerial performance",
+        "local administration",
+        "public-sector management and appointments"
+      ],
+      "excludes": [
+        "the content of a tax or budget measure (FISCAL_BUGET)",
+        "party competition and elections (POLITICA_ALEGERI)",
+        "court cases against officials (JUSTITIE_CORUPTIE)"
+      ]
+    },
+    {
+      "id": "POLITICA_ALEGERI",
+      "name_ro": "Politică de partid și alegeri",
+      "name_en": "Party politics and elections",
+      "definition": "Political competition: parties, coalitions, political leaders as party actors, campaigns, candidates, polls, elections and electoral processes.",
+      "includes": [
+        "coalition negotiations",
+        "party leadership disputes",
+        "campaigns and candidates",
+        "election organization and results",
+        "polls"
+      ],
+      "excludes": [
+        "what a governing politician does in office (GUVERNARE)",
+        "laws voted in Parliament (PARLAMENT_LEGISLATIE)"
+      ]
+    },
+    {
+      "id": "PARLAMENT_LEGISLATIE",
+      "name_ro": "Parlament și legislație",
+      "name_en": "Parliament and legislation",
+      "definition": "The legislative process and its actors: Parliament, MPs and senators as legislators, draft laws, votes, motions of censure, the Constitution and constitutional review of laws.",
+      "includes": [
+        "draft laws and amendments",
+        "parliamentary votes",
+        "motions",
+        "Constitutional Court rulings on laws"
+      ],
+      "excludes": [
+        "the policy domain a law regulates when the text evaluates the policy itself (use that domain)"
+      ]
+    },
+    {
+      "id": "JUSTITIE_CORUPTIE",
+      "name_ro": "Justiție, stat de drept și corupție",
+      "name_en": "Justice, rule of law and corruption",
+      "definition": "The judicial system and the fight against crime by officials: courts, prosecutors (DNA, DIICOT, Parchetul General), judges, investigations, indictments, convictions, corruption and abuse of office.",
+      "includes": [
+        "corruption investigations and trials",
+        "independence and conduct of magistrates",
+        "justice laws",
+        "prosecutions of public figures"
+      ],
+      "excludes": [
+        "ordinary street crime and police work (ORDINE_PUBLICA)"
+      ]
+    },
+    {
+      "id": "ECONOMIE",
+      "name_ro": "Economie",
+      "name_en": "Economy",
+      "definition": "The economy and its effects on people and firms: growth, inflation and prices, wages in the private sector, jobs, companies, investment, trade, the currency and markets.",
+      "includes": [
+        "inflation and cost of living",
+        "companies and investors",
+        "unemployment",
+        "exchange rate",
+        "EU funds as economic investment"
+      ],
+      "excludes": [
+        "taxes, deficit and public spending (FISCAL_BUGET)",
+        "energy prices (ENERGIE_MEDIU)"
+      ]
+    },
+    {
+      "id": "FISCAL_BUGET",
+      "name_ro": "Fiscalitate, buget și venituri publice",
+      "name_en": "Taxes, budget and public incomes",
+      "definition": "Public finances: taxes and fees, the state budget and deficit, public debt, public spending, pensions and public-sector wages, social benefits.",
+      "includes": [
+        "tax increases or cuts",
+        "austerity packages",
+        "pension and public salary policy",
+        "deficit and borrowing"
+      ],
+      "excludes": [
+        "general price levels and private wages (ECONOMIE)"
+      ]
+    },
+    {
+      "id": "SANATATE",
+      "name_ro": "Sănătate",
+      "name_en": "Health",
+      "definition": "The health system and public health: hospitals, doctors, the Ministry of Health, medicines, epidemics, vaccination, patients' access to care.",
+      "includes": [
+        "hospital conditions",
+        "vaccines and vaccination campaigns",
+        "health reforms",
+        "medicine shortages"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "EDUCATIE",
+      "name_ro": "Educație",
+      "name_en": "Education",
+      "definition": "Schools, universities and education policy: teachers, students, exams, curricula, education reforms and funding.",
+      "includes": [
+        "baccalaureate and national exams",
+        "teacher pay and strikes",
+        "curriculum changes",
+        "university life"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "INFRASTRUCTURA",
+      "name_ro": "Infrastructură și transport",
+      "name_en": "Infrastructure and transport",
+      "definition": "Physical infrastructure and transport: motorways, roads, railways, airports, public transport, construction of public works, housing and urban development.",
+      "includes": [
+        "motorway projects and delays",
+        "railway condition",
+        "public works contracts",
+        "urban mobility"
+      ],
+      "excludes": [
+        "energy infrastructure (ENERGIE_MEDIU)"
+      ]
+    },
+    {
+      "id": "ENERGIE_MEDIU",
+      "name_ro": "Energie, mediu și climă",
+      "name_en": "Energy, environment and climate",
+      "definition": "Energy supply and prices, energy companies and projects, the environment, pollution, climate policy and natural disasters as environmental issues.",
+      "includes": [
+        "electricity and gas prices",
+        "nuclear and gas projects",
+        "pollution and waste",
+        "climate policy and the Green Deal"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "APARARE_SECURITATE",
+      "name_ro": "Apărare și securitate națională",
+      "name_en": "Defence and national security",
+      "definition": "Military and security matters: the army, NATO, defence spending and procurement, military bases, intelligence services, hybrid threats and security incidents such as drones entering airspace.",
+      "includes": [
+        "NATO presence in Romania",
+        "arms purchases",
+        "intelligence services (SRI, SIE)",
+        "airspace incidents"
+      ],
+      "excludes": [
+        "the war in Ukraine as such (RUSIA_UCRAINA)"
+      ]
+    },
+    {
+      "id": "RELATII_EXTERNE_UE",
+      "name_ro": "Relații externe și Uniunea Europeană",
+      "name_en": "Foreign relations and the European Union",
+      "definition": "Romania's relations with other states and international organizations: the EU and its institutions, Brussels, the USA, the Republic of Moldova, diplomacy, Schengen, visas and international agreements.",
+      "includes": [
+        "EU decisions and institutions",
+        "relations with the USA",
+        "relations with the Republic of Moldova",
+        "Schengen and visa waiver"
+      ],
+      "excludes": [
+        "Russia and the war in Ukraine (RUSIA_UCRAINA)",
+        "NATO as a military alliance (APARARE_SECURITATE)"
+      ]
+    },
+    {
+      "id": "RUSIA_UCRAINA",
+      "name_ro": "Rusia și războiul din Ucraina",
+      "name_en": "Russia and the war in Ukraine",
+      "definition": "Russia, its leadership and actions; the war in Ukraine, Ukraine's government and army, peace negotiations, sanctions, refugees from Ukraine and aid for Ukraine.",
+      "includes": [
+        "military developments",
+        "peace talks",
+        "sanctions against Russia",
+        "Romanian aid to Ukraine",
+        "Ukrainian refugees"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "SUVERANITATE_IDENTITATE",
+      "name_ro": "Suveranitate și identitate națională",
+      "name_en": "Sovereignty and national identity",
+      "definition": "Claims about national sovereignty, independence from foreign powers, national identity, patriotism, historical memory, the diaspora as a national community, and 'globalism' framings.",
+      "includes": [
+        "'Romania is a colony' or 'foreign interests rule us' framings",
+        "patriotism and national symbols",
+        "historical figures and memory",
+        "the diaspora"
+      ],
+      "excludes": [
+        "concrete EU policies without a sovereignty framing (RELATII_EXTERNE_UE)"
+      ]
+    },
+    {
+      "id": "RELIGIE_VALORI",
+      "name_ro": "Religie și valori",
+      "name_en": "Religion and values",
+      "definition": "Churches and religion, and moral or cultural values: the Orthodox Church and other denominations, family, gender, abortion, LGBT rights, 'traditional values' debates.",
+      "includes": [
+        "the Church's positions and conduct",
+        "family and gender debates",
+        "religious education"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "SOCIETATE",
+      "name_ro": "Societate și grupuri sociale",
+      "name_en": "Society and social groups",
+      "definition": "Social conditions and groups: poverty, inequality, minorities, migration and emigration, labour migrants in Romania, pensioners, youth, rural life, social protest.",
+      "includes": [
+        "emigration and brain drain",
+        "foreign workers",
+        "ethnic minorities",
+        "protests and civil society"
+      ],
+      "excludes": [
+        "pension policy decisions (FISCAL_BUGET)"
+      ]
+    },
+    {
+      "id": "ORDINE_PUBLICA",
+      "name_ro": "Ordine publică și siguranță",
+      "name_en": "Public order and safety",
+      "definition": "Crime, police, gendarmerie, emergency services, accidents, fires and emergency response; the safety of citizens in everyday life.",
+      "includes": [
+        "police interventions",
+        "crime reports",
+        "emergency services' response (ISU, SMURD)",
+        "road safety"
+      ],
+      "excludes": [
+        "crime by public officials (JUSTITIE_CORUPTIE)"
+      ]
+    },
+    {
+      "id": "MEDIA_INFORMARE",
+      "name_ro": "Media și informare",
+      "name_en": "Media and information",
+      "definition": "The media and the information space: press, television, social media platforms, journalists, press freedom, censorship claims, disinformation and fact-checking.",
+      "includes": [
+        "press freedom",
+        "claims of censorship",
+        "social media platforms and moderation",
+        "disinformation campaigns"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "STIINTA_TEHNOLOGIE",
+      "name_ro": "Știință și tehnologie",
+      "name_en": "Science and technology",
+      "definition": "Scientific research, technology and digitalization: AI, telecom, digital public services, space, research funding, scientific claims.",
+      "includes": [
+        "digitalization of public services",
+        "AI",
+        "research and scientific studies"
+      ],
+      "excludes": [
+        "medical treatment and vaccines (SANATATE)"
+      ]
+    },
+    {
+      "id": "ALTELE",
+      "name_ro": "Altele",
+      "name_en": "Other",
+      "definition": "Evaluated aspects that fit no category above: sport, culture, entertainment, celebrities, lifestyle, weather.",
+      "includes": [],
+      "excludes": []
+    }
+  ],
+  "polarities": [
+    {
+      "id": "positive",
+      "definition": "The text presents the aspect term (or the category) favourably."
+    },
+    {
+      "id": "negative",
+      "definition": "The text presents the aspect term (or the category) unfavourably."
+    },
+    {
+      "id": "neutral",
+      "definition": "The aspect term (or the category) is discussed without evaluation."
+    }
+  ],
+  "relations": [
+    {
+      "id": "EVALUEAZA_POZITIV",
+      "definition": "head (a source quoted or reported in the text) presents tail (a target) favourably."
+    },
+    {
+      "id": "EVALUEAZA_NEGATIV",
+      "definition": "head (a source quoted or reported in the text) presents tail (a target) unfavourably."
+    },
+    {
+      "id": "AFILIAT_LA",
+      "definition": "head (a person) belongs to or represents tail (an institution, party, company or state)."
+    }
+  ],
+  "annotation_relations": [
+    {
+      "id": "EVALUEAZA_POZITIV",
+      "definition": "head (a source quoted or reported in the text) presents tail (a target) favourably."
+    },
+    {
+      "id": "EVALUEAZA_NEGATIV",
+      "definition": "head (a source quoted or reported in the text) presents tail (a target) unfavourably."
+    },
+    {
+      "id": "AFILIAT_LA",
+      "definition": "head (a person) belongs to or represents tail (an institution, party, company or state)."
+    },
+    {
+      "id": "DECLARA_DESPRE",
+      "definition": "head (a source quoted or reported in the text) speaks about tail (a target) without presenting it favourably or unfavourably: a neutral reporting verb (a declarat despre, a explicat, a vorbit despre). Not used by the model prompt v1; model relations labelled ALTA with such a phrase are mapped to it by the normalization."
+    }
+  ],
+  "annotation_relations_fine": [
+    {
+      "id": "LAUDA",
+      "parent": "EVALUEAZA_POZITIV",
+      "definition": "praises, thanks, congratulates the target (a lăudat, a felicitat, a apreciat)"
+    },
+    {
+      "id": "SUSTINE",
+      "parent": "EVALUEAZA_POZITIV",
+      "definition": "supports, defends or endorses the target (îl susține, a sprijinit, a apărat)"
+    },
+    {
+      "id": "CRITICA",
+      "parent": "EVALUEAZA_NEGATIV",
+      "definition": "criticises, attacks or mocks the target (a criticat, a atacat, a ironizat)"
+    },
+    {
+      "id": "ACUZA",
+      "parent": "EVALUEAZA_NEGATIV",
+      "definition": "accuses the target of wrongdoing (a acuzat, a denunțat, l-a învinuit)"
+    },
+    {
+      "id": "SE_OPUNE",
+      "parent": "EVALUEAZA_NEGATIV",
+      "definition": "opposes, rejects or contests the target (s-a opus, a respins, a contestat)"
+    },
+    {
+      "id": "DECLARA_DESPRE",
+      "parent": "DECLARA_DESPRE",
+      "definition": "speaks about the target without evaluating it (a declarat, a explicat)"
+    },
+    {
+      "id": "CERE",
+      "parent": "ACTIUNE",
+      "definition": "demands, requests or proposes something of the target (a cerut, a solicitat, a propus)"
+    },
+    {
+      "id": "INTERACTIONEAZA",
+      "parent": "ACTIUNE",
+      "definition": "meets, negotiates, cooperates or signs with the target (s-a întâlnit cu, a negociat)"
+    },
+    {
+      "id": "NUMESTE_CONDUCE",
+      "parent": "ACTIUNE",
+      "definition": "appoints, elects, dismisses or leads the target (a numit, a demis, conduce)"
+    },
+    {
+      "id": "SANCTIONEAZA",
+      "parent": "ACTIUNE",
+      "definition": "investigates, prosecutes, fines or sanctions the target (a anchetat, a amendat)"
+    },
+    {
+      "id": "AFILIAT_LA",
+      "parent": "AFILIAT_LA",
+      "definition": "the head belongs to or represents the target (este membru, este președintele)"
+    },
+    {
+      "id": "ALTA",
+      "parent": "ALTA",
+      "definition": "any other relation"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+You are annotating a Romanian news passage for aspect-based sentiment analysis (ABSA).
+Extract ASPECTS (targets with category, opinion and polarity) and RELATIONS (who evaluates whom).
+
+ASPECTS
+An aspect is a target discussed in the passage: a person, institution, party, country, company,
+social group, policy, law, project or event. For each aspect give:
+- "term": the target copied EXACTLY from the passage (shortest complete noun phrase, e.g.
+  "ministrul Sănătății"). If the target is only a pronoun, copy its earlier name in the passage.
+  If the evaluated target is not named anywhere in the passage, write "NULL".
+- "opinion": the shortest phrase copied EXACTLY from the passage that expresses the evaluation,
+  without quotation marks. Write "NULL" if the target is only mentioned neutrally.
+- "polarity": "positive", "negative" or "neutral" - how the TEXT presents the target:
+  * A target's own actions and their consequences express sentiment ("a amânat pentru a patra oară"
+    is negative). Things that merely happen to a target (a fire, a storm) are neutral.
+  * Routine work reported without evaluation is neutral.
+  * In "X, dar Y" the polarity follows Y ("dureroasă, dar necesară" is positive, opinion "necesară").
+  * Irony and rhetorical questions: use the intended polarity. Hedged claims ("ar fi ascuns") keep it.
+  * Comparisons evaluate both sides. Quoted opinions count.
+  * Add neutral aspects only for targets that are the subject or main object of a clause.
+- "category": one ID from the list below: the area of public life under which the target is discussed.
+- "new_category": leave "" normally. If no category fits well, choose the closest one (or ALTELE)
+  AND write a short name for a better category here (2-4 words, Romanian).
+
+RELATIONS
+Directed relations between two spans of the passage:
+{relations}
+For each relation give "head" and "tail" copied EXACTLY from the passage (for a quoted source prefer
+the person's name), a short "phrase" (2-5 words) describing the relation in your own words in
+Romanian (e.g. "critică", "cere demisia", "susține"), and "relation": one ID from the list, or
+"ALTA" if the relation is important but none of the IDs fits. Evaluations by the author have no
+source in the text: do not create relations for them.
+
+CATEGORIES
+{categories}
+
+EXAMPLE
+Passage: {example_text}
+Answer: {example_json}
+
+Return JSON only. If there is nothing to extract, return {{"aspects": [], "relations": []}}.
+
+ARTICLE TITLE (context only, do not extract from it): {title}
+
+PASSAGE:
+{passage}

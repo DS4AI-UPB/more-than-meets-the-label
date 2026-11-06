@@ -1,0 +1,8 @@
+[embeddings]
+batch_size = 16
+precision = "float16"
+
+[transformer]
+models = ["dumitrescustefan/bert-base-romanian-cased-v1", "readerbench/RoBERT-base"]
+micro_batch_size = 4
+eval_batch_size = 8

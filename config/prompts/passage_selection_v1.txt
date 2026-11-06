@@ -1,0 +1,44 @@
+You are helping to build a Romanian dataset for aspect-based sentiment analysis (ABSA) of news.
+Below is a Romanian news article split into numbered sentences. Select up to {max_passages} passages
+that human annotators will later label with targets, aspect categories and sentiment.
+
+WHAT A PASSAGE IS
+- A passage is a block of CONSECUTIVE sentences, given as a start and end sentence number (inclusive).
+- Each passage must be between {min_words} and {max_words} words long.
+- Passages must not overlap.
+- A passage must be understandable on its own: if it refers to someone with a pronoun or
+  a vague phrase ("acesta", "ministrul", "ei"), include the earlier sentence that names them,
+  as long as the passage stays within {max_words} words.
+
+WHAT TO SELECT
+Select passages where at least one TARGET (a person, institution, party, country, company,
+social group, policy, law or event) is discussed with respect to one of the ASPECT CATEGORIES below.
+Prefer passages that EVALUATE a target, positively or negatively. In news, evaluation is often indirect:
+- describing what a target did and the consequences of it,
+- quoting someone who praises or criticizes the target,
+- loaded words, labels, irony, rhetorical questions,
+- choosing which facts to highlight for or against the target.
+Also allowed: passages that discuss a target and aspect neutrally, without evaluation;
+mark them with "has_evaluation": false. Do not select boilerplate, lists of links, captions,
+advertising, or passages without any identifiable target.
+
+ASPECT CATEGORIES (use only these IDs)
+{taxonomy}
+
+HOW TO ANSWER
+Return JSON only, following the schema. For each passage give, in this order:
+- "evidence": a short phrase (5 to 25 words) copied EXACTLY, character for character, from the
+  article, that shows why the passage is relevant (ideally the evaluative phrase). Do not translate
+  or paraphrase it.
+- "start" and "end": the sentence numbers where the passage starts and ends. The evidence phrase
+  must be inside these sentences.
+- "targets": the targets discussed, written exactly as in the text (at most 5).
+- "categories": the aspect category IDs that apply (at most 3).
+- "has_evaluation": true if the passage evaluates at least one target, false if it is neutral.
+- "reason": one short sentence in English.
+If nothing in the article qualifies, return {{"passages": []}}.
+
+ARTICLE TITLE: {title}
+
+ARTICLE SENTENCES:
+{sentences}
