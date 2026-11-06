@@ -1,6 +1,5 @@
 data/*
 !data/.gitkeep
-results/
 logs/
 __pycache__/
 *.pyc
@@ -16,3 +15,4 @@ venv/
 requirements-vllm-lock.txt
 _backup*/
 config/local.toml
+results/numcheck_input.zip
