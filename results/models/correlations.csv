@@ -1,0 +1,3 @@
+source_a,source_b,quantity,units,pearson_r
+gemma4_31b,qwen36_27b,difference (pp),7,0.8473838527205176
+gemma4_31b,qwen36_27b,log odds ratio,7,0.8654514155270959

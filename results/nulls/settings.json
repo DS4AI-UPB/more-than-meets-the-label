@@ -1,0 +1,13 @@
+{
+  "specification": "power",
+  "sesoi": 0.05,
+  "sesoi_relative": 0.25,
+  "power": 0.8,
+  "reps": 200,
+  "permutations": 499,
+  "step": 0.01,
+  "max_effect": 0.3,
+  "bootstrap": 4000,
+  "ci_level": 0.9,
+  "shift": "additive"
+}

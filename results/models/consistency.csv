@@ -1,0 +1,15 @@
+unit,name,measure,sources,same_direction,significant_in,intervals_overlap
+POLITICS,Politics and governance,article share,2,True,0,
+JUSTICE_ORDER,Justice and public order,article share,2,True,0,
+ECONOMY,"Economy, public finance and infrastructure",article share,2,True,2,
+GEOPOLITICS,Geopolitics and security,article share,2,True,0,
+SOCIAL,Society and public services,article share,2,True,0,
+IDENTITY_VALUES,"Identity, sovereignty and values",article share,2,True,0,
+INFORMATION_SCIENCE,"Information, media and science",article share,2,True,0,
+POLITICS,Politics and governance,negative share,2,True,0,True
+JUSTICE_ORDER,Justice and public order,negative share,2,True,0,True
+ECONOMY,"Economy, public finance and infrastructure",negative share,2,True,0,True
+GEOPOLITICS,Geopolitics and security,negative share,2,True,0,True
+SOCIAL,Society and public services,negative share,2,True,0,True
+IDENTITY_VALUES,"Identity, sovereignty and values",negative share,2,False,0,True
+INFORMATION_SCIENCE,"Information, media and science",negative share,2,True,0,True

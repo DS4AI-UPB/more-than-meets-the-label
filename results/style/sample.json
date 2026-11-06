@@ -1,0 +1,22 @@
+{
+  "articles": 44768,
+  "per_outlet_cap": 2000,
+  "articles_unreliable": 14855,
+  "articles_reliable": 29913,
+  "excluded_outlets": [
+    "antena3.ro",
+    "bzi.ro",
+    "cunoastelumea.ro",
+    "dcnews.ro",
+    "explozivnews24.ro",
+    "grupul.ro",
+    "impactpress.ro",
+    "infopuls.ro",
+    "obiectiv.info",
+    "recentnews.ro",
+    "rol.ro",
+    "romaniatv.net",
+    "stiripesurse.ro",
+    "ziaruldegarda.ro"
+  ]
+}

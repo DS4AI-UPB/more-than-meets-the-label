@@ -1,0 +1,28 @@
+﻿OK   economy share p                                              got 0.0052  expected 0.0052
+OK   economy share p_Holm (8)                                     got 0.0416  expected 0.0416
+OK   exclamation marks p                                          got 0.0003  expected 0.0003
+OK   exclamation marks p_Holm (70)                                got 0.0189  expected 0.0189
+OK   heat waves p                                                 got 0.0002  expected 0.0002
+OK   heat waves p_Holm (70)                                       got 0.0128  expected 0.0128
+OK   air travel p_Holm (30)                                       got 0.0310  expected 0.0310
+OK   weather alerts p_Holm (30)                                   got 0.0387  expected 0.0387
+OK   information tone p                                           got 0.0156  expected 0.0156
+OK   information tone p_Holm (7)                                  got 0.1090  expected 0.1090
+OK   politics tone p                                              got 0.1609  expected 0.1609
+OK   economy leave-one-out: runs significant                      got 17.0000  expected 17.0000
+OK   economy leave-one-out: max p_Holm (without zf.ro)            got 0.1657  expected 0.1657
+OK   >=100: economy share p_Holm                                  got 0.0275  expected 0.0275
+OK   >=100: identity share p_Holm                                 got 0.0477  expected 0.0477
+OK   >=100: politics tone p_Holm                                  got 0.0517  expected 0.0517
+OK   specification identity_split: economy p_Holm                 got 0.0468  expected 0.0468
+OK   specification strict: economy p_Holm                         got 0.0195  expected 0.0195
+OK   specification main_fractional: economy p_Holm                got 0.0418  expected 0.0418
+
+Never computed exactly before (old Monte Carlo value in brackets):
+  month-adjusted economy p_Holm [.052]: 0.0431
+  five later listed sites, economy p_Holm [.051]: 0.0512
+  exclamation marks, leave-one-out max p_Holm [.037]: 0.0369
+  exclamation marks, all listed outlets (non-news domains included) [.048]: 0.0480
+  exclamation marks, main sample without secretele.com [.019]: 0.0192
+
+ALL MATCH

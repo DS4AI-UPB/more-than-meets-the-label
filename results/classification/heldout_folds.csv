@@ -1,0 +1,36 @@
+fold,macro_f1,articles,heldout_reliable,heldout_unreliable,variant
+1,0.8311276415081195,3622,"context.ro, g4media.ro, tvrinfo.ro, zf.ro","luju.ro, secretele.com",plain
+2,0.5786994121156304,3638,"biziday.ro, euronews.ro, libertatea.ro, ziare.com","criterii.ro, napocanews.ro",plain
+3,0.7895844312349953,3650,"digi24.ro, edupedu.ro, romania.europalibera.org, stirileprotv.ro","activenews.ro, gandeste.org",plain
+4,0.5183759765330438,3092,"adevarul.ro, hotnews.ro, mediafax.ro, pressone.ro, recorder.ro","comisarul.ro, curentul.info",plain
+5,0.6113554033793914,3296,"agerpres.ro, news.ro, rador.ro, spotmedia.ro","flux24.ro, lovendal.ro",plain
+1,0.826120352367922,3622,"context.ro, g4media.ro, tvrinfo.ro, zf.ro","luju.ro, secretele.com",masked
+2,0.5428433724670272,3638,"biziday.ro, euronews.ro, libertatea.ro, ziare.com","criterii.ro, napocanews.ro",masked
+3,0.7874896044232429,3650,"digi24.ro, edupedu.ro, romania.europalibera.org, stirileprotv.ro","activenews.ro, gandeste.org",masked
+4,0.5180226406390422,3092,"adevarul.ro, hotnews.ro, mediafax.ro, pressone.ro, recorder.ro","comisarul.ro, curentul.info",masked
+5,0.6084424825723038,3296,"agerpres.ro, news.ro, rador.ro, spotmedia.ro","flux24.ro, lovendal.ro",masked
+1,0.8308840431246642,3622,"context.ro, g4media.ro, tvrinfo.ro, zf.ro","luju.ro, secretele.com",normalized
+2,0.5424809856669845,3638,"biziday.ro, euronews.ro, libertatea.ro, ziare.com","criterii.ro, napocanews.ro",normalized
+3,0.7851720470931343,3650,"digi24.ro, edupedu.ro, romania.europalibera.org, stirileprotv.ro","activenews.ro, gandeste.org",normalized
+4,0.5170502074277957,3092,"adevarul.ro, hotnews.ro, mediafax.ro, pressone.ro, recorder.ro","comisarul.ro, curentul.info",normalized
+5,0.6010263321950394,3296,"agerpres.ro, news.ro, rador.ro, spotmedia.ro","flux24.ro, lovendal.ro",normalized
+1,0.8133711994273938,3622,"context.ro, g4media.ro, tvrinfo.ro, zf.ro","luju.ro, secretele.com",entities
+2,0.5406225169496311,3638,"biziday.ro, euronews.ro, libertatea.ro, ziare.com","criterii.ro, napocanews.ro",entities
+3,0.7900887710550961,3650,"digi24.ro, edupedu.ro, romania.europalibera.org, stirileprotv.ro","activenews.ro, gandeste.org",entities
+4,0.5338732717448258,3092,"adevarul.ro, hotnews.ro, mediafax.ro, pressone.ro, recorder.ro","comisarul.ro, curentul.info",entities
+5,0.6210143693572542,3296,"agerpres.ro, news.ro, rador.ro, spotmedia.ro","flux24.ro, lovendal.ro",entities
+1,0.7963813246945475,3622,"context.ro, g4media.ro, tvrinfo.ro, zf.ro","luju.ro, secretele.com",content
+2,0.49172787088870995,3638,"biziday.ro, euronews.ro, libertatea.ro, ziare.com","criterii.ro, napocanews.ro",content
+3,0.7590953789361005,3650,"digi24.ro, edupedu.ro, romania.europalibera.org, stirileprotv.ro","activenews.ro, gandeste.org",content
+4,0.5025656034655814,3092,"adevarul.ro, hotnews.ro, mediafax.ro, pressone.ro, recorder.ro","comisarul.ro, curentul.info",content
+5,0.5817257176480478,3296,"agerpres.ro, news.ro, rador.ro, spotmedia.ro","flux24.ro, lovendal.ro",content
+1,0.7691734596493489,3622,"context.ro, g4media.ro, tvrinfo.ro, zf.ro","luju.ro, secretele.com",function
+2,0.6198079897734392,3638,"biziday.ro, euronews.ro, libertatea.ro, ziare.com","criterii.ro, napocanews.ro",function
+3,0.7496965442744257,3650,"digi24.ro, edupedu.ro, romania.europalibera.org, stirileprotv.ro","activenews.ro, gandeste.org",function
+4,0.5522979581637752,3092,"adevarul.ro, hotnews.ro, mediafax.ro, pressone.ro, recorder.ro","comisarul.ro, curentul.info",function
+5,0.6017494740730791,3296,"agerpres.ro, news.ro, rador.ro, spotmedia.ro","flux24.ro, lovendal.ro",function
+1,0.8007443604401008,3622,"context.ro, g4media.ro, tvrinfo.ro, zf.ro","luju.ro, secretele.com",masked_lead
+2,0.5227215330088542,3638,"biziday.ro, euronews.ro, libertatea.ro, ziare.com","criterii.ro, napocanews.ro",masked_lead
+3,0.770057693924969,3650,"digi24.ro, edupedu.ro, romania.europalibera.org, stirileprotv.ro","activenews.ro, gandeste.org",masked_lead
+4,0.5162879406160361,3092,"adevarul.ro, hotnews.ro, mediafax.ro, pressone.ro, recorder.ro","comisarul.ro, curentul.info",masked_lead
+5,0.5919389228970355,3296,"agerpres.ro, news.ro, rador.ro, spotmedia.ro","flux24.ro, lovendal.ro",masked_lead

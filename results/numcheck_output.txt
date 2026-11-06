@@ -1,0 +1,57 @@
+﻿# rona-outlets numcheck, 2026-11-02 11:49, results = M:\PhD\DS4A git\more-than-meets-the-label\results
+# M:\PycharmProjects\rona-outlets\paper\overleaf_cmm\main.tex (31 Oct 15:33)
+# M:\PycharmProjects\rona-outlets\paper\overleaf_cmm\supplement.tex (30 Oct 21:13)
+===== main.tex: 14 numbers not found in the results
+      050044 | ademy of Romanian Scientists, Ilfov 3, Bucharest, 050044, Romania}} \fi  \maketitle   
+       8,022 | anguages, and texts that occur under both labels (8,022, most of them articles of \ro
+     335,482 | lished by \ro{comisarul.ro}). The corpus contains 335,482 of 371,439 downloaded pages, 
+     371,439 | ro{comisarul.ro}). The corpus contains 335,482 of 371,439 downloaded pages, of which th
+     915,571 |  label of the outlet. Overall, the model selected 915,571 passages and proposed 4,012,1
+   4,012,114 |  the model selected 915,571 passages and proposed 4,012,114 target mentions. Every target
+       .0496 |  & 10.7 & 18.3 & 9.7 & $-8.6$ [$-15.8$, $-2.2$] & .0496 & $-5.7$ & .22 & 13 \\ Geopol
+       .0504 | entity and negativity about politics reach $\ph = .0504$. With the share of every out
+        0009 | D} Ana-Maria Luisa Mocanu \href{https://orcid.org/0009-0005-2646-4086}{https://orcid
+        0001 | rian-Octavian Truică \href{https://orcid.org/0000-0001-7292-4462}{https://orcid.org/
+        7292 | Octavian Truică \href{https://orcid.org/0000-0001-7292-4462}{https://orcid.org/0000-
+        4462 | ian Truică \href{https://orcid.org/0000-0001-7292-4462}{https://orcid.org/0000-0001-
+        6397 | -Simona Apostol \href{https://orcid.org/0000-0001-6397-4951}{https://orcid.org/0000-
+        4951 | na Apostol \href{https://orcid.org/0000-0001-6397-4951}{https://orcid.org/0000-0001-
+===== supplement.tex: 38 numbers not found in the results
+     929,586 | tems.} Target themes: every extracted target key (929,586 distinct keys) was represente
+       .0496 | conomy, public finance, infrastructure & $-8.6$ & .0496 & $-9.9$ & .025 & $-8.6$ & .0
+       .0504 | sovereignty, and values (4.2 points) reach $\ph = .0504$.  [htbp]  \tbl{Typical-Outle
+       .0498 |  share of the economy is 9.6 points lower ($\ph = .0498$) and their share of identity
+      .00625 | rection over eight macro-categories asks for $p < .00625$ of the smallest $p$ value of
+       .0520 | & .005 & .05 & .01 & .005 \\ \midrule 1 & equal & .0520 & .0100 & .0065 & .0520 & .01
+       .0100 |  .05 & .01 & .005 \\ \midrule 1 & equal & .0520 & .0100 & .0065 & .0520 & .0105 & .00
+       .0065 | 01 & .005 \\ \midrule 1 & equal & .0520 & .0100 & .0065 & .0520 & .0105 & .0070 \\ 1 
+       .0105 | drule 1 & equal & .0520 & .0100 & .0065 & .0520 & .0105 & .0070 \\ 1 & unequal & .066
+       .0070 | & equal & .0520 & .0100 & .0065 & .0520 & .0105 & .0070 \\ 1 & unequal & .0660 & .014
+       .0660 |  & .0065 & .0520 & .0105 & .0070 \\ 1 & unequal & .0660 & .0140 & .0065 & .0635 & .01
+       .0140 |  & .0520 & .0105 & .0070 \\ 1 & unequal & .0660 & .0140 & .0065 & .0635 & .0145 & .00
+       .0635 |  & .0070 \\ 1 & unequal & .0660 & .0140 & .0065 & .0635 & .0145 & .0075 \\ 4 & equal 
+       .0145 |  \\ 1 & unequal & .0660 & .0140 & .0065 & .0635 & .0145 & .0075 \\ 4 & equal & .0680 
+       .0075 | unequal & .0660 & .0140 & .0065 & .0635 & .0145 & .0075 \\ 4 & equal & .0680 & .0200 
+       .0680 | 40 & .0065 & .0635 & .0145 & .0075 \\ 4 & equal & .0680 & .0200 & .0145 & .0610 & .01
+       .0200 | 65 & .0635 & .0145 & .0075 \\ 4 & equal & .0680 & .0200 & .0145 & .0610 & .0195 & .01
+       .0610 | 45 & .0075 \\ 4 & equal & .0680 & .0200 & .0145 & .0610 & .0195 & .0130 \\ 4 & unequa
+       .0195 | 75 \\ 4 & equal & .0680 & .0200 & .0145 & .0610 & .0195 & .0130 \\ 4 & unequal & .070
+       .0130 | & equal & .0680 & .0200 & .0145 & .0610 & .0195 & .0130 \\ 4 & unequal & .0700 & .022
+       .0700 |  & .0145 & .0610 & .0195 & .0130 \\ 4 & unequal & .0700 & .0225 & .0125 & .0670 & .01
+       .0225 |  & .0610 & .0195 & .0130 \\ 4 & unequal & .0700 & .0225 & .0125 & .0670 & .0190 & .01
+       .0125 |  & .0195 & .0130 \\ 4 & unequal & .0700 & .0225 & .0125 & .0670 & .0190 & .0115 \\ 16
+       .0670 |  & .0130 \\ 4 & unequal & .0700 & .0225 & .0125 & .0670 & .0190 & .0115 \\ 16 & equal
+       .0190 |  \\ 4 & unequal & .0700 & .0225 & .0125 & .0670 & .0190 & .0115 \\ 16 & equal & .0915
+       .0115 | unequal & .0700 & .0225 & .0125 & .0670 & .0190 & .0115 \\ 16 & equal & .0915 & .0400
+       .0915 | 5 & .0125 & .0670 & .0190 & .0115 \\ 16 & equal & .0915 & .0400 & .0300 & .0840 & .03
+       .0400 | 5 & .0670 & .0190 & .0115 \\ 16 & equal & .0915 & .0400 & .0300 & .0840 & .0330 & .02
+       .0300 | 0 & .0190 & .0115 \\ 16 & equal & .0915 & .0400 & .0300 & .0840 & .0330 & .0250 \\ 16
+       .0840 | 0 & .0115 \\ 16 & equal & .0915 & .0400 & .0300 & .0840 & .0330 & .0250 \\ 16 & unequ
+       .0330 | 5 \\ 16 & equal & .0915 & .0400 & .0300 & .0840 & .0330 & .0250 \\ 16 & unequal & .09
+       .0250 | & equal & .0915 & .0400 & .0300 & .0840 & .0330 & .0250 \\ 16 & unequal & .0940 & .03
+       .0940 | & .0300 & .0840 & .0330 & .0250 \\ 16 & unequal & .0940 & .0395 & .0300 & .0820 & .03
+       .0395 | & .0840 & .0330 & .0250 \\ 16 & unequal & .0940 & .0395 & .0300 & .0820 & .0340 & .02
+       .0820 | & .0250 \\ 16 & unequal & .0940 & .0395 & .0300 & .0820 & .0340 & .0240 \\ \bottomrul
+       .0340 | \\ 16 & unequal & .0940 & .0395 & .0300 & .0820 & .0340 & .0240 \\ \bottomrule }  \te
+       .0240 | unequal & .0940 & .0395 & .0300 & .0820 & .0340 & .0240 \\ \bottomrule }  \textit{Not
+       .0016 | sets per design (Monte Carlo standard error about .0016 at a rate of .005).     \emph

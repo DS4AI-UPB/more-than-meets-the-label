@@ -1,0 +1,2 @@
+shared_targets,measure,mean_diff,mean_ci_low,mean_ci_high,p_mean_student,p_mean_cr2,outlets_a,outlets_b
+736,mean negative share over shared targets,0.06901885215290371,-0.012678341752807475,0.1453104896480638,0.0927907209279072,0.09671255020456386,19,10

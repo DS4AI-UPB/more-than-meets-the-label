@@ -1,0 +1,13 @@
+m_a,m_b,ratio,volume_sd,rho,dist,mean,tau,median_n,min_n,scenario,outer,reps,reject_betabinomial_chi2,reject_betabinomial_bootstrap
+10,10,4.0,1.5,0.0,beta,0.3,0.05,500.0,10,typical_null,200,99,0.085,0.045
+10,10,4.0,1.5,0.0,logitnormal,0.3,0.05,500.0,10,typical_null,200,99,0.085,0.04
+10,10,4.0,1.5,0.0,mixture,0.3,0.05,500.0,10,typical_null,200,99,0.065,0.03
+10,10,16.0,1.5,0.0,beta,0.3,0.05,500.0,10,typical_null,200,99,0.08,0.06
+10,10,16.0,1.5,0.0,logitnormal,0.3,0.05,500.0,10,typical_null,200,99,0.07,0.04
+10,10,16.0,1.5,0.0,mixture,0.3,0.05,500.0,10,typical_null,200,99,0.06,0.02
+21,10,4.0,1.5,0.0,beta,0.3,0.05,500.0,10,typical_null,200,99,0.08,0.055
+21,10,4.0,1.5,0.0,logitnormal,0.3,0.05,500.0,10,typical_null,200,99,0.07,0.03
+21,10,4.0,1.5,0.0,mixture,0.3,0.05,500.0,10,typical_null,200,99,0.075,0.055
+21,10,16.0,1.5,0.0,beta,0.3,0.05,500.0,10,typical_null,200,99,0.09,0.07
+21,10,16.0,1.5,0.0,logitnormal,0.3,0.05,500.0,10,typical_null,200,99,0.09,0.05
+21,10,16.0,1.5,0.0,mixture,0.3,0.05,500.0,10,typical_null,200,99,0.09,0.055

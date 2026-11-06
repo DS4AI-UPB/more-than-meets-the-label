@@ -1,0 +1,71 @@
+family,hypothesis,label,effect_measure,effect,p,test,p_holm_family,p_holm_all,p_bh_all
+style/outlet_tests,words,Words per article,mean_diff,69.43683307908134,0.6865394733267248,p_student,1.0,1.0,0.82858212298053
+style/outlet_tests,sentence_len,Words per sentence,mean_diff,-1.544674182606251,0.392323847099685,p_student,1.0,1.0,0.5604626387138357
+style/outlet_tests,ttr200,Type-token ratio (first 200 tokens),mean_diff,0.0210152481368367,0.0058541674346675,p_student,0.081958344085345,0.37466671581872,0.058541674346675
+style/outlet_tests,caps_per_1k,"All-caps words per 1,000 words",mean_diff,-1.2809732046922448,0.447598104850124,p_student,1.0,1.0,0.6129367555199304
+style/outlet_tests,exclam_per_1k,"Exclamation marks per 1,000 words",mean_diff,1.5269115421068329,0.0002741467073817,p_student,0.0041122006107255,0.0189161228093373,0.0095951347583595
+style/outlet_tests,question_per_1k,"Question marks per 1,000 words",mean_diff,1.369966415555859,0.1182206325215465,p_student,1.0,1.0,0.27696666666666664
+style/outlet_tests,quotes_per_1k,"Quotation marks per 1,000 words",mean_diff,0.3815659555364696,0.8719379989680324,p_student,1.0,1.0,0.9390101527348041
+style/outlet_tests,numbers_per_1k,"Numbers per 1,000 words",mean_diff,-4.060860836665203,0.3272416803103073,p_student,1.0,1.0,0.5090426138160336
+style/outlet_tests,first_person_per_1k,"First-person pronouns per 1,000 words",mean_diff,1.6349039931202216,0.1006567999555376,p_student,1.0,1.0,0.2709990768033705
+style/outlet_tests,second_person_per_1k,"Second-person pronouns per 1,000 words",mean_diff,0.433979080071657,0.0657063753257591,p_student,0.7884765039091092,1.0,0.1999759249044842
+style/outlet_tests,diacritics_per_100,Diacritics per 100 letters,mean_diff,0.3210970514874347,0.1706692333959345,p_student,1.0,1.0,0.3318568427143171
+style/outlet_tests,cedilla_share,Share of legacy cedilla letters,mean_diff,-0.1505693821974503,0.028288923438123,p_student,0.367756004695599,1.0,0.12411165554150475
+style/outlet_tests,title_words,Words per title,mean_diff,4.833377418965576,0.6048267316826585,p_student,1.0,1.0,0.7427696704874754
+style/outlet_tests,title_caps,All-caps share of title words,mean_diff,0.0199839026308443,0.225244517375871,p_student,1.0,1.0,0.4042850311874608
+style/outlet_tests,title_punct,Title ends with ! or ?,mean_diff,0.0323711186715819,0.4871785853069404,p_student,1.0,1.0,0.6315277957682561
+topics/main_tests,POLITICS,Politics and governance,mean_diff,0.009741255806623,0.8540767288361233,p_mean_student,1.0,1.0,0.9390101527348041
+topics/main_tests,JUSTICE_ORDER,Justice and public order,mean_diff,0.0694387836775242,0.3531098650990318,p_mean_student,1.0,1.0,0.537341099063744
+topics/main_tests,ECONOMY,"Economy, public finance and infrastructure",mean_diff,-0.0864987573014109,0.0051938163559772,p_mean_student,0.0415505308478176,0.33759806313851803,0.058541674346675
+topics/main_tests,GEOPOLITICS,Geopolitics and security,mean_diff,-0.0481043618692704,0.3784070292848162,p_mean_student,1.0,1.0,0.5518435843736903
+topics/main_tests,SOCIAL,Society and public services,mean_diff,0.0032203773624401,0.9694824593117384,p_mean_student,1.0,1.0,0.983428407609865
+topics/main_tests,IDENTITY_VALUES,"Identity, sovereignty and values",mean_diff,0.0376764260832026,0.1128943310884598,p_mean_student,0.7902603176192186,1.0,0.27696666666666664
+topics/main_tests,INFORMATION_SCIENCE,"Information, media and science",mean_diff,0.0120594928896975,0.912057100256549,p_mean_student,1.0,1.0,0.9528954778799765
+topics/main_tests,CULTURE_SPORT_LEISURE,"Culture, sport and leisure",mean_diff,0.0024667833511935,0.9506114977701764,p_mean_student,1.0,1.0,0.9785706594692992
+tone/strict_tests,POLITICS,Politics and governance,mean_diff,0.0764979780839497,0.1608815263020418,p_mean_student,0.9652891578122509,1.0,0.3312266717983214
+tone/strict_tests,JUSTICE_ORDER,Justice and public order,mean_diff,0.0503952877644924,0.2828341074218136,p_mean_student,0.9765087228549044,1.0,0.479225084051703
+tone/strict_tests,ECONOMY,"Economy, public finance and infrastructure",mean_diff,0.0611168637079325,0.2441271807137261,p_mean_student,0.9765087228549044,1.0,0.42722256624902066
+tone/strict_tests,GEOPOLITICS,Geopolitics and security,mean_diff,0.0501678444761283,0.1832398486071649,p_mean_student,0.9652891578122509,1.0,0.3396842105263158
+tone/strict_tests,SOCIAL,Society and public services,mean_diff,0.0497327949126959,0.3725672016236411,p_mean_student,0.9765087228549044,1.0,0.5518435843736903
+tone/strict_tests,IDENTITY_VALUES,"Identity, sovereignty and values",mean_diff,0.0112472571506525,0.8543341007141365,p_mean_student,0.9765087228549044,1.0,0.9390101527348041
+tone/strict_tests,INFORMATION_SCIENCE,"Information, media and science",mean_diff,0.118879583767628,0.0155675151370851,p_mean_student,0.10897260595959571,0.9651859384992763,0.1127
+themes/bertopic_tests,0,"nato, românia, sua, dan",topic_mean_diff,0.0002127812167016,0.9834284076098652,topic_p_mean_student,1.0,1.0,0.983428407609865
+themes/bertopic_tests,1,"art, csm, justiție, justiției",topic_mean_diff,0.093017680766759,0.3172674434269443,topic_p_mean_student,1.0,1.0,0.5047436599974113
+themes/bertopic_tests,2,"românia, lei, euro, milioane",topic_mean_diff,-0.0526882474670807,0.0394077493173106,topic_p_mean_student,0.7881549863462121,1.0,0.13466666666666666
+themes/bertopic_tests,3,"dumnezeu, românia, sfântul, hristos",topic_mean_diff,0.0948200429409757,0.1434911689203898,topic_p_mean_student,1.0,1.0,0.3043752068008268
+themes/bertopic_tests,4,"ciucu, bucurești, primăria, lei",topic_mean_diff,-0.0114679716621247,0.3139574358996905,topic_p_mean_student,1.0,1.0,0.5047436599974113
+themes/bertopic_tests,5,"euro, turiști, turiștii, românia",topic_mean_diff,-0.0083197793589221,0.071100655402053,topic_p_mean_student,1.0,1.0,0.20737691158932126
+themes/bertopic_tests,6,"dronă, drone, aerian, drona",topic_mean_diff,-0.0109721933535348,0.0365988898174418,topic_p_mean_student,0.7685766861662777,1.0,0.13466666666666666
+themes/bertopic_tests,7,"învățământ, educației, școlar, elevii",topic_mean_diff,-0.0376389331033788,0.2875350504310218,topic_p_mean_student,1.0,1.0,0.479225084051703
+themes/bertopic_tests,8,"sănătate, sănătății, medicale, medical",topic_mean_diff,0.002743842490189,0.8679436054587188,topic_p_mean_student,1.0,1.0,0.9390101527348041
+themes/bertopic_tests,9,"film, the, filmul, filmului",topic_mean_diff,-0.0083749773245596,0.0080389311322231,topic_p_mean_student,0.20901220943780058,0.5064526613300553,0.07034064740695212
+themes/bertopic_tests,10,"groenlanda, trump, groenlandei, sua",topic_mean_diff,-0.0019943874028104,0.464305316324468,topic_p_mean_student,1.0,1.0,0.6132334366549578
+themes/bertopic_tests,11,"auto, dacia, electrice, mașini",topic_mean_diff,-0.007881993597872,0.0283683784094868,topic_p_mean_student,0.6524727034181964,1.0,0.12411165554150475
+themes/bertopic_tests,12,"psd, bolojan, pnl, guvern",topic_mean_diff,-0.0054963202011955,0.9007735248098936,topic_p_mean_student,1.0,1.0,0.9528954778799765
+themes/bertopic_tests,13,"ucraina, rusia, ucrainei, zelenski",topic_mean_diff,-0.0295085390788829,0.1698450797159507,topic_p_mean_student,1.0,1.0,0.3318568427143171
+themes/bertopic_tests,14,"litru, lei, motorină, prețul",topic_mean_diff,-0.0064181455714618,0.1279615775238931,topic_p_mean_student,1.0,1.0,0.28894549763459726
+themes/bertopic_tests,15,"ungaria, magyar, orban, viktor",topic_mean_diff,-0.000779754694791,0.8630233946865954,topic_p_mean_student,1.0,1.0,0.9390101527348041
+themes/bertopic_tests,16,"polițiștii, persoane, bărbat, bărbatul",topic_mean_diff,-0.0090713370604912,0.8024161165525967,topic_p_mean_student,1.0,1.0,0.9361521359780295
+themes/bertopic_tests,17,"aeroportul, zbor, avion, zboruri",topic_mean_diff,-0.0087319518061716,0.0010699590425856,topic_p_mean_student,0.0310288122349824,0.07275721489582081,0.0241665767612465
+themes/bertopic_tests,18,"trebuie, timp, oferă, sănătate",topic_mean_diff,-0.0273325995075482,0.0249880248235909,topic_p_mean_student,0.60154504295337,1.0,0.12411165554150475
+themes/bertopic_tests,19,"grade, cod, temperaturile, anm",topic_mean_diff,-0.0141006084524326,0.0013809472434998,topic_p_mean_student,0.038666522817994396,0.0925234653144866,0.0241665767612465
+themes/bertopic_tests,20,"iranul, iran, iranului, trump",topic_mean_diff,-0.0164303904180183,0.4222579889843032,topic_p_mean_student,1.0,1.0,0.5911611845780245
+themes/bertopic_tests,21,"mama, uitat, făcut, timp",topic_mean_diff,0.0957536915499828,0.4553244469576626,topic_p_mean_student,1.0,1.0,0.6129367555199304
+themes/bertopic_tests,22,"putea, nasa, timp, știință",topic_mean_diff,0.0790418730268529,0.8008195090363683,topic_p_mean_student,1.0,1.0,0.9361521359780295
+themes/bertopic_tests,23,"eurovision, tvr, românia, antena",topic_mean_diff,-0.0091678378736198,0.0459920051253416,topic_p_mean_student,0.8738480973814904,1.0,0.14633819812608692
+themes/bertopic_tests,24,"artificială, inteligența, inteligență, openai",topic_mean_diff,-0.0293135283273602,0.0020255380994366,topic_p_mean_student,0.0546895286847882,0.1336855145628156,0.0283575333921124
+themes/bertopic_tests,25,"căldură, persoane, autoritățile, aproximativ",topic_mean_diff,-0.0189334360681794,0.0001831928610474,topic_p_mean_student,0.005495785831422,0.012823500273318,0.0095951347583595
+themes/bertopic_tests,26,"trump, donald, sua, american",topic_mean_diff,-0.0041302003259706,0.5958195050906759,topic_p_mean_student,1.0,1.0,0.7427696704874754
+themes/bertopic_tests,27,"fcsb, echipa, minutul, meci",topic_mean_diff,-0.0337601713654882,0.031964279534043,topic_p_mean_student,0.703214149748946,1.0,0.1316176216107653
+themes/bertopic_tests,28,"maduro, venezuela, sua, trump",topic_mean_diff,-0.00215615893864,0.553820044635927,topic_p_mean_student,1.0,1.0,0.7048618749911799
+themes/bertopic_tests,29,"wta, open, locul, cîrstea",topic_mean_diff,-0.0109204490309258,0.0240618017181348,topic_p_mean_student,0.60154504295337,1.0,0.12411165554150475
+unsupervised/tests,vocabulary,,r2,0.0734045044335239,0.0161,p_welch_wd,0.161,0.9821,0.1127
+unsupervised/tests,function words,,r2,0.086958247586651,0.0373,p_welch_wd,0.2611,1.0,0.13466666666666666
+unsupervised/tests,style,,r2,0.103934817802722,0.0196,p_welch_wd,0.1764,1.0,0.12411165554150475
+unsupervised/tests,embeddings,,r2,0.0770458781452613,0.1844,p_welch_wd,0.438,1.0,0.3396842105263158
+unsupervised/tests,topics (bertopic),,r2,0.0781315394065733,0.0266,p_welch_wd,0.2128,1.0,0.12411165554150475
+unsupervised/tests,topics (lda),,r2,0.070792189306922,0.0404,p_welch_wd,0.2611,1.0,0.13466666666666666
+unsupervised/tests,topics (nmf),,r2,0.0511234431322489,0.1364,p_welch_wd,0.438,1.0,0.298375
+unsupervised/tests,categories,,r2,0.0596839710180884,0.1187,p_welch_wd,0.438,1.0,0.27696666666666664
+unsupervised/tests,target themes,,r2,0.0672846373318361,0.0772,p_welch_wd,0.386,1.0,0.21616
+unsupervised/tests,tone,,r2,0.0717455585455613,0.1095,p_welch_wd,0.438,1.0,0.27696666666666664

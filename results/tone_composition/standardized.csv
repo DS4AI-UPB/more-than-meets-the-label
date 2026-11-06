@@ -1,0 +1,2 @@
+measure,mean_diff,mean_ci_low,mean_ci_high,p_mean_student,p_mean_cr2,outlets_a,outlets_b
+negative share standardized to the entity-type mix,0.06949946326005513,-0.018852768048762725,0.1507602431325918,0.10318968103189681,0.11036758770069216,21,10

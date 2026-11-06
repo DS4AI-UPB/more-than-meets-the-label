@@ -1,0 +1,11 @@
+group,outlet,articles,called_unreliable,stratum
+unreliable,antena3.ro,1000,0.148,mass
+unreliable,dcnews.ro,1000,0.285,mass
+unreliable,explozivnews24.ro,83,0.6987951807228916,late
+unreliable,grupul.ro,10,0.9,late
+unreliable,impactpress.ro,1000,0.965,late
+unreliable,recentnews.ro,512,0.255859375,late
+unreliable,rol.ro,1000,0.243,mass
+unreliable,romaniatv.net,1000,0.29,mass
+unreliable,stiripesurse.ro,1000,0.196,mass
+unreliable,ziaruldegarda.ro,16,0.9375,late

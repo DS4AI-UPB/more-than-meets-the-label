@@ -1,0 +1,4 @@
+neighbours_of,observed,outlets,expected,p,min_articles,tokens
+unreliable outlets,8,10,3.10156,0.007639923600763992,50,20000
+reliable outlets,17,20,13.0961,0.08924910750892491,50,20000
+all outlets,25,30,16.19766,0.0016499835001649984,50,20000

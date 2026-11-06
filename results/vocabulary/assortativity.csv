@@ -1,0 +1,4 @@
+neighbours_of,observed,outlets,expected,p
+unreliable outlets,5,10,3.00763,0.1993080069199308
+reliable outlets,18,21,13.9933,0.12817871821281787
+all outlets,23,31,17.00093,0.02079979200207998

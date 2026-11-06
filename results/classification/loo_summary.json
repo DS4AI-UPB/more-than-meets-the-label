@@ -1,0 +1,19 @@
+{
+  "models": 31,
+  "pooled_macro_f1": 0.6723348786977835,
+  "mean_outlet_accuracy_reliable": 0.7679353225265375,
+  "mean_outlet_accuracy_unreliable": 0.5630852735174907,
+  "recall_reliable": 0.8027517632096196,
+  "recall_unreliable": 0.552202566770725,
+  "balanced_accuracy": 0.6774771649901723,
+  "auroc": 0.7153719699249255,
+  "auprc": 0.7422213324333997,
+  "outlets_reliable": 21,
+  "outlet_recall_reliable": 0.7679353225265375,
+  "outlet_accuracy_reliable": 0.9523809523809523,
+  "outlets_unreliable": 10,
+  "outlet_recall_unreliable": 0.5630852735174907,
+  "outlet_accuracy_unreliable": 0.6,
+  "outlet_recall_mean": 0.6655102980220141,
+  "outlet_accuracy": 0.8387096774193549
+}
