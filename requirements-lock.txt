@@ -1,4 +1,4 @@
-outletwise @ git+https://github.com/YOUR_USER/outletwise@v0.1.0
+outletwise @ git+https://github.com/DS4AI-UPB/outletwise@v0.1.0
 numpy==2.5.3
 pandas==3.0.5
 scipy==1.18.1

@@ -7,7 +7,7 @@ Ana-Maria Luisa Mocanu, Ciprian-Octavian Truică, Elena-Simona Apostol
 
 [![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Built on outletwise](https://img.shields.io/badge/built%20on-outletwise-orange)](https://github.com/YOUR_USER/outletwise)
+[![Built on outletwise](https://img.shields.io/badge/built%20on-outletwise-orange)](https://github.com/DS4AI-UPB/outletwise)
 
 </div>
 
@@ -76,7 +76,7 @@ Every difference is *listed minus established* (the code calls the groups `unrel
 ## Setup
 
 The outlet-level statistics (estimands, tests, calibration, the simulation study) live in a separate library,
-[outletwise](https://github.com/YOUR_USER/outletwise), which this repository installs at a pinned version
+[outletwise](https://github.com/DS4AI-UPB/outletwise), which this repository installs at a pinned version
 (`v0.1.0`), so the paper's results do not change when the library does. To work on both at once, install your
 local copy of the library after the steps below: `python -m pip install -e ../outletwise`.
 
