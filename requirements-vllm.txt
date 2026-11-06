@@ -1,0 +1,4 @@
+vllm==0.31.0
+transformers==5.17.0
+flashinfer-python==0.7.0.post1
+huggingface_hub[cli]>=0.30

@@ -1,0 +1,7 @@
+outletwise @ git+https://github.com/YOUR_USER/outletwise@v0.1.0
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.9
+requests>=2.31

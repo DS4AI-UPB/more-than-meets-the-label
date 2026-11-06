@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rona-outlets"
+version = "1.1.0"
+description = "Estimands and outlet-level tests for comparing news outlets grouped by source labels"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+  { name = "Ana-Maria Luisa Mocanu" },
+  { name = "Ciprian-Octavian Truică" },
+  { name = "Elena-Simona Apostol" },
+]
+dependencies = [
+  "outletwise @ git+https://github.com/YOUR_USER/outletwise@v0.2.0",
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "requests>=2.31"]
+llm = ["requests>=2.31"]
+gpu = [
+  "torch>=2.4",
+  "transformers>=4.44",
+  "sentence-transformers>=3.0",
+  "umap-learn>=0.5",
+]
+
+[project.scripts]
+rona-outlets = "rona_outlets.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rona_outlets = ["reporting/fonts/*.ttf", "reporting/fonts/OFL.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+markers = ["slow: end-to-end runs on the synthetic project"]
+filterwarnings = ["ignore::RuntimeWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E731", "B008", "B905", "SIM108", "SIM115", "SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/mock_vllm.py" = ["E402"]

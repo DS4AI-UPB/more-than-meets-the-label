@@ -1,0 +1,5 @@
+-r requirements.txt
+torch>=2.4
+transformers>=4.44
+sentence-transformers>=3.0
+umap-learn>=0.5
