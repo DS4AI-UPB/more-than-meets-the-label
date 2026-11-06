@@ -7,7 +7,7 @@ Ana-Maria Luisa Mocanu, Ciprian-Octavian Truică, Elena-Simona Apostol
 
 [![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Built on outletwise](https://img.shields.io/badge/built%20on-outletwise-orange)](https://github.com/YOUR_USER/outletwise)
+[![Built on outletwise]([https://img.shields.io/badge/built%20on-outletwise-orange)](https://github.com/YOUR_USER/outletwise](https://github.com/DS4AI-UPB/outletwise))
 
 </div>
 
