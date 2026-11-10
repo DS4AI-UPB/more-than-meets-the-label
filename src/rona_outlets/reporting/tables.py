@@ -602,6 +602,9 @@ class Tables:
         if not self.store.has("selection", "tests"):
             return "% the selection analysis was skipped (no random control passages)"
         t = self.store.read("selection", "tests")
+        # on the common outlet set (enough mentions in both passage types) the selection effect equals the
+        # difference of the two columns; older result files have only the per-passage-type sets
+        c = "_common" if "diff_selected_common" in t.columns else ""
         return "\n".join(
             row(
                 [

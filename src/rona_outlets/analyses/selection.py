@@ -149,6 +149,10 @@ def run(ctx: Context) -> dict:
         ].replace(0, np.nan)
         gap_rows.append(per.assign(unit=unit))
         row = {"unit": unit, "name": "all units" if unit == ALL else ctx.taxonomy.name(unit)}
+        # the common set: outlets with at least min_outlet_mentions in both passage types. The difference in
+        # differences is computed on it, so the "_common" columns satisfy did == diff_selected_common -
+        # diff_random_common; the unsuffixed columns keep every outlet eligible for that passage type alone.
+        eligible = per[(per["n_selected"] >= spec.min_outlet_mentions) & (per["n_random"] >= spec.min_outlet_mentions)]
         for sel in ("random", "selected"):
             for frame, suffix in ((per, ""), (eligible, "_common")):
                 c = U.counts(frame.rename(columns={f"k_{sel}": "k", f"n_{sel}": "n"}), spec.min_outlet_mentions)
