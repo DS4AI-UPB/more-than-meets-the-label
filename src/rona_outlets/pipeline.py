@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import platform
+import re
 import time
 from pathlib import Path
 
@@ -238,7 +239,7 @@ def run(
                     "package": f"rona-outlets {__version__}",
                     "python": platform.python_version(),
                     "libraries": _versions(),
-                    "settings": as_dict(settings),
+                    "settings": _without_local_paths(as_dict(settings), settings.root),
                     "analyses": runs,
                 }
             ),
@@ -248,6 +249,27 @@ def run(
         encoding="utf-8",
     )
     return results
+
+
+def _without_local_paths(settings: dict, root: Path) -> dict:
+    """The settings as the manifest records them: paths inside the repository relative to it, paths outside it
+    reduced to their last component, so that the manifest carries no path of the machine it was produced on."""
+    root = Path(root).resolve()
+
+    def fix(v):
+        if isinstance(v, dict):
+            return {k: fix(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [fix(x) for x in v]
+        if isinstance(v, str) and (Path(v).is_absolute() or re.match(r"^[A-Za-z]:[\\/]", v)):
+            p = Path(v)
+            try:
+                return p.resolve().relative_to(root).as_posix()
+            except ValueError:
+                return f"<outside the repository>/{p.name}"
+        return v
+
+    return fix(settings)
 
 
 def _versions() -> dict[str, str]:

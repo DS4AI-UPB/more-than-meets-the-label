@@ -68,6 +68,6 @@ def needs(*tables) -> Callable[[Context], str | None]:
 
     def check(ctx: Context) -> str | None:
         absent = [t.filename() for t in tables if not ctx.data.has(t)]
-        return f"missing {', '.join(absent)} in {ctx.data.data_dir}" if absent else None
+        return f"missing {', '.join(absent)} in the data folder" if absent else None
 
     return check

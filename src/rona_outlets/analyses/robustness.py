@@ -77,7 +77,11 @@ def jackknife(
     outlets = sorted({o for _, _, c in items for o in c.outlet})
     runs = []
     for o in outlets:
-        runs.append(_tests([(u, ms, c.without(o)) for u, ms, c in items], n_perm, seed, residual, exact).assign(left_out=o))
+        # an outlet below a measure's minimum volume is absent from that measure's counts: leaving it out is then a
+        # no-op (the run repeats the full-sample test), as in the in-repo stats package that produced the results,
+        # whereas outletwise >= 0.3 raises on an unknown outlet
+        left = [(u, ms, c.without(o) if o in set(c.outlet) else c) for u, ms, c in items]
+        runs.append(_tests(left, n_perm, seed, residual, exact).assign(left_out=o))
     runs = pd.concat(runs, ignore_index=True)
     rows = []
     for (unit, measure), g in runs.groupby(["unit", "measure"], sort=False):
@@ -230,10 +234,10 @@ def thresholds(
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
 
 
-def tipping(items: list[tuple], n_perm: int, seed: int) -> pd.DataFrame:
+def tipping(items: list[tuple], n_perm: int, seed: int, exact: bool = False) -> pd.DataFrame:
     from rona_outlets.analyses.estimands import outlet_tests
 
-    s = OutletTestSettings(permutations=n_perm, bootstrap=0)
+    s = OutletTestSettings(permutations=n_perm, bootstrap=0, exact=exact)
     rows = []
     for unit, measure, c in items:
         row = {
@@ -341,7 +345,7 @@ def run(ctx: Context) -> dict:
     if r.thresholds:
         n_perm = ctx.settings.outlet_tests.permutations
         ctx.store.write(NAME, "thresholds", thresholds(items, tuple(r.thresholds), n_perm, ctx.seed, residual, ex))
-    ctx.store.write(NAME, "tipping", tipping(items, r.jackknife_permutations, ctx.seed))
+    ctx.store.write(NAME, "tipping", tipping(items, r.jackknife_permutations, ctx.seed, ex))
     ctx.store.write(NAME, "variance_partition", partition(items, ctx.seed))
     if r.common_window and ctx.data.has(S.ARTICLES):
         crawl = set(ctx.registry.flagged("crawl_dated")) if "crawl_dated" in ctx.registry.table else set()

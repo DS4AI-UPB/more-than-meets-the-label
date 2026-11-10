@@ -150,19 +150,19 @@ def run(ctx: Context) -> dict:
         gap_rows.append(per.assign(unit=unit))
         row = {"unit": unit, "name": "all units" if unit == ALL else ctx.taxonomy.name(unit)}
         for sel in ("random", "selected"):
-            c = U.counts(per.rename(columns={f"k_{sel}": "k", f"n_{sel}": "n"}), spec.min_outlet_mentions)
-            perm = permutation_test(c, s.permutations, ctx.seed)
-            lo, hi = bootstrap_interval(c, s.bootstrap, ctx.seed)
-            row.update(
-                {
-                    f"diff_{sel}": perm["diff"],
-                    f"ci_low_{sel}": lo,
-                    f"ci_high_{sel}": hi,
-                    f"p_{sel}": perm["p"],
-                    f"outlets_{sel}": perm["outlets_a"] + perm["outlets_b"],
-                }
-            )
-        eligible = per[(per["n_selected"] >= spec.min_outlet_mentions) & (per["n_random"] >= spec.min_outlet_mentions)]
+            for frame, suffix in ((per, ""), (eligible, "_common")):
+                c = U.counts(frame.rename(columns={f"k_{sel}": "k", f"n_{sel}": "n"}), spec.min_outlet_mentions)
+                perm = permutation_test(c, s.permutations, ctx.seed)
+                lo, hi = bootstrap_interval(c, s.bootstrap, ctx.seed)
+                row.update(
+                    {
+                        f"diff_{sel}{suffix}": perm["diff"],
+                        f"ci_low_{sel}{suffix}": lo,
+                        f"ci_high_{sel}{suffix}": hi,
+                        f"p_{sel}{suffix}": perm["p"],
+                        f"outlets_{sel}{suffix}": perm["outlets_a"] + perm["outlets_b"],
+                    }
+                )
         row.update(did_test(eligible, s.permutations, ctx.seed))
         test_rows.append(row)
     tests = pd.DataFrame(test_rows)

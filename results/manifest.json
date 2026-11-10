@@ -11,12 +11,12 @@
   },
   "settings": {
     "seed": 13,
-    "root": "M:\\PhD\\DS4A git\\more-than-meets-the-label",
+    "root": ".",
     "paths": {
-      "raw": "M:/PycharmProjects/rona-outlets/data/raw",
-      "data": "M:/PycharmProjects/rona-outlets/data",
-      "cleaning": "M:/PycharmProjects/rona-outlets/data/cleaning",
-      "annotations": "M:/PycharmProjects/rona-outlets/data/annotations",
+      "raw": "<outside the repository>/raw",
+      "data": "<outside the repository>/data",
+      "cleaning": "<outside the repository>/cleaning",
+      "annotations": "<outside the repository>/annotations",
       "results": "results",
       "outlets": "config/outlets.csv",
       "macro_categories": "config/macro_categories.json",
@@ -467,7 +467,7 @@
       "workers": 0
     },
     "strata": {
-      "data": "M:/PycharmProjects/rona-outlets/data/mass",
+      "data": "<outside the repository>/mass",
       "comparisons": [
         {
           "name": "established vs mass-audience listed outlets",
@@ -744,10 +744,9 @@
           "unreliable"
         ]
       },
-      "fingerprint": "5bd1478a641680bc",
-      "seconds": 12.8,
-      "paper": "new (docs/IMPROVEMENTS.md, M3)",
-      "finished": "2026-10-29T01:56:49"
+      "fingerprint": "82c305777c9cfa53",
+      "seconds": 24.9,
+      "finished": "2026-11-10T14:41:47"
     },
     "factcheck": {
       "status": "ok",
@@ -775,7 +774,7 @@
     },
     "safety": {
       "status": "skipped",
-      "detail": "missing screening.csv in M:\\PycharmProjects\\rona-outlets\\data"
+      "detail": "missing screening.csv in the data folder"
     },
     "macro_validation": {
       "status": "ok",
@@ -803,10 +802,9 @@
         "specification": "main",
         "group_definitions": 7
       },
-      "fingerprint": "5bd1478a641680bc",
-      "seconds": 166.3,
-      "paper": "new (docs/IMPROVEMENTS.md)",
-      "finished": "2026-10-29T01:56:17"
+      "fingerprint": "82c305777c9cfa53",
+      "seconds": 4891.1,
+      "finished": "2026-11-10T16:03:18"
     },
     "validation": {
       "status": "skipped",

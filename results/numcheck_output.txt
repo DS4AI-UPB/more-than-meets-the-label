@@ -1,6 +1,6 @@
-﻿# rona-outlets numcheck, 2026-11-02 11:49, results = M:\PhD\DS4A git\more-than-meets-the-label\results
-# M:\PycharmProjects\rona-outlets\paper\overleaf_cmm\main.tex (31 Oct 15:33)
-# M:\PycharmProjects\rona-outlets\paper\overleaf_cmm\supplement.tex (30 Oct 21:13)
+﻿# rona-outlets numcheck, 2026-11-02 11:49, results = results
+# main.tex (31 Oct 15:33)
+# supplement.tex (30 Oct 21:13)
 ===== main.tex: 14 numbers not found in the results
       050044 | ademy of Romanian Scientists, Ilfov 3, Bucharest, 050044, Romania}} \fi  \maketitle   
        8,022 | anguages, and texts that occur under both labels (8,022, most of them articles of \ro
