@@ -1,5 +1,0 @@
-11:44:50 strata           running (the mass-audience listed outlets (another data folder) against established and small listed outlets)
-11:46:36 strata           ok in 105.3s: {'comparisons': 3, 'called_unreliable_mean': 0.492}
-11:46:36 primary          running (the primary test of every hypothesis in one table, corrected within and across families)
-11:46:36 primary          ok in 0.0s: {'tests': 70, 'families': 5, 'holm_family_significant': 5, 'holm_all_significant': 2, 'missing': []}
-exit=0  
