@@ -52,24 +52,24 @@ and checked with Qwen3.6 27B.
 
 Paths starting with `outletwise/` are in the library; all other paths are under `src/rona_outlets/`.
 
-| Paper | Analysis (`rona-outlets run --only ...`) | Code | Output |
-|---|---|---|---|
-| Estimands (Eq. 1) | every outlet-level analysis | `analyses/estimands.py`, `outletwise/outlet_level.py` | `results/<analysis>/*_tests.csv` |
-| Partition of the variation (Eq. 2), Table 6 | `robustness` | `outletwise/clustering.py` | `tab_variance_partition.tex` |
-| Tests under the observed design, Figure 1 | `calibration` | `outletwise/calibration.py`, `outletwise/betabinomial.py`, `outletwise/glmm.py` | `fig_calibration.pdf` |
-| General simulation, Table 2 | `simstudy` (opt-in, about 1.5 h) | `outletwise/simstudy.py` | `tab_simstudy_size.tex` |
-| MDE and equivalence | `nulls`, `calibration` | `outletwise/power.py` | `tab_topics.tex`, `tab_tone.tex` |
-| Analytic sample, Table 1, Table A1 | `composition` | `analyses/composition.py` | `tab_corpus.tex`, `tab_outlets.tex` |
-| Classifiers, Table 3, Figure 2 | `classification` (+ `embed`, `finetune`) | `analyses/classification.py`, `finetune.py` | `tab_baseline.tex`, `fig1_outlet_accuracy.pdf` |
-| Style, Table 4 | `style` | `analyses/style.py` | `tab_style.tex` |
-| Topics and tone, Table 5 | `topics`, `tone` | `analyses/topics.py`, `analyses/tone.py`, `analyses/units.py` | `tab_topics.tex`, `tab_tone.tex` |
-| Robustness, Table 7 | `robustness`, `strata`, `models` | `analyses/robustness.py`, `analyses/strata.py` | `results/robustness/`, `results/strata/` |
-| Checks of the measurement, Table A2 | `models`, `agreement`, `selection`, `validation` | `analyses/models.py`, `analyses/selection.py`, `analyses/validation.py` | `tab_models.tex`, `tab_selection.tex` |
-| Primary tests across families | `primary` | `analyses/primary.py` | `tab_primary.tex` |
-| Groups without labels | `unsupervised` | `outletwise/multivariate.py` | `tab_unsupervised.tex` |
-| Topic models and target themes | `themes` | `themes/`, `analyses/themes.py` | `results/themes/` |
-| Outlet vocabularies | `vocabulary` | `stats/lexical.py` | `tab_words.tex`, `tab_neighbours.tex` |
-| Macro-categories | `macro_validation` | `analyses/macro_validation.py` | `macro_validation.pdf` |
+| Paper                           | Analysis (`rona-outlets run --only ...`) | Code | Output |
+|---------------------------------|---|---|---|
+| Estimands (Eq. 1)               | every outlet-level analysis | `analyses/estimands.py`, `outletwise/outlet_level.py` | `results/<analysis>/*_tests.csv` |
+| Partition of the variation      | `robustness` | `outletwise/clustering.py` | `tab_variance_partition.tex` |
+| Tests under the observed design | `calibration` | `outletwise/calibration.py`, `outletwise/betabinomial.py`, `outletwise/glmm.py` | `fig_calibration.pdf` |
+| General simulation              | `simstudy` | `outletwise/simstudy.py` | `tab_simstudy_size.tex` |
+| MDE and equivalence             | `nulls`, `calibration` | `outletwise/power.py` | `tab_topics.tex`, `tab_tone.tex` |
+| Analytic sample                 | `composition` | `analyses/composition.py` | `tab_corpus.tex`, `tab_outlets.tex` |
+| Classifiers                     | `classification` (+ `embed`, `finetune`) | `analyses/classification.py`, `finetune.py` | `tab_baseline.tex`, `fig1_outlet_accuracy.pdf` |
+| Style                           | `style` | `analyses/style.py` | `tab_style.tex` |
+| Topics and tone                 | `topics`, `tone` | `analyses/topics.py`, `analyses/tone.py`, `analyses/units.py` | `tab_topics.tex`, `tab_tone.tex` |
+| Robustness                      | `robustness`, `strata`, `models` | `analyses/robustness.py`, `analyses/strata.py` | `results/robustness/`, `results/strata/` |
+| Checks of the measurement       | `models`, `agreement`, `selection`, `validation` | `analyses/models.py`, `analyses/selection.py`, `analyses/validation.py` | `tab_models.tex`, `tab_selection.tex` |
+| Primary tests across families   | `primary` | `analyses/primary.py` | `tab_primary.tex` |
+| Groups without labels           | `unsupervised` | `outletwise/multivariate.py` | `tab_unsupervised.tex` |
+| Topic models and target themes  | `themes` | `themes/`, `analyses/themes.py` | `results/themes/` |
+| Outlet vocabularies             | `vocabulary` | `stats/lexical.py` | `tab_words.tex`, `tab_neighbours.tex` |
+| Macro-categories                | `macro_validation` | `analyses/macro_validation.py` | `macro_validation.pdf` |
 
 Every difference is *listed minus established* (the code calls the groups `unreliable` and `reliable`).
 
