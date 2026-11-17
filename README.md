@@ -180,7 +180,7 @@ make test                                # pytest -q
 | `embed`, `themes`, `finetune` | embeddings, topic models and target themes, transformer classifiers |
 | `run`, `tables`, `figures`, `report`, `all` | analyses and their outputs |
 | `check-data` | which input tables exist and whether they follow the data contract |
-| `validation-sample` | the hand-validation sample of the model's labels |
+| `validation-sample` | the hand-validation sample of the model's labels; the coders' workbooks are then checked, adjudicated and exported with `python scripts/hand_validation/collect_labels.py FOLDER COMMAND` (`pip install -e ".[validation]"`; `--help` lists the commands) |
 | `numcheck FILE.tex` | numbers of a manuscript that occur in no result file |
 | `demo FOLDER [--from-raw]` | a synthetic project, run end to end |
 

@@ -27,6 +27,10 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "requests>=2.31"]
 llm = ["requests>=2.31"]
+validation = [
+  "openpyxl>=3.1",
+  "agreemint @ git+https://github.com/DS4AI-UPB/agreemint@d9bac73301a70a45567a6dd4441d15708b2fd92d",
+]
 gpu = [
   "torch>=2.4",
   "transformers>=4.44",
