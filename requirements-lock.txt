@@ -1,12 +1,13 @@
 outletwise @ git+https://github.com/DS4AI-UPB/outletwise@v0.1.0
-numpy==2.5.3
-pandas==3.0.5
+agreemint @ git+https://github.com/DS4AI-UPB/agreemint@d9bac73301a70a45567a6dd4441d15708b2fd92d
+numpy==2.5.4
+pandas==3.0.6
 scipy==1.18.1
 scikit-learn==1.9.1
 matplotlib==3.11.2
 requests==2.34.2
-torch==2.14.1
-transformers==5.19.0
+torch==2.11.0
+transformers==5.20.2
 sentence-transformers==6.1.0
 umap-learn==0.5.12
 huggingface_hub==1.33.0
