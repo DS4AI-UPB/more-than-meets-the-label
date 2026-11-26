@@ -7,7 +7,6 @@ import logging
 import os
 from collections import Counter, defaultdict
 from collections.abc import Iterator
-from dataclasses import asdict
 from pathlib import Path
 
 import pandas as pd
@@ -19,7 +18,10 @@ from rona_outlets.corpus.textrules import (
     is_romanian,
     is_title_repeat,
     paragraph_keys,
+    sentence_key,
+    sentence_keys,
     split_paragraphs,
+    split_sentences,
     text_hash,
 )
 from rona_outlets.utils.hashing import quick_fingerprint
@@ -120,20 +122,103 @@ def pass1(files: list[Path], work: Path, s: CleaningSettings) -> tuple[dict[str,
     return boiler, counts
 
 
-def clean_text(text: str, title: str, boilerplate: set[int]) -> tuple[str, list[str]]:
-    kept, removed = [], []
+def _paragraph_dropped(i: int, paragraph: str, title: str, boilerplate: set[int], any_kept: bool) -> bool:
+    """Whether paragraph-level cleaning removes the i-th paragraph (a title repeat at the top, a promotional line or
+    caption, or a paragraph with a key in the outlet's boilerplate)."""
+    return (
+        not any_kept
+        and i < 3
+        and is_title_repeat(paragraph, title)
+        or is_promo_or_caption(paragraph)
+        or any(k in boilerplate for k in paragraph_keys(paragraph))
+    )
+
+
+def kept_paragraphs(text: str, title: str, boilerplate: set[int]) -> Iterator[str]:
+    """The paragraphs that paragraph-level cleaning keeps."""
+    any_kept = False
     for i, paragraph in enumerate(split_paragraphs(text)):
-        if (
-            not kept
-            and i < 3
-            and is_title_repeat(paragraph, title)
-            or is_promo_or_caption(paragraph)
-            or any(k in boilerplate for k in paragraph_keys(paragraph))
-        ):
+        if not _paragraph_dropped(i, paragraph, title, boilerplate, any_kept):
+            any_kept = True
+            yield paragraph
+
+
+def sentence_pass(
+    files: list[Path], work: Path, s: CleaningSettings, boiler: dict[str, set]
+) -> tuple[dict[str, set], dict[str, Counter]]:
+    """Sentences repeated across an outlet's articles (only with s.sentence_boilerplate), cached like pass 1.
+
+    A sentence is counted only in the paragraphs that paragraph-level cleaning keeps (`boiler` is the outlet's
+    paragraph boilerplate of pass 1), so a sentence repeated in removed teasers is not boilerplate where it is content.
+    """
+    cp = work / "pass1_sentences.json"
+    params = {"share": s.sentence_min_share, "docs": s.sentence_min_docs, "min_share": s.min_share,
+              "min_docs": s.min_docs, "format": 2}  # fmt: skip
+    fp = quick_fingerprint(files, params)
+    saved = read_json(cp)
+    if saved and saved.get("fingerprint") == fp:
+        log.info("cleaning: reusing %s", cp)
+        counts = defaultdict(
+            Counter, {d: Counter({int(k): n for k, n in kv.items()}) for d, kv in saved["counts"].items()}
+        )
+        return {d: set(c) for d, c in counts.items()}, counts
+    log.info("cleaning: repeated sentences per outlet")
+    docs: Counter = Counter()
+    all_counts: dict[str, Counter] = defaultdict(Counter)
+    for row in iter_raw(files):
+        if not is_romanian(row["Text"]):
+            continue
+        docs[row["Domain"]] += 1
+        site_bp = boiler.get(row["Domain"], set())
+        keys: set[int] = set()
+        for paragraph in kept_paragraphs(row["Text"], row.get("Title", ""), site_bp):
+            keys |= sentence_keys(paragraph)
+        all_counts[row["Domain"]].update(keys)
+    sent_boiler = boilerplate_keys(docs, all_counts, s.sentence_min_share, s.sentence_min_docs)
+    counts = defaultdict(
+        Counter, {d: Counter({k: all_counts[d][k] for k in keys}) for d, keys in sent_boiler.items()}
+    )
+    atomic_write_json(cp, {"fingerprint": fp, "raw_files": [f.name for f in files],
+                           "counts": {d: {str(k): n for k, n in c.items()} for d, c in counts.items()}})
+    return sent_boiler, counts
+
+
+def _drop_sentences(paragraph: str, sentence_bp: set[int]) -> tuple[str, list[str]]:
+    """The paragraph without its boilerplate sentences, and the removed sentences. A paragraph that loses nothing is
+    returned unchanged (the same object), so its spacing is kept exactly."""
+    sentences = split_sentences(paragraph)
+    removed = [x for x in sentences if sentence_key(x) in sentence_bp]
+    if not removed:
+        return paragraph, []
+    return " ".join(x for x in sentences if sentence_key(x) not in sentence_bp), removed
+
+
+def _clean(
+    text: str, title: str, boilerplate: set[int], sentence_bp: set[int] | frozenset = frozenset()
+) -> tuple[str, list[str], list[str]]:
+    """The cleaned text, the removed paragraphs, and the boilerplate sentences removed from kept paragraphs."""
+    kept, removed, sentences = [], [], []
+    for i, paragraph in enumerate(split_paragraphs(text)):
+        if _paragraph_dropped(i, paragraph, title, boilerplate, bool(kept)):
             removed.append(paragraph)
-        else:
-            kept.append(paragraph)
-    return "\n".join(kept), removed
+            continue
+        if sentence_bp:
+            paragraph, gone = _drop_sentences(paragraph, sentence_bp)
+            sentences.extend(gone)
+            if not paragraph:
+                continue
+        kept.append(paragraph)
+    return "\n".join(kept), removed, sentences
+
+
+def clean_text(
+    text: str, title: str, boilerplate: set[int], sentence_bp: set[int] | frozenset = frozenset()
+) -> tuple[str, list[str]]:
+    """Remove title repeats, promotional lines, boilerplate paragraphs and (if given) boilerplate sentences.
+
+    Returns the text and the removed paragraphs; a removed sentence is returned as a paragraph of its own."""
+    out, removed, sentences = _clean(text, title, boilerplate, sentence_bp)
+    return out, removed + sentences
 
 
 def _article_row(row: dict[str, str], text: str) -> list[str]:
@@ -178,6 +263,7 @@ def clean(
     files = R.article_files(raw_dir)
     log.info("raw files: %s", ", ".join(f.name for f in files))
     boiler, counts = pass1(files, work, s)
+    sent_boiler: dict[str, set] = sentence_pass(files, work, s, boiler)[0] if s.sentence_boilerplate else {}
     examples: dict[str, dict[int, str]] = defaultdict(dict)
     stats: dict[str, Counter] = defaultdict(Counter)
     labels_by_hash: dict[str, set[str]] = defaultdict(set)
@@ -191,7 +277,10 @@ def clean(
             stats[outlet]["dropped_not_romanian"] += 1
             continue
         site_bp = boiler.get(domain, set())
-        text, removed = clean_text(row["Text"], row.get("Title", ""), site_bp)
+        site_sent = sent_boiler.get(domain, frozenset())
+        text, removed, sentences = _clean(row["Text"], row.get("Title", ""), site_bp, site_sent)
+        if s.sentence_boilerplate:
+            stats[outlet]["sentences_removed"] += len(sentences)  # only from paragraphs that were kept
         stats[outlet]["paragraphs_removed"] += len(removed)
         for paragraph in removed:
             for key in paragraph_keys(paragraph):
@@ -232,12 +321,23 @@ def clean(
     return stats
 
 
+def settings_record(s: CleaningSettings) -> dict:
+    """The settings stored with the corpus and checked by `verify`; the sentence-level ones only when that step is on,
+    so a corpus cleaned before it existed still verifies."""
+    rec = {"min_words": s.min_words, "min_share": s.min_share, "min_docs": s.min_docs, "keep_duplicates": s.keep_duplicates}
+    if s.sentence_boilerplate:
+        rec.update(sentence_boilerplate=True, sentence_min_share=s.sentence_min_share,
+                   sentence_min_docs=s.sentence_min_docs)  # fmt: skip
+    return rec
+
+
 def per_outlet_table(stats: dict[str, Counter]) -> pd.DataFrame:
     df = pd.DataFrame([{"outlet": outlet, **c} for outlet, c in stats.items()]).fillna(0)
     if not len(df):
         return df
     cols = (
         ["outlet", "input", "kept"] + sorted(c for c in df.columns if c.startswith("dropped_")) + ["paragraphs_removed"]
+        + (["sentences_removed"] if "sentences_removed" in df.columns else [])
     )
     for c in cols:
         if c not in df.columns:
@@ -302,7 +402,7 @@ def write_reports(
             **stamp(),
             "output": str(output),
             "raw_files": raw_info,
-            "settings": asdict(settings),
+            "settings": settings_record(settings),
             "totals": {k: int(v) for k, v in totals.items()},
         },
     )

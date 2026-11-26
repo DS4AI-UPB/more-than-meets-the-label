@@ -88,6 +88,19 @@ def test_same_target_matches_variants_of_a_name():
     assert same_target("Guvernul", "Guvernul României")
     assert same_target("Nicușor Dan", "Nicusor Dan")
     assert not same_target("PSD", "PNL")
+    assert not same_target("Guvernul", "Guvernatorul")  # agreemint: containment as whole words
+
+
+def test_agreement_measures_come_from_agreemint():
+    from rona_outlets.stats import agreement as A
+
+    a = {"i1": "x", "i2": "y", "i3": "x", "i4": "y"}
+    r = A.label_agreement(a, dict(a), bootstrap=0)
+    assert r["items"] == 4 and r["alpha"] == 1 and r["agreement"] == 1
+    t = A.target_agreement({"p": [("Guvernul", "GUV", "negative"), ("PSD", "POL", "neutral")]},
+                           {"p": [("guvernul", "GUV", "positive"), ("PNL", "POL", "neutral")]})  # fmt: skip
+    assert t["matched"] == 1 and t["unlabeled_f1"] == 0.5 and t["labeled_f1"] == 0.0
+    assert t["category_agreement"] == 1.0 and t["polarity_agreement"] == 0.0
 
 
 def test_score_recall_counts_matches_by_group():
@@ -101,9 +114,26 @@ def test_score_recall_counts_matches_by_group():
     r = score_recall(key, labels)
     overall = r["recall"].iloc[0]
     assert overall["human_targets"] == 3 and overall["matched"] == 1 and overall["model_targets"] == 2
-    assert overall["polarity_agreement"] == 1.0
+    assert overall["polarity_agreement"] == 1.0 and overall["category_agreement"] == 1.0
     g = r["recall_by_group"].set_index("group")
     assert g.loc[RELIABLE, "recall"] == 0.5 and g.loc[UNRELIABLE, "recall"] == 0.0
+
+
+def test_relative_sensitivity_counts_targets_found_as_their_macro_category():
+    from rona_outlets.analyses.validation import relative_sensitivity
+
+    key = pd.DataFrame({"item_id": ["r1", "r2", "r3"], "outlet": ["a.ro", "b.ro", "c.ro"],
+                        "group": [RELIABLE, UNRELIABLE, UNRELIABLE],
+                        "model_targets": ["Guvernul | ECONOMIE | negative || BNR | ECONOMIE | neutral",
+                                          "Guvernul | POLITICA | negative", ""]})  # fmt: skip
+    labels = pd.DataFrame({"item_id": ["r1", "r1", "r2", "r3"], "coder": ["A"] * 4,
+                           "target": ["Guvernul României", "BNR", "Guvernul", "Inflația"],
+                           "category_human": ["ECONOMIE", "ECONOMIE", "ECONOMIE", "ECONOMIE"],
+                           "polarity_human": ["negative", "neutral", "negative", "negative"]})  # fmt: skip
+    t = relative_sensitivity(key, labels, {"ECONOMIE": "ECONOMY", "POLITICA": "POLITICS"}, reps=50).set_index("group")
+    assert t.loc[RELIABLE, "targets"] == 2 and t.loc[RELIABLE, "found_as_unit"] == 1.0
+    assert t.loc[UNRELIABLE, "targets"] == 2 and t.loc[UNRELIABLE, "found"] == 0.5
+    assert t.loc[UNRELIABLE, "found_as_unit"] == 0.0 and t.loc[UNRELIABLE, "relative_sensitivity"] == 0.0
 
 
 def test_simstudy_grid_tables_and_figure(tmp_path):

@@ -1,55 +1,30 @@
-"""Agreement between measuring models, overall and by group."""
+"""Agreement between measuring models, overall and by group, computed with agreemint (stats/agreement.py)."""
 
 from __future__ import annotations
 
 import itertools
-import re
 
 import pandas as pd
 
 from rona_outlets.analyses.base import Context
 from rona_outlets.outlets import GROUPS
-from rona_outlets.text.normalize import strip_diacritics
+from rona_outlets.stats import agreement as A
 
 NAME = "agreement"
 
 
-def normalize_target(s: str) -> str:
-    s = strip_diacritics(str(s)).lower()
-    return " ".join(re.sub(r"[^\w]+", " ", s).split())
-
-
-def _sets(m: pd.DataFrame) -> dict:
-    m = m.assign(t=m["target"].map(normalize_target))
-    m = m[m["t"] != ""]
-    labelled = m.groupby("passage_id").apply(
-        lambda g: set(zip(g["t"], g["category"], g["polarity"])), include_groups=False
-    )
-    labels = m.drop_duplicates(["passage_id", "t"]).set_index(["passage_id", "t"])[["category", "polarity"]]
-    return {"labelled": labelled.to_dict(), "labels": labels}
+def _tuples(m: pd.DataFrame, passages: set) -> dict:
+    m = m[m["passage_id"].isin(passages) & (m["target"].astype(str).str.strip() != "")]
+    out: dict = {p: [] for p in passages}
+    for p, t, c, pol in zip(m["passage_id"], m["target"], m["category"], m["polarity"]):
+        out[p].append((str(t), str(c), str(pol)))
+    return out
 
 
 def pair_agreement(a: pd.DataFrame, b: pd.DataFrame, passages: set) -> dict:
-    """Micro-averaged agreement of b with a over the given passages."""
-    sa, sb = _sets(a[a["passage_id"].isin(passages)]), _sets(b[b["passage_id"].isin(passages)])
-    na = nb = match = na_l = nb_l = match_l = same = 0
-    for pid in passages:
-        la, lb = sa["labelled"].get(pid, set()), sb["labelled"].get(pid, set())
-        ta, tb = {t for t, _, _ in la}, {t for t, _, _ in lb}
-        na, nb, match = na + len(ta), nb + len(tb), match + len(ta & tb)
-        na_l, nb_l, match_l = na_l + len(la), nb_l + len(lb), match_l + len(la & lb)
-        for t in ta & tb:
-            same += tuple(sa["labels"].loc[(pid, t)]) == tuple(sb["labels"].loc[(pid, t)])
-    f1 = 2 * match / (na + nb) if na + nb else float("nan")
-    f1_l = 2 * match_l / (na_l + nb_l) if na_l + nb_l else float("nan")
-    return {
-        "passages": len(passages),
-        "targets_a": na,
-        "targets_b": nb,
-        "unlabeled_f1": f1,
-        "labeled_f1": f1_l,
-        "label_accuracy": same / match if match else float("nan"),
-    }
+    """Agreement of two models on the targets of the given passages (agreemint, exact after normalization)."""
+    return {"passages": len(passages), **A.target_agreement(_tuples(a, passages), _tuples(b, passages)),
+            "agreemint": A.VERSION}
 
 
 def run(ctx: Context) -> dict:

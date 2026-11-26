@@ -17,6 +17,12 @@ min_words = 50
 min_share = 0.03
 min_docs = 5
 keep_duplicates = false
+# Sentence-level boilerplate: also removes every sentence of 6+ words that occurs in at least sentence_min_share of an
+# outlet's articles and in at least sentence_min_docs of them. In the paper's data this removes only the copyright
+# notices of agerpres.ro and zf.ro, which paragraph-level cleaning misses because the paragraph around them varies.
+sentence_boilerplate = true
+sentence_min_share = 0.10
+sentence_min_docs = 20
 
 [verification]
 period_start = "2026-01-01"

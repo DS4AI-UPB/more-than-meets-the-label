@@ -36,6 +36,11 @@ class CleaningSettings:
     min_share: float = 0.03
     min_docs: int = 5
     keep_duplicates: bool = False
+    # Sentence-level boilerplate: sentences repeated in long paragraphs that are never identical as a whole, such as a
+    # copyright notice after a changing editor credit. On in config/default.toml, which gives the paper's corpus.
+    sentence_boilerplate: bool = False
+    sentence_min_share: float = 0.10
+    sentence_min_docs: int = 20
 
 
 @dataclass(frozen=True)

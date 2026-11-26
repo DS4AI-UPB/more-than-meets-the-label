@@ -84,6 +84,7 @@ _CAPTION_RE = re.compile(r"\b(foto|photo|sursa foto|captura)\s*:")
 _DATE_ONLY_RE = re.compile(r"^[\d\s./:,-]+$")
 SHORT_PARAGRAPH_WORDS = 25
 BOILERPLATE_MAX_WORDS = 60
+SENTENCE_MIN_WORDS = 6
 
 
 def normalize_text(text: str) -> str:
@@ -119,6 +120,23 @@ def paragraph_keys(paragraph: str) -> list[int]:
     if 4 < len(words) <= SHORT_PARAGRAPH_WORDS:
         keys.append(_key("P", " ".join(words[:4])))
     return keys
+
+
+def split_sentences(paragraph: str) -> list[str]:
+    """The sentences of one paragraph, with the splitter that defines the passages' sentence ranges."""
+    from rona_outlets.corpus.sentences import split_sentences as _split
+
+    return [s.text for s in _split(paragraph.replace("\n", " "))]
+
+
+def sentence_key(sentence: str) -> int | None:
+    """Key of a sentence for sentence-level boilerplate (None for sentences too short to be boilerplate)."""
+    words = _norm(sentence).split()
+    return _key("S", " ".join(words)) if len(words) >= SENTENCE_MIN_WORDS else None
+
+
+def sentence_keys(paragraph: str) -> set[int]:
+    return {k for k in map(sentence_key, split_sentences(paragraph)) if k is not None}
 
 
 def is_promo_or_caption(paragraph: str) -> bool:

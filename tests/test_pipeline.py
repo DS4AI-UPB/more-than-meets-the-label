@@ -167,7 +167,8 @@ def test_validation_sample_and_scoring(ctx, tmp_path):
     two = pd.concat([perfect.assign(coder="A"), perfect[perfect["item_id"].isin(b["item_id"])].assign(coder="B")])
     flip = two["coder"].eq("B") & (np.arange(len(two)) % 2 == 0)
     two.loc[flip, "polarity_human"] = "positive"
-    ag = V.agreement(key.astype(str), two.astype(str)).set_index(["label", "pair"])
+    ag = V.agreement(key.astype(str), two.astype(str), bootstrap=0)
+    ag = ag[ag["group"] == "all"].set_index(["label", "pair"])
     assert ag.loc[("polarity", "coder A vs coder B"), "alpha"] < 1
     assert ag.loc[("polarity", "model vs human"), "alpha"] == 1  # coder A's labels are used
 

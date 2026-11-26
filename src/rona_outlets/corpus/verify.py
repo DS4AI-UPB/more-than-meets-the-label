@@ -158,12 +158,9 @@ def verify_corpus(settings: Settings, rep: Report, registry: OutletRegistry, fil
             )
         else:
             rep.info("provenance", "the corpus was cleaned from the raw files in data/raw (SHA-256 checked)")
-        if meta.get("settings") != {
-            "min_words": s.cleaning.min_words,
-            "min_share": s.cleaning.min_share,
-            "min_docs": s.cleaning.min_docs,
-            "keep_duplicates": s.cleaning.keep_duplicates,
-        }:
+        from rona_outlets.corpus.cleaning import settings_record
+
+        if meta.get("settings") != settings_record(s.cleaning):
             rep.error("provenance", "the corpus was cleaned with other [cleaning] settings: run `rona-outlets clean`")
     dup_id = int(a["article_id"].duplicated().sum())
     if dup_id:

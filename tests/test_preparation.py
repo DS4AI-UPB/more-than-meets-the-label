@@ -37,6 +37,88 @@ def test_text_rules():
     assert a == b  # digits, diacritics and punctuation do not matter
 
 
+def test_sentence_boilerplate_removes_a_repeated_notice_inside_a_changing_paragraph():
+    from rona_outlets.corpus.cleaning import clean_text
+    from rona_outlets.corpus.textrules import sentence_key
+
+    notice = "Toate informatiile publicate pe acest site sunt protejate de lege. Detalii in sectiunea Conditii de utilizare."
+    text = "Guvernul a aprobat bugetul pe anul viitor dupa o lunga dezbatere.\nRedactor: Ana Pop. " + notice
+    keys = {sentence_key(x) for x in ("Toate informatiile publicate pe acest site sunt protejate de lege.",
+                                      "Detalii in sectiunea Conditii de utilizare.")}  # fmt: skip
+    out, removed = clean_text(text, "", set(), keys)
+    assert out == "Guvernul a aprobat bugetul pe anul viitor dupa o lunga dezbatere.\nRedactor: Ana Pop."
+    assert len(removed) == 2
+    assert clean_text(text, "", set())[0] == text  # off: unchanged
+
+
+def test_drop_sentences_keeps_a_paragraph_that_loses_nothing_unchanged():
+    from rona_outlets.corpus.cleaning import _drop_sentences, clean_text
+    from rona_outlets.corpus.textrules import sentence_key
+
+    notice = "Toate drepturile asupra acestui material sunt rezervate agentiei."
+    keys = {sentence_key(notice)}
+    paragraph = "Primarul a vorbit\xa0despre buget.  Consilierii au votat\tproiectul nou ieri seara."
+    out, removed = _drop_sentences(paragraph, keys)
+    assert out is paragraph and removed == []  # same object: no-break space, double space and tab are kept
+    text = paragraph + "\nRedactor: Ana Pop. " + notice
+    cleaned, removed = clean_text(text, "", set(), keys)
+    assert cleaned == paragraph + "\nRedactor: Ana Pop."
+    assert removed == [notice]
+
+
+def test_removed_sentences_are_counted_only_in_kept_paragraphs():
+    from rona_outlets.corpus.cleaning import _clean
+    from rona_outlets.corpus.textrules import sentence_key
+
+    notice = "Toate drepturile asupra acestui material sunt rezervate agentiei."
+    one_sentence_boilerplate = "Urmariti stirile noastre pe toate retelele sociale in fiecare zi."
+    text = f"{one_sentence_boilerplate}\nGuvernul a aprobat bugetul.\nRedactor: Ana Pop. {notice}"
+    paragraph_bp = set(paragraph_keys(one_sentence_boilerplate))
+    sentence_bp = {sentence_key(notice), sentence_key(one_sentence_boilerplate)}
+    out, removed, sentences = _clean(text, "", paragraph_bp, sentence_bp)
+    assert out == "Guvernul a aprobat bugetul.\nRedactor: Ana Pop."
+    assert removed == [one_sentence_boilerplate]  # removed as a paragraph, not counted again as a sentence
+    assert sentences == [notice]
+
+
+def test_a_sentence_repeated_in_removed_teasers_stays_where_it_is_content(tmp_path):
+    """context.ro: a sentence of an investigation is repeated in a teaser paragraph (removed as paragraph boilerplate)
+    in many articles; it is not sentence boilerplate, so the investigation itself keeps it. A notice repeated after a
+    changing editor credit is still removed everywhere."""
+    from rona_outlets.config import CleaningSettings
+
+    key = "Ministerul a refuzat sa comenteze rezultatele anchetei publicate de redactia noastra."
+    notice = "Toate drepturile asupra acestui material sunt rezervate redactiei."
+    teaser = f"Cititorii pot gasi ancheta completa. {key}"
+
+    def tok(i: int) -> str:  # a word unique to article i (digits do not count in the boilerplate keys)
+        return "cod" + "".join(chr(97 + int(d)) for d in f"{i:03d}")
+
+    rows = []
+    for i in range(30):
+        paragraphs = [f"Primarul {tok(i)} a vorbit azi.", f"Consilierul {tok(i)} a votat ieri."]
+        if i == 0:
+            paragraphs.append(f"Ancheta {tok(i)} arata datele. {key} Raspunsul a venit tarziu.")
+        elif i <= 25:
+            paragraphs.append(teaser)
+        paragraphs.append(f"Redactor: {tok(i)}. {notice}")
+        rows.append({"URL": f"https://exemplu.ro/{i}", "Domain": "exemplu.ro", "Label": "real",
+                     "Title": f"Titlul {tok(i)}", "Published Date": "2026-03-01", "Date Source": "meta",
+                     "Author": "", "Word Count": "", "Text Hash": "", "Fetch Method": "http",
+                     "Text": "\n".join(paragraphs)})  # fmt: skip
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    pd.DataFrame(rows).to_csv(raw / "articles_2026.csv", index=False)
+    s = CleaningSettings(min_words=5, min_docs=5, sentence_boilerplate=True, sentence_min_share=0.10,
+                         sentence_min_docs=5)  # fmt: skip
+    stats = clean(raw, tmp_path / "articles.csv", tmp_path / "cleaning", s)
+    texts = pd.read_csv(tmp_path / "articles.csv", dtype=str, keep_default_na=False).set_index("article_id")["text"]
+    assert key in texts["https://exemplu.ro/0"]  # content, not boilerplate
+    assert not any(notice in t for t in texts)  # the notice is removed from every article
+    assert not any(key in t for a, t in texts.items() if a != "https://exemplu.ro/0")  # teasers removed whole
+    assert stats["exemplu.ro"]["sentences_removed"] == 30  # one notice per article, nothing counted twice
+
+
 def test_sentences_keep_abbreviations_and_indices():
     s = split_sentences("Dl. Popescu a venit. Prof. Ionescu a plecat!\nAl doilea paragraf are o frază.")
     assert [x.text for x in s] == ["Dl. Popescu a venit.", "Prof. Ionescu a plecat!", "Al doilea paragraf are o frază."]

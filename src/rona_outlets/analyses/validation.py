@@ -13,7 +13,7 @@ from rona_outlets.analyses import units as U
 from rona_outlets.analyses.base import Context
 from rona_outlets.data import schema as S
 from rona_outlets.outlets import GROUPS, RELIABLE, UNRELIABLE
-from rona_outlets.text.normalize import strip_diacritics
+from rona_outlets.stats import agreement as A
 
 NAME = "validation"
 LABELS_FILE = "validation_labels.csv"
@@ -157,16 +157,7 @@ def draw_recall_sample(
     return sheet, key
 
 
-def _norm_words(s: str) -> set[str]:
-    s = strip_diacritics(str(s).lower())
-    return {w for w in "".join(ch if ch.isalnum() else " " for ch in s).split() if len(w) > 2}
-
-
-def same_target(a: str, b: str) -> bool:
-    wa, wb = _norm_words(a), _norm_words(b)
-    if not wa or not wb:
-        return False
-    return wa <= wb or wb <= wa or len(wa & wb) / len(wa | wb) >= 0.5
+same_target = A.same_target  # lenient target match (agreemint containment), kept for callers
 
 
 def _model_targets(cell: str) -> list[tuple[str, str, str]]:
@@ -179,58 +170,54 @@ def _model_targets(cell: str) -> list[tuple[str, str, str]]:
 
 
 def score_recall(key: pd.DataFrame, labels: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    """Recall, precision and agreement of the matched pairs, overall, by group and by outlet."""
+    """Recall, precision and agreement of the matched pairs, overall, by group and by outlet.
+
+    Targets are matched leniently with agreemint (stats/agreement.py): one must contain the other as whole words,
+    after folding case, punctuation and diacritics; a target repeated in a passage counts once (human_targets,
+    model_targets), while human_mentions and model_mentions count every mention listed."""
     lab = labels.copy()
     if "coder" in lab.columns:
         adj = set(lab.loc[lab["coder"] == "adjudicated", "item_id"])
         lab = lab[(lab["coder"] == "adjudicated") | ((lab["coder"] == "A") & ~lab["item_id"].isin(adj))]
-    pairs, rows = [], []
+    rows = []
     for _, k in key.iterrows():
         human = lab[(lab["item_id"] == k["item_id"]) & (lab["target"].fillna("").astype(str).str.strip() != "")]
+        h = list(zip(human["target"].astype(str), human["category_human"], human["polarity_human"]))
         model = _model_targets(k["model_targets"])
-        used = set()
-        for _, h in human.iterrows():
-            j = next((j for j, m in enumerate(model) if j not in used and same_target(h["target"], m[0])), None)
-            if j is not None:
-                used.add(j)
-                pairs.append(
-                    {
-                        "outlet": k["outlet"],
-                        "group": k["group"],
-                        "category_ok": h["category_human"] == model[j][1],
-                        "polarity_ok": h["polarity_human"] == model[j][2],
-                    }
-                )
+        m = A.lenient_matches(h, model)
         rows.append(
             {
                 "item_id": k["item_id"],
                 "outlet": k["outlet"],
                 "group": k["group"],
-                "human": len(human),
-                "model": len(model),
-                "matched": len(used),
+                "human_mentions": len(h),
+                "model_mentions": len(model),
+                "human": m["human"],
+                "model": m["model"],
+                "matched": m["matched"],
+                "category_ok": m["category_matched"],
+                "polarity_ok": m["polarity_matched"],
             }
         )
-    items, pairs = pd.DataFrame(rows), pd.DataFrame(pairs, columns=["outlet", "group", "category_ok", "polarity_ok"])
+    items = pd.DataFrame(rows)
 
     def summarize(by: list[str]) -> pd.DataFrame:
         out = []
         groups = items.groupby(by) if by else [((), items)]
         for name, g in groups:
             name = name if isinstance(name, tuple) else (name,)
-            pg = pairs
-            for col, val in zip(by, name):
-                pg = pg[pg[col] == val]
             h, mo, ma = int(g["human"].sum()), int(g["model"].sum()), int(g["matched"].sum())
-            r = {**dict(zip(by, name)), "passages": len(g), "human_targets": h, "model_targets": mo, "matched": ma}
+            r = {**dict(zip(by, name)), "passages": len(g), "human_targets": h, "model_targets": mo, "matched": ma,
+                 "human_mentions": int(g["human_mentions"].sum()), "model_mentions": int(g["model_mentions"].sum())}
             for label, k, n in (
                 ("recall", ma, h),
                 ("precision", ma, mo),
-                ("category_agreement", int(pg["category_ok"].sum()), len(pg)),
-                ("polarity_agreement", int(pg["polarity_ok"].sum()), len(pg)),
+                ("category_agreement", int(g["category_ok"].sum()), ma),
+                ("polarity_agreement", int(g["polarity_ok"].sum()), ma),
             ):
                 lo, hi = wilson(k, n) if n else (np.nan, np.nan)
                 r.update({label: k / n if n else np.nan, f"{label}_low": lo, f"{label}_high": hi})
+            r["agreemint"] = A.VERSION
             out.append(r)
         return pd.DataFrame(out)
 
@@ -251,6 +238,58 @@ def score_recall(key: pd.DataFrame, labels: pd.DataFrame) -> dict[str, pd.DataFr
     return {"recall": summarize([]), "recall_by_group": by_group, "recall_by_outlet": summarize(["outlet", "group"])}
 
 
+def relative_sensitivity(
+    key: pd.DataFrame, labels: pd.DataFrame, cat2macro: dict, unit: str = "ECONOMY", reps: int = 2000, seed: int = 13
+) -> pd.DataFrame:
+    """How often the model recovers the annotators' targets of one macro-category as that macro-category, by group.
+
+    In the random passages, every target the annotators placed in `unit` counts as found when a target the model
+    proposed matches it (same_target), and as found as `unit` when such a target also carries a category of `unit`.
+    relative_sensitivity is the listed group's share found as `unit` over the established group's; its interval is
+    the 2.5 and 97.5 percentiles over `reps` resamples of the passages within each group."""
+    lab = labels.copy()
+    if "coder" in lab.columns:
+        adj = set(lab.loc[lab["coder"] == "adjudicated", "item_id"])
+        lab = lab[(lab["coder"] == "adjudicated") | ((lab["coder"] == "A") & ~lab["item_id"].isin(adj))]
+    macro = {str(c).upper(): m for c, m in cat2macro.items()}
+    rows = []
+    for _, k in key.iterrows():
+        model = _model_targets(k["model_targets"])
+        human = lab[lab["item_id"] == k["item_id"]]
+        for target, category in zip(human["target"].astype(str), human["category_human"].astype(str)):
+            if not target.strip() or macro.get(category.strip().upper()) != unit:
+                continue
+            hits = [m for m in model if same_target(target, m[0])]
+            rows.append({"item_id": k["item_id"], "outlet": k["outlet"], "group": k["group"], "found": bool(hits),
+                         "found_as_unit": any(macro.get(m[1].upper()) == unit for m in hits)})
+    t = pd.DataFrame(rows, columns=["item_id", "outlet", "group", "found", "found_as_unit"])
+    if not set(GROUPS) <= set(t["group"]):
+        return pd.DataFrame()
+
+    def ratio(d: pd.DataFrame) -> float:
+        s = d.groupby("group")["found_as_unit"].mean()
+        return float(s[UNRELIABLE] / s[RELIABLE]) if s[RELIABLE] > 0 else np.nan
+
+    passages = {g: [x for _, x in d.groupby("item_id")] for g, d in t.groupby("group")}
+    rng = np.random.default_rng(seed)
+    draws = []
+    for _ in range(int(reps)):
+        parts = []
+        for ps in passages.values():
+            parts += [ps[i] for i in rng.integers(0, len(ps), len(ps))]
+        draws.append(ratio(pd.concat(parts)))
+    lo, hi = np.nanpercentile(draws, [2.5, 97.5])
+    out = []
+    for g, d in t.groupby("group"):
+        found = d["found"].mean()
+        out.append({"unit": unit, "group": g, "passages": d["item_id"].nunique(), "outlets": d["outlet"].nunique(),
+                    "targets": len(d), "found": found, "found_as_unit": d["found_as_unit"].mean(),
+                    "unit_given_found": d["found_as_unit"].sum() / d["found"].sum() if d["found"].sum() else np.nan,
+                    "relative_sensitivity": ratio(t), "ci_low": float(lo), "ci_high": float(hi), "resamples": int(reps),
+                    "agreemint": A.VERSION})
+    return pd.DataFrame(out)
+
+
 def newcombe(k1: int, n1: int, k2: int, n2: int) -> tuple[float, float]:
     p1, p2 = k1 / n1, k2 / n2
     l1, u1 = wilson(k1, n1)
@@ -264,28 +303,7 @@ def _weights(items: pd.DataFrame) -> np.ndarray:
     return pd.to_numeric(w, errors="coerce").fillna(1.0).to_numpy(float)
 
 
-def krippendorff_nominal(units: list[list[str]]) -> float:
-    """Krippendorff's alpha for nominal data from the values each unit received (units with < 2 values ignored)."""
-    units = [[v for v in u if v not in ("", None)] for u in units]
-    units = [u for u in units if len(u) >= 2]
-    if not units:
-        return float("nan")
-    cats = sorted({v for u in units for v in u})
-    idx = {c: i for i, c in enumerate(cats)}
-    o = np.zeros((len(cats), len(cats)))
-    for u in units:
-        m = len(u)
-        for i, a in enumerate(u):
-            for j, b in enumerate(u):
-                if i != j:
-                    o[idx[a], idx[b]] += 1 / (m - 1)
-    n_c = o.sum(axis=1)
-    n = n_c.sum()
-    if n <= 1:
-        return float("nan")
-    d_o = (n - np.trace(o)) / n
-    d_e = (n * n - np.sum(n_c**2)) / (n * (n - 1))
-    return float(1 - d_o / d_e) if d_e > 0 else float("nan")
+krippendorff_nominal = A.krippendorff_nominal  # agreemint
 
 
 def resolve(labels: pd.DataFrame) -> pd.DataFrame:
@@ -297,39 +315,28 @@ def resolve(labels: pd.DataFrame) -> pd.DataFrame:
     return lab.drop_duplicates("item_id").drop(columns="_rank")
 
 
-def agreement(key: pd.DataFrame, labels: pd.DataFrame) -> pd.DataFrame:
-    """Krippendorff's alpha (nominal) between the two coders, and between the model and the resolved label."""
+def agreement(key: pd.DataFrame, labels: pd.DataFrame, bootstrap: int = 1000) -> pd.DataFrame:
+    """Agreement (agreemint) between the two coders, and between the model and the resolved label, overall and by
+    group: Krippendorff's alpha (nominal) with its 95% bootstrap interval, Cohen's kappa, Gwet's AC1, observed."""
     lab = labels.copy()
     if "coder" not in lab.columns:
         lab["coder"] = "A"
+    group_of = dict(zip(key["item_id"], key["group"])) if "group" in key.columns else {}
+    res = resolve(lab)
     rows = []
-    for what in ("polarity", "category"):
+    for what in ("category", "polarity"):
         coders = lab[lab["coder"].astype(str).str.upper().isin(["A", "B"])]
-        wide = coders.pivot_table(index="item_id", columns="coder", values=f"{what}_human", aggfunc="first")
-        both = wide.dropna() if {"A", "B"} <= set(wide.columns) else pd.DataFrame()
-        rows.append(
-            {
-                "label": what,
-                "pair": "coder A vs coder B",
-                "items": len(both),
-                "alpha": krippendorff_nominal(both[["A", "B"]].to_numpy().tolist()) if len(both) else np.nan,
-                "agreement": float((both["A"] == both["B"]).mean()) if len(both) else np.nan,
-            }
-        )
-        res = resolve(lab)
-        d = key.merge(res[["item_id", f"{what}_human"]], on="item_id")
-        d = d[d[f"{what}_human"].fillna("") != ""]
-        pairs = d[[f"{what}_model", f"{what}_human"]].to_numpy().tolist()
-        same = float((d[f"{what}_model"] == d[f"{what}_human"]).mean()) if len(d) else np.nan
-        rows.append(
-            {
-                "label": what,
-                "pair": "model vs human",
-                "items": len(d),
-                "alpha": krippendorff_nominal(pairs),
-                "agreement": same,
-            }
-        )
+        by_coder = {c: dict(zip(g["item_id"], g[f"{what}_human"])) for c, g in coders.groupby(coders["coder"].str.upper())}
+        human = dict(zip(res["item_id"], res[f"{what}_human"]))
+        model = dict(zip(key["item_id"], key[f"{what}_model"]))
+        for g in ("all", *GROUPS):
+            def keep(d, g=g):
+                return {i: v for i, v in d.items() if g == "all" or group_of.get(i) == g}
+            pairs = [("coder A vs coder B", by_coder.get("A", {}), by_coder.get("B", {})), ("model vs human", model, human)]
+            for name, a, b in pairs:
+                r = A.label_agreement(keep(a), keep(b), bootstrap=bootstrap)
+                if r["items"]:
+                    rows.append({"label": what, "pair": name, "group": g, **r, "agreemint": A.VERSION})
     return pd.DataFrame(rows)
 
 
@@ -536,11 +543,10 @@ def run(ctx: Context) -> dict:
     )
     rkey, rlab = ctx.data.data_dir / RECALL_KEY_FILE, ctx.data.data_dir / RECALL_LABELS_FILE
     if rkey.exists() and rlab.exists():
-        r.update(
-            score_recall(
-                pd.read_csv(rkey, dtype=str, keep_default_na=False), pd.read_csv(rlab, dtype=str, keep_default_na=False)
-            )
-        )
+        rk = pd.read_csv(rkey, dtype=str, keep_default_na=False)
+        rl = pd.read_csv(rlab, dtype=str, keep_default_na=False)
+        r.update(score_recall(rk, rl))
+        r["relative_sensitivity"] = relative_sensitivity(rk, rl, ctx.taxonomy.cat2macro, seed=ctx.seed)
     for name, t in r.items():
         ctx.store.write(NAME, name, t)
     acc = r["accuracy"]

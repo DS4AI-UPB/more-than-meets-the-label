@@ -16,3 +16,17 @@ requirements-vllm-lock.txt
 _backup*/
 config/local.toml
 results/numcheck_input.zip
+results/RUN_LOG.md
+results/_*
+ablation_all.tar
+ablation/LOG.md
+ablation/diagnostic/
+ablation/reference/
+ablation/reproduce/
+ablation/summary_old_reference/
+ablation/summary_output_old_reference.txt
+ablation/fits/
+ablation/embeddings/
+hpc/gpu_mtmtl.sbatch
+scripts/carry_over_annotations.py
+scripts/rerun_simstudy_glmm.py

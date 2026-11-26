@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from outletwise import calibration as C
+from outletwise.dispersion import concentration
 from outletwise.outlet_level import (
     OutletCounts,
     cr2_test,
@@ -78,7 +79,7 @@ def test_null_design_holds_the_concentration_when_the_mean_moves():
     the null data stay plausible; the raw-variance design is available as a sensitivity check."""
     c = _counts(seed=3, mu_a=0.02, mu_b=0.08, sd_a=0.01, sd_b=0.06, nb=10)
     d = C.group_dispersion(c)
-    assert abs(C._concentration(d["mean_b"], C._tau2_at(d["mean_b"], "b", d, "concentration")) - d["conc_b"]) < 1e-9
+    assert abs(concentration(d["mean_b"], C._tau2_at(d["mean_b"], "b", d, "concentration")) - d["conc_b"]) < 1e-9
     assert C._tau2_at(d["mean_a"], "b", d, "concentration") < d["tau2_b"] == C._tau2_at(d["mean_a"], "b", d, "variance")
     assert d["mean_a"] < d["mean_all"] < d["mean_b"]
     which = C.tests(199, 199)
