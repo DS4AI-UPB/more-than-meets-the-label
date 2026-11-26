@@ -1,8 +1,8 @@
 {
-  "articles": 44768,
+  "articles": 44764,
   "per_outlet_cap": 2000,
   "articles_unreliable": 14855,
-  "articles_reliable": 29913,
+  "articles_reliable": 29909,
   "excluded_outlets": [
     "antena3.ro",
     "bzi.ro",

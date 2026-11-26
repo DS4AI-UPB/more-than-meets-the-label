@@ -1,51 +1,51 @@
 towards,feature,weight
-unreliable,in,7.488520274318376
-unreliable,ent foto,6.6624749504250245
-unreliable,foto,6.248170212704495
-unreliable,ent sitename,3.808982689263758
-unreliable,astăzi,3.786923465381175
-unreliable,iată,3.746092873384173
-unreliable,in ent,3.7425555744754164
-unreliable,ent citând,3.730117245024627
-unreliable,conform,3.64554411851747
-unreliable,citând,3.4935023959194136
-unreliable,sitename un,3.093257314958977
-unreliable,vă,3.0134524577056587
-unreliable,nr,2.9368779959848785
-unreliable,așa cum,2.930440431980829
-unreliable,relatat,2.910522158091315
-unreliable,declarat astăzi,2.8246772933199145
-unreliable,așa,2.780299977229389
-unreliable,deputat ent,2.664260638477907
-unreliable,si,2.649010540900347
-unreliable,numai,2.594389853829988
-unreliable,astăzi că,2.589059461261067
-unreliable,subliniat că,2.5637522385400406
-unreliable,nici,2.4257488319509433
-unreliable,citi,2.409198196241251
-unreliable,adevărul,2.396560331518483
-reliable,potrivit,-7.674914752169959
-reliable,sitename ent,-5.978214088315121
-reliable,arată,-5.241861252718174
-reliable,transmis,-5.065030196189529
-reliable,cuprins,-4.845273981831184
-reliable,vineri,-4.813921778484739
-reliable,precizează,-4.723015151373612
-reliable,spune,-4.6389449401808145
-reliable,spus,-4.56691569080577
-reliable,precizat,-4.405004814040822
-reliable,potrivit ent,-4.372677159326918
-reliable,de sitename,-4.189795711990299
-reliable,afirmat,-4.076095917044655
-reliable,declarat ent,-3.7606148627862477
-reliable,anunță,-3.7266981728128874
-reliable,ent 2026,-3.6722334860701977
-reliable,ent spune,-3.6482568815084977
-reliable,însă,-3.5103577285617393
-reliable,miercuri,-3.490295351546807
-reliable,în ent,-3.447914193372171
-reliable,foarte,-3.417297341036147
-reliable,sâmbătă,-3.386022104285671
-reliable,euronewsro,-3.3821393220032108
-reliable,pentru sitename,-3.380513656706618
-reliable,transmite sitename,-3.2660687442732876
+unreliable,in,8.624927236941213
+unreliable,foto,6.647109451045962
+unreliable,ent foto,6.453887117902016
+unreliable,astăzi,4.0757894460054365
+unreliable,conform,4.0572213517397255
+unreliable,iată,3.746946473720426
+unreliable,ent citând,3.6316436326089314
+unreliable,ent sitename,3.618657952785056
+unreliable,in ent,3.612244275119351
+unreliable,citând,3.5402938301764912
+unreliable,sitename un,3.4955933372051295
+unreliable,si,3.1785201530511737
+unreliable,relatat,3.005696094874308
+unreliable,județului,2.9633837998197645
+unreliable,nr,2.907752076572592
+unreliable,deputat ent,2.8073320681467093
+unreliable,declarat astăzi,2.801870704047688
+unreliable,cu toate,2.6774877916443063
+unreliable,așadar,2.6009417841150912
+unreliable,ceva,2.595400828974356
+unreliable,subliniat că,2.5724407770713293
+unreliable,toate acestea,2.566920885524209
+unreliable,adevărul,2.558427018595831
+unreliable,semnificativă,2.444681431581899
+unreliable,așa,2.4227641231921924
+reliable,potrivit,-8.39636081180449
+reliable,sitename ent,-6.990375049458073
+reliable,arată,-5.479185524073101
+reliable,vineri,-5.252153721629258
+reliable,editor,-5.220468487808877
+reliable,cuprins,-5.195096643640893
+reliable,precizează,-5.1446006463532585
+reliable,ent editor,-5.090371847685606
+reliable,transmis,-5.042179604710757
+reliable,spus,-4.769111879408094
+reliable,precizat,-4.642938175186802
+reliable,spune,-4.501089697417318
+reliable,însă,-4.371662586219546
+reliable,potrivit ent,-4.249837024198376
+reliable,euronewsro,-4.235512724474131
+reliable,de sitename,-4.077325965458813
+reliable,afirmat,-4.069638469618971
+reliable,foarte,-4.049549470145974
+reliable,ent 2026,-3.83544606374517
+reliable,miercuri,-3.7492003191702463
+reliable,ent spune,-3.4235185889719753
+reliable,mil,-3.4164711091961313
+reliable,pentru sitename,-3.410967654802596
+reliable,declarat ent,-3.389903188296362
+reliable,în ent,-3.3569084973078662

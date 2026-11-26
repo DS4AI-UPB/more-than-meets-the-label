@@ -708,6 +708,8 @@ class Tables:
         t = self.store.read("agreement", "pairs")
         if "articles" not in t.columns:
             return "% agreement predates the restriction to the common articles: `rona-outlets run --only agreement`"
+        if "category_agreement" not in t.columns:
+            return "% agreement predates agreemint: `rona-outlets run --only agreement`"
         lab = {"all": "All passages", RELIABLE: "Established outlets", UNRELIABLE: "Listed outlets"}
         return "\n".join(
             row(
@@ -718,7 +720,8 @@ class Tables:
                     integer(r["targets_b"]),
                     num(r["unlabeled_f1"], 3, False),
                     num(r["labeled_f1"], 3, False),
-                    num(r["label_accuracy"], 3, False),
+                    num(r["category_agreement"], 3, False),
+                    num(r["polarity_agreement"], 3, False),
                 ]
             )
             for _, r in t.iterrows()

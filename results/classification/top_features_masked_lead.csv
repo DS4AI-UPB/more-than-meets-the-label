@@ -1,51 +1,51 @@
 towards,feature,weight
-unreliable,foto,10.870714899589093
-unreliable,in,8.088416074821192
-unreliable,pitești,7.7956177221128655
-unreliable,cluj,7.728242641467256
-unreliable,vâlcea,6.504433608049655
-unreliable,argeș,5.436611273411696
-unreliable,conform,4.100116804342576
-unreliable,meu,3.8013896212907676
-unreliable,citând,3.738757908474246
-unreliable,iată,3.679133919631624
-unreliable,mioveni,3.4077214957883553
-unreliable,napoca,3.382110104610145
-unreliable,cluj napoca,3.327662467331791
-unreliable,video,3.1304075840323735
-unreliable,mea,3.126358288381725
-unreliable,mi,3.0896555282230485
-unreliable,astăzi,3.0795729256940003
-unreliable,si,3.0426024662416946
-unreliable,era,2.973608246000494
-unreliable,dumnezeu,2.9473286151911253
-unreliable,ca,2.839051027504146
-unreliable,relatat,2.830391365910733
-unreliable,nu,2.8046151347242563
-unreliable,ceva,2.6396199773859594
-unreliable,așa,2.6380900066883677
-reliable,știrile protv,-8.526141552319682
-reliable,protv,-8.483353959580876
-reliable,potrivit,-8.298951126212113
-reliable,știrile,-8.118601670883017
-reliable,transmis,-5.811232884433677
-reliable,arată,-5.622703261349478
-reliable,cuprins,-5.535439464013629
-reliable,spune,-5.159799782718523
-reliable,vineri,-5.148221249897094
-reliable,radio românia,-5.066078263128213
-reliable,precizat,-4.698031056595494
-reliable,spus,-4.683730658623235
-reliable,bbc,-4.483230689583058
-reliable,radio,-4.479374451212208
-reliable,reuters,-4.285430861543389
-reliable,precizează,-4.153299019241133
-reliable,anunță,-4.143561592897374
-reliable,de sitename,-3.9581407726035702
-reliable,însă,-3.8920952332988152
-reliable,afirmat,-3.8525981825884053
-reliable,sitename,-3.791045862770436
-reliable,declarat,-3.6416872957252213
-reliable,miercuri,-3.638558831120771
-reliable,foarte,-3.61429102457208
-reliable,românia actualități,-3.6136156934568495
+unreliable,foto,10.858215500600805
+unreliable,in,9.096473392609667
+unreliable,cluj,7.345381513582294
+unreliable,pitești,7.246638591136318
+unreliable,vâlcea,6.749186645677335
+unreliable,argeș,5.100004621376278
+unreliable,conform,4.441556106460662
+unreliable,citând,3.804856467955518
+unreliable,video,3.8020598378384167
+unreliable,meu,3.7440401223480233
+unreliable,iată,3.578767380294631
+unreliable,mea,3.394968964968517
+unreliable,mioveni,3.271982994188398
+unreliable,napoca,3.227837480782768
+unreliable,mi,3.1975310526136527
+unreliable,cluj napoca,3.1943974557917
+unreliable,astăzi,3.1679930218394374
+unreliable,dumnezeu,3.1098217221906035
+unreliable,asta,3.095862472428529
+unreliable,si,3.055702030541161
+unreliable,știripesurse,2.8096369228142164
+unreliable,nr,2.742434218976279
+unreliable,râmnicu vâlcea,2.74183260009243
+unreliable,râmnicu,2.64884861897391
+unreliable,relatat,2.576002328162868
+reliable,potrivit,-8.831674326738888
+reliable,știrile protv,-8.596649307166036
+reliable,protv,-8.549869502311001
+reliable,știrile,-8.129409014118673
+reliable,cuprins,-6.136524453878877
+reliable,transmis,-6.084552664662928
+reliable,arată,-5.709206906250452
+reliable,vineri,-5.4718027835135254
+reliable,spune,-5.318919556631404
+reliable,radio românia,-5.172045495238506
+reliable,precizat,-4.669791472261592
+reliable,precizează,-4.572173783229822
+reliable,spus,-4.514118034355734
+reliable,bbc,-4.452316123308511
+reliable,radio,-4.3569793559277965
+reliable,reuters,-4.352659510818385
+reliable,însă,-4.33317500268792
+reliable,declarat,-4.163948840694486
+reliable,afirmat,-3.956453227525284
+reliable,pentru sitename,-3.90077932357083
+reliable,foarte,-3.887863678504169
+reliable,de sitename,-3.8292638104198584
+reliable,actualități,-3.7312387401393723
+reliable,sitename,-3.6655407488853733
+reliable,românia actualități,-3.6356716273746197

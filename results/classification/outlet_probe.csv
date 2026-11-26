@@ -1,8 +1,8 @@
 classifier,representation,articles,outlets,accuracy,majority
-transformer:bert-base-romanian-cased-v1,fine-tuned,17298,31,0.6335992600300613,0.05781015146259683
-transformer:bert-base-romanian-cased-v1,pretrained,17298,31,0.558792924037461,0.05781015146259683
-transformer:RoBERT-base,fine-tuned,17298,31,0.6223262804948549,0.05781015146259683
-transformer:RoBERT-base,pretrained,17298,31,0.5654989016071222,0.05781015146259683
-transformer:xlm-roberta-base,fine-tuned,17298,31,0.6407677188114232,0.05781015146259683
-transformer:xlm-roberta-base,pretrained,17298,31,0.5384437507226268,0.05781015146259683
-lexical,"TF-IDF, outlet names masked",17298,31,0.6113423517169615,0.05781015146259683
+transformer:bert-base-romanian-cased-v1,fine-tuned,17298,31,0.6398427563880217,0.05781015146259683
+transformer:bert-base-romanian-cased-v1,pretrained,17298,31,0.5564805179789571,0.05781015146259683
+transformer:RoBERT-base,fine-tuned,17298,31,0.6073534512660423,0.05781015146259683
+transformer:RoBERT-base,pretrained,17298,31,0.5635911666088566,0.05781015146259683
+transformer:xlm-roberta-base,fine-tuned,17298,31,0.6403052375997225,0.05781015146259683
+transformer:xlm-roberta-base,pretrained,17298,31,0.5380390796623887,0.05781015146259683
+lexical,"TF-IDF, outlet names masked",17298,31,0.6103595791420974,0.05781015146259683
