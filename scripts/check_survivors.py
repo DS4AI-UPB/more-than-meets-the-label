@@ -1,7 +1,7 @@
 """Design checks of the differences that survive all 70 primary tests (BERTopic topics, exclamation marks).
 
 Writes results/calibration/survivors.csv. Run from the repository root:
-    python scripts/check_survivors.py [--results results] [--sims 2000] [--tcal 200000]
+    python scripts/check_survivors.py [--results results] [--sims 2000] [--tcal 200000] [--bootstrap 9999]
     python scripts/check_survivors.py --topics 22 13 28 --labels "air travel" "artificial intelligence" "heat waves"
 
 Without --topics the BERTopic topic is the heat-wave topic 25 of the original fit (the old behaviour).
@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import outletwise as ow
+from outletwise.betabinomial import betabinomial_bootstrap_test
 from outletwise.calibration import group_dispersion, simulate
 
 HEAT_TOPIC = "25"  # BERTopic topic: căldură, persoane, autoritățile, aproximativ (default; --heat-topic after a refit)
@@ -24,7 +25,8 @@ def welch(x, b):
     return (xb.mean() - xa.mean()) / np.sqrt(xb.var(ddof=1) / len(xb) + xa.var(ddof=1) / len(xa))
 
 
-def topic_rows(res: Path, sims: int, tcal: int, topic: str = HEAT_TOPIC, label: str = "heat waves") -> list[dict]:
+def topic_rows(res: Path, sims: int, tcal: int, topic: str = HEAT_TOPIC, label: str = "heat waves",
+               reps: int = 9999) -> list[dict]:
     s = pd.read_csv(res / "themes/bertopic_outlet_shares.csv")
     a = pd.read_csv(res / "composition/outlets_annotated.csv")
     d = s[["group", "outlet", topic]].merge(a[["outlet", "annotated"]], on="outlet")
@@ -45,6 +47,7 @@ def topic_rows(res: Path, sims: int, tcal: int, topic: str = HEAT_TOPIC, label: 
     t_obs = welch(c.k / c.n, c.is_b)
     hit = sum(abs(welch(simulate(c, mu, mu, disp, rng).k / c.n, c.is_b)) >= abs(t_obs) - 1e-12 for _ in range(tcal))
     rows[0]["p_cal"] = (hit + 1) / (tcal + 1)
+    rows[0]["p_betabinomial"] = betabinomial_bootstrap_test(c, reps=reps, seed=13)["p_boot"]
     return rows
 
 
@@ -96,6 +99,7 @@ def main() -> None:
     ap.add_argument("--results", default="results")
     ap.add_argument("--sims", type=int, default=2000)
     ap.add_argument("--tcal", type=int, default=200_000)
+    ap.add_argument("--bootstrap", type=int, default=9999, help="draws of the beta-binomial parametric bootstrap")
     ap.add_argument("--heat-topic", help="BERTopic topic id of the heat-wave topic (= --topics N, labelled heat waves)")
     ap.add_argument("--topics", nargs="+", help=f"BERTopic topic ids to check (default: {HEAT_TOPIC}, heat waves)")
     ap.add_argument("--labels", nargs="+", help="a label per topic (default: heat waves for the heat-wave topic, "
@@ -109,7 +113,7 @@ def main() -> None:
         ap.error("--labels needs one label per topic")
     labels = a.labels or ["heat waves" if t == heat else f"topic {t}" for t in topics]
     res = Path(a.results)
-    rows = [r for t, lab in zip(topics, labels) for r in topic_rows(res, a.sims, a.tcal, t, lab)]
+    rows = [r for t, lab in zip(topics, labels) for r in topic_rows(res, a.sims, a.tcal, t, lab, a.bootstrap)]
     out = pd.DataFrame(rows + exclamation_rows(res, a.sims, a.tcal))
     (res / "calibration").mkdir(exist_ok=True)
     out.to_csv(res / "calibration/survivors.csv", index=False)
