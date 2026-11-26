@@ -29,24 +29,25 @@ the paper, an outlet-level methodology for comparing groups of news outlets:
    by outlet.
 
 The application compares 21 established Romanian newsrooms with the 10 outlets of a 2017 list of disinformation
-sites that still publish news (335,424 articles, January to September 2026), with content measured by Gemma 4 31B
+sites that still publish news (335,420 articles, January to September 2026), with content measured by Gemma 4 31B
 and checked with Qwen3.6 27B.
 
 ## Findings
 
 1. **The estimand changes the answer.** Identity, sovereignty and values: pooled difference 6.4 points
-   (p<sub>Holm</sub> = .027), typical-outlet difference 3.8 points (p<sub>Holm</sub> = .79).
+   (p<sub>Holm</sub> = .023), typical-outlet difference 3.8 points (p<sub>Holm</sub> = .79).
 2. **Studentizing restores control.** For the typical outlet, the studentized permutation test and Welch's test hold
    their level in all 96 simulated designs with a variance ratio up to 4; tests of the pooled difference reject true
    nulls in up to 39% of samples once outlets differ in volume and dispersion.
 3. **The label accounts for little, with wide uncertainty.** Its share of the variation between outlets is
    estimated at zero in 7 of 16 comparisons and at most 21%, with intervals reaching 50%.
-4. **Classifiers learn outlets.** Macro-F1 of the lexical classifier falls from .862 on random folds to .666 on unseen
-   outlets; fine-tuned transformers fall from .914-.918 to .553-.573.
+4. **Classifiers learn outlets.** Macro-F1 of the lexical classifier falls from .864 on random folds to .660 on unseen
+   outlets; fine-tuned transformers fall from .901-.918 to .521-.549.
 5. **Measurement checks.** The second model reproduces 13 of 14 directions; the selection of evaluative passages adds
    2.7 points to the tonal difference without creating it.
 6. **With the outlet as the unit, few differences survive.** Across the 70 primary tests, only exclamation marks and
-   one small topic (heat waves) survive correction.
+   one small topic (artificial intelligence) survive correction; heat waves survives only with its calibrated
+   p-value, and air travel is not confirmed by the beta-binomial test that its flagged check requires.
 
 ## Paper to code
 
@@ -111,6 +112,12 @@ python -m pip install -e . --no-deps
 the scraper's article files in `data/raw/` (CSV with the columns `URL`, `Domain`, `Label`, `Title`,
 `Published Date`, `Date Source`, `Author`, `Word Count`, `Text Hash`, `Fetch Method`, `Text`).
 
+The text-free data of the paper (the URLs of every collected page, the passages without text, the labels of both
+measuring models and of the coders, the topic models and the fine-tuned classifiers' predictions) are at Zenodo:
+https://doi.org/10.5281/zenodo.XXXXXXX. Unpack the archive so that its `data/` replaces the repository's empty
+`data/`; its README lists the analyses that run from it (`rona-outlets run --only composition topics tone ...`).
+The analyses that tokenize article text need the texts, re-collected from the URLs; their outputs are in `results/`.
+
 `config/` holds everything else the paper needs:
 
 | File | Contents |
@@ -162,6 +169,17 @@ rona-outlets run --resume                # skip analyses whose inputs and settin
 | `results/figures/` | the figures (PDF and PNG) |
 | `results/report.md` | the key numbers with their source files |
 | `results/manifest.json` | the settings, library versions and a fingerprint of the inputs of each analysis |
+
+### Checks outside the pipeline
+
+| Script | What it does |
+|---|---|
+| `scripts/check_survivors.py` | the checks under the observed design of the differences that survive all 70 primary tests (`results/calibration/survivors.csv`); run with `--topics 22 13 28 --labels "air travel" "artificial intelligence" "heat waves"` |
+| `scripts/bertopic_ablation.py`, `scripts/ablation_reproduce.py` | the 45 refits of the BERTopic-style model (`ablation/SUMMARY.md`; `hpc/ablation.sbatch` on Slurm) |
+| `scripts/hand_validation/` | the coders' codebook and the script that checks, adjudicates and exports their workbooks |
+| `scripts/export_validation_acat.py` | the hand validation in ACAT's consolidated export format |
+| `scripts/prepare_release_data.py` | builds the text-free data release from the private data folder |
+| `scripts/repair_raw_dates.py` | repairs the raw dates of two outlets that were fetched again |
 
 ### Without the data
 

@@ -1,0 +1,245 @@
+
+FITS
+             fit    model data  seed  fit_articles  topics  hdbscan_topics  hdbscan_outliers  npmi_mean  diversity  selected  significant_holm  collapsed  sig_listed_more  sig_established_more
+  bge_m3-a-1013   bge_m3    a  1013         40357       5               5          0.008425   0.296233   0.900000         5                 0       True                0                     0
+    bge_m3-a-13   bge_m3    a    13         40357      30              34          0.303888   0.341588   0.840000        30                 3      False                0                     3
+  bge_m3-a-2013   bge_m3    a  2013         40357      30              35          0.328369   0.365156   0.880000        30                 3      False                0                     3
+  bge_m3-a-3013   bge_m3    a  3013         40357      30              37          0.339074   0.360893   0.843333        30                 2      False                0                     2
+  bge_m3-a-4013   bge_m3    a  4013         40357      30              37          0.310652   0.351562   0.850000        30                 3      False                0                     3
+  bge_m3-a-5013   bge_m3    a  5013         40357      30              35          0.323463   0.344645   0.833333        30                 3      False                0                     3
+  bge_m3-a-6013   bge_m3    a  6013         40357      30              32          0.342865   0.362326   0.863333        30                 3      False                0                     3
+  bge_m3-a-7013   bge_m3    a  7013         40357      30              32          0.283123   0.351085   0.846667        30                 3      False                0                     3
+  bge_m3-a-8013   bge_m3    a  8013         40357      30              33          0.299254   0.347124   0.843333        30                 3      False                0                     3
+  bge_m3-a-9013   bge_m3    a  9013         40357      30              36          0.316475   0.346471   0.853333        30                 3      False                0                     3
+  bge_m3-b-1013   bge_m3    b  1013        335478      30             331          0.408826   0.354555   0.883333        30                 2      False                0                     2
+    bge_m3-b-13   bge_m3    b    13        335478      30             347          0.443099   0.356006   0.890000        30                 2      False                0                     2
+  bge_m3-b-2013   bge_m3    b  2013        335478      30             331          0.420174   0.357377   0.866667        30                 0      False                0                     0
+  bge_m3-b-3013   bge_m3    b  3013        335478      30             339          0.446470   0.366269   0.890000        29                 1      False                0                     1
+  bge_m3-b-4013   bge_m3    b  4013        335478      30             344          0.418811   0.355915   0.880000        29                 2      False                0                     2
+e5_large-a-1013 e5_large    a  1013         40357      30              35          0.277003   0.353839   0.873333        30                 2      False                0                     2
+  e5_large-a-13 e5_large    a    13         40357      30              38          0.334837   0.345937   0.810000        30                 1      False                0                     1
+e5_large-a-2013 e5_large    a  2013         40357      30              37          0.296603   0.350116   0.830000        30                 2      False                0                     2
+e5_large-a-3013 e5_large    a  3013         40357       5               5          0.013777   0.281154   0.920000         5                 1       True                0                     1
+e5_large-a-4013 e5_large    a  4013         40357      30              34          0.306985   0.342292   0.810000        30                 2      False                0                     2
+e5_large-b-1013 e5_large    b  1013        335478      30             340          0.416749   0.362007   0.880000        28                 0      False                0                     0
+  e5_large-b-13 e5_large    b    13        335478      30             342          0.411401   0.376354   0.903333        28                 0      False                0                     0
+e5_large-b-2013 e5_large    b  2013        335478      30             354          0.436175   0.382530   0.886667        29                 0      False                0                     0
+e5_large-b-3013 e5_large    b  3013        335478      30             340          0.407258   0.345883   0.880000        29                 1      False                0                     1
+e5_large-b-4013 e5_large    b  4013        335478      30             342          0.414206   0.368496   0.896667        27                 1      False                0                     1
+   mpnet-a-1013    mpnet    a  1013         40357       2               2          0.000000   0.214838   0.900000         2                 0       True                0                     0
+     mpnet-a-13    mpnet    a    13         40357      30              38          0.397676   0.349687   0.843333        30                 2      False                0                     2
+   mpnet-a-2013    mpnet    a  2013         40357      30              31          0.288847   0.344570   0.833333        30                 3      False                0                     3
+   mpnet-a-3013    mpnet    a  3013         40357      30              35          0.369180   0.358885   0.840000        30                 2      False                0                     2
+   mpnet-a-4013    mpnet    a  4013         40357       2               2          0.000000   0.220580   0.900000         2                 0       True                0                     0
+   mpnet-b-1013    mpnet    b  1013        335478      30             252          0.417661   0.314213   0.840000        29                 0      False                0                     0
+     mpnet-b-13    mpnet    b    13        335478      30             245          0.421861   0.319268   0.870000        30                 0      False                0                     0
+   mpnet-b-2013    mpnet    b  2013        335478      30             248          0.391474   0.308311   0.826667        29                 1      False                0                     1
+   mpnet-b-3013    mpnet    b  3013        335478      30             255          0.411741   0.305036   0.843333        29                 0      False                0                     0
+   mpnet-b-4013    mpnet    b  4013        335478      30             255          0.419297   0.298734   0.836667        29                 0      False                0                     0
+qwen3_4b-a-1013 qwen3_4b    a  1013         40357      30              40          0.362985   0.355638   0.850000        30                 1      False                0                     1
+  qwen3_4b-a-13 qwen3_4b    a    13         40357      30              43          0.371336   0.360341   0.860000        30                 1      False                0                     1
+qwen3_4b-a-2013 qwen3_4b    a  2013         40357       5               5          0.025993   0.297053   0.940000         5                 1       True                0                     1
+qwen3_4b-a-3013 qwen3_4b    a  3013         40357      30              40          0.399311   0.363066   0.866667        30                 1      False                0                     1
+qwen3_4b-a-4013 qwen3_4b    a  4013         40357       3               3          0.003866   0.243857   0.900000         3                 0       True                0                     0
+qwen3_4b-b-1013 qwen3_4b    b  1013        335478      30             337          0.395004   0.326272   0.856667        30                 1      False                0                     1
+  qwen3_4b-b-13 qwen3_4b    b    13        335478      30             341          0.406116   0.343029   0.883333        29                 1      False                0                     1
+qwen3_4b-b-2013 qwen3_4b    b  2013        335478      30             342          0.411505   0.336049   0.876667        30                 2      False                0                     2
+qwen3_4b-b-3013 qwen3_4b    b  3013        335478      30             343          0.406045   0.333719   0.880000        30                 0      False                0                     0
+qwen3_4b-b-4013 qwen3_4b    b  4013        335478      30             335          0.407222   0.346287   0.913333        30                 2      False                0                     2
+
+STABILITY (ARI on the 5000 evaluation articles)
+    model data  fits  collapsed  ari_all  ari_all_min  ari_all_max  pairs_all  ari_all_allarticles  ari_excl_collapsed  ari_excl_collapsed_min  ari_excl_collapsed_max  pairs_excl_collapsed  ari_excl_collapsed_allarticles  ari_first3_all  ari_first3_excl_collapsed
+  bge_m3    a    10          1    0.586        0.020        0.829         45                0.585               0.726                   0.628                   0.829                    36                           0.725           0.270                      0.760
+  bge_m3    b     5          0    0.501        0.423        0.604         10                0.524               0.501                   0.423                   0.604                    10                           0.524           0.488                      0.488
+e5_large    a     5          1    0.410        0.019        0.732         10                0.413               0.669                   0.601                   0.732                     6                           0.675           0.657                      0.657
+e5_large    b     5          0    0.514        0.365        0.662         10                0.540               0.514                   0.365                   0.662                    10                           0.540           0.539                      0.539
+   mpnet    a     5          2    0.314        0.012        0.991         10                0.303               0.692                   0.664                   0.719                     3                           0.669           0.240                      0.694
+   mpnet    b     5          0    0.574        0.465        0.684         10                0.597               0.574                   0.465                   0.684                    10                           0.597           0.540                      0.540
+qwen3_4b    a     5          2    0.317        0.015        0.926         10                0.316               0.708                   0.691                   0.741                     3                           0.711           0.241                      0.692
+qwen3_4b    b     5          0    0.601        0.533        0.704         10                0.589               0.601                   0.533                   0.704                    10                           0.589           0.568                      0.568
+
+BETWEEN EMBEDDINGS AND WITH THE REFERENCE
+      data             a               b  ari_eval5000  ari_all  any_collapsed
+        a        bge_m3        e5_large         0.558    0.563          False
+        a        bge_m3        qwen3_4b         0.563    0.553          False
+        a        bge_m3           mpnet         0.472    0.470          False
+        a      e5_large        qwen3_4b         0.497    0.489          False
+        a      e5_large           mpnet         0.408    0.394          False
+        a      qwen3_4b           mpnet         0.494    0.504          False
+        b        bge_m3        e5_large         0.455    0.476          False
+        b        bge_m3        qwen3_4b         0.409    0.428          False
+        b        bge_m3           mpnet         0.308    0.331          False
+        b      e5_large        qwen3_4b         0.347    0.339          False
+        b      e5_large           mpnet         0.234    0.246          False
+        b      qwen3_4b           mpnet         0.234    0.255          False
+   a vs b   bge_m3-a-13     bge_m3-b-13         0.444    0.472          False
+   a vs b e5_large-a-13   e5_large-b-13         0.345    0.356          False
+   a vs b qwen3_4b-a-13   qwen3_4b-b-13         0.528    0.521          False
+   a vs b    mpnet-a-13      mpnet-b-13         0.327    0.380          False
+reference     reference   bge_m3-a-1013         0.025    0.023           True
+reference     reference     bge_m3-a-13         0.880    0.855          False
+reference     reference   bge_m3-a-2013         0.771    0.725          False
+reference     reference   bge_m3-a-3013         0.694    0.641          False
+reference     reference   bge_m3-a-4013         0.690    0.697          False
+reference     reference   bge_m3-a-5013         0.734    0.698          False
+reference     reference   bge_m3-a-6013         0.692    0.691          False
+reference     reference   bge_m3-a-7013         0.678    0.695          False
+reference     reference   bge_m3-a-8013         0.712    0.723          False
+reference     reference   bge_m3-a-9013         0.757    0.711          False
+reference     reference   bge_m3-b-1013         0.397    0.424          False
+reference     reference     bge_m3-b-13         0.465    0.487          False
+reference     reference   bge_m3-b-2013         0.457    0.497          False
+reference     reference   bge_m3-b-3013         0.402    0.423          False
+reference     reference   bge_m3-b-4013         0.391    0.443          False
+reference     reference e5_large-a-1013         0.605    0.601          False
+reference     reference   e5_large-a-13         0.520    0.508          False
+reference     reference e5_large-a-2013         0.562    0.541          False
+reference     reference e5_large-a-3013         0.019    0.013           True
+reference     reference e5_large-a-4013         0.606    0.602          False
+reference     reference e5_large-b-1013         0.243    0.252          False
+reference     reference   e5_large-b-13         0.345    0.346          False
+reference     reference e5_large-b-2013         0.287    0.278          False
+reference     reference e5_large-b-3013         0.311    0.318          False
+reference     reference e5_large-b-4013         0.293    0.301          False
+reference     reference    mpnet-a-1013         0.012    0.005           True
+reference     reference      mpnet-a-13         0.481    0.479          False
+reference     reference    mpnet-a-2013         0.522    0.495          False
+reference     reference    mpnet-a-3013         0.498    0.491          False
+reference     reference    mpnet-a-4013         0.012    0.005           True
+reference     reference    mpnet-b-1013         0.301    0.337          False
+reference     reference      mpnet-b-13         0.269    0.302          False
+reference     reference    mpnet-b-2013         0.332    0.317          False
+reference     reference    mpnet-b-3013         0.261    0.279          False
+reference     reference    mpnet-b-4013         0.325    0.322          False
+reference     reference qwen3_4b-a-1013         0.533    0.542          False
+reference     reference   qwen3_4b-a-13         0.566    0.563          False
+reference     reference qwen3_4b-a-2013         0.020    0.013           True
+reference     reference qwen3_4b-a-3013         0.582    0.598          False
+reference     reference qwen3_4b-a-4013         0.026    0.027           True
+reference     reference qwen3_4b-b-1013         0.453    0.460          False
+reference     reference   qwen3_4b-b-13         0.487    0.474          False
+reference     reference qwen3_4b-b-2013         0.466    0.490          False
+reference     reference qwen3_4b-b-3013         0.484    0.465          False
+reference     reference qwen3_4b-b-4013         0.485    0.470          False
+
+NAMED TOPICS of the reference
+                   named  reference_topic                               reference_label  reference_articles
+             air travel               22          aeroportul, aerian, zboruri, aeriene                5401
+         weather alerts               20                       grade, cod, anm, vremea                6100
+             heat waves               28    căldură, persoane, autoritățile, climatice                8396
+              religious                8            dumnezeu, românia, sfântul, române               15234
+artificial intelligence               13 artificială, inteligența, inteligență, openai               11775
+
+NAMED TOPICS per setting
+                   named    model data  fits  collapsed  matched  significant  sig_listed_more  diff_min  diff_max  jaccard_min  jaccard_max
+             air travel   bge_m3    a    10          1        4            3                0   -0.0147   -0.0090       0.0181       0.6335
+             air travel   bge_m3    b     5          0        0            0                0       NaN       NaN       0.0298       0.4679
+             air travel e5_large    a     5          1        0            0                0       NaN       NaN       0.0179       0.0722
+             air travel e5_large    b     5          0        0            0                0       NaN       NaN       0.0311       0.3119
+             air travel    mpnet    a     5          2        0            0                0       NaN       NaN       0.0165       0.4893
+             air travel    mpnet    b     5          0        0            0                0       NaN       NaN       0.0607       0.4007
+             air travel qwen3_4b    a     5          2        2            0                0   -0.0093   -0.0090       0.0180       0.5550
+             air travel qwen3_4b    b     5          0        0            0                0       NaN       NaN       0.0461       0.4894
+artificial intelligence   bge_m3    a    10          1        9            8                0   -0.0319   -0.0219       0.0401       0.9157
+artificial intelligence   bge_m3    b     5          0        3            2                0   -0.0360   -0.0352       0.1903       0.6482
+artificial intelligence e5_large    a     5          1        4            3                0   -0.0288   -0.0232       0.0393       0.6613
+artificial intelligence e5_large    b     5          0        4            0                0   -0.0176   -0.0102       0.2318       0.5309
+artificial intelligence    mpnet    a     5          2        2            2                0   -0.0321   -0.0281       0.0358       0.5465
+artificial intelligence    mpnet    b     5          0        0            0                0       NaN       NaN       0.4085       0.4451
+artificial intelligence qwen3_4b    a     5          2        3            0                0   -0.0289   -0.0208       0.0394       0.6388
+artificial intelligence qwen3_4b    b     5          0        3            2                0   -0.0294   -0.0273       0.2082       0.6324
+             heat waves   bge_m3    a    10          1        7            7                0   -0.0237   -0.0131       0.0276       0.7122
+             heat waves   bge_m3    b     5          0        0            0                0       NaN       NaN       0.2326       0.3127
+             heat waves e5_large    a     5          1        1            1                0   -0.0229   -0.0229       0.0277       0.5159
+             heat waves e5_large    b     5          0        0            0                0       NaN       NaN       0.3257       0.4594
+             heat waves    mpnet    a     5          2        0            0                0       NaN       NaN       0.0257       0.1565
+             heat waves    mpnet    b     5          0        0            0                0       NaN       NaN       0.1433       0.2159
+             heat waves qwen3_4b    a     5          2        0            0                0       NaN       NaN       0.0279       0.1917
+             heat waves qwen3_4b    b     5          0        0            0                0       NaN       NaN       0.1137       0.1869
+              religious   bge_m3    a    10          1        6            0                0    0.0697    0.1041       0.0478       0.9307
+              religious   bge_m3    b     5          0        0            0                0       NaN       NaN       0.3433       0.3988
+              religious e5_large    a     5          1        2            0                0    0.0867    0.0991       0.0493       0.5915
+              religious e5_large    b     5          0        0            0                0       NaN       NaN       0.0929       0.1789
+              religious    mpnet    a     5          2        0            0                0       NaN       NaN       0.0460       0.4503
+              religious    mpnet    b     5          0        0            0                0       NaN       NaN       0.0873       0.4481
+              religious qwen3_4b    a     5          2        1            0                0    0.0812    0.0812       0.0490       0.5822
+              religious qwen3_4b    b     5          0        0            0                0       NaN       NaN       0.4257       0.4992
+         weather alerts   bge_m3    a    10          1        9            7                0   -0.0178   -0.0121       0.0212       0.9445
+         weather alerts   bge_m3    b     5          0        5            4                0   -0.0181   -0.0139       0.6000       0.7961
+         weather alerts e5_large    a     5          1        4            2                0   -0.0107   -0.0088       0.0206       0.7400
+         weather alerts e5_large    b     5          0        5            0                0   -0.0084   -0.0073       0.6109       0.7113
+         weather alerts    mpnet    a     5          2        3            3                0   -0.0176   -0.0172       0.0190       0.5962
+         weather alerts    mpnet    b     5          0        0            0                0       NaN       NaN       0.1272       0.3137
+         weather alerts qwen3_4b    a     5          2        3            3                0   -0.0222   -0.0166       0.0207       0.7227
+         weather alerts qwen3_4b    b     5          0        4            4                0   -0.0181   -0.0160       0.2567       0.5981
+             air travel      ALL  ALL    45          6        6            3                0   -0.0147   -0.0090       0.0165       0.6335
+artificial intelligence      ALL  ALL    45          6       28           17                0   -0.0360   -0.0102       0.0358       0.9157
+             heat waves      ALL  ALL    45          6        8            8                0   -0.0237   -0.0131       0.0257       0.7122
+              religious      ALL  ALL    45          6        9            0                0    0.0697    0.1041       0.0460       0.9307
+         weather alerts      ALL  ALL    45          6       33           23                0   -0.0222   -0.0073       0.0190       0.9445
+
+SIGNIFICANT TOPICS (Holm)
+             fit  topic  share                                                        words    diff  pooled  p_holm
+    bge_m3-a-13      6 0.0358            artificială inteligența inteligență openai online -0.0319 -0.0175  0.0118
+    bge_m3-a-13     20 0.0216        căldură climatice persoane autoritățile temperaturile -0.0131 -0.0151  0.0376
+    bge_m3-a-13     27 0.0231                   aeroportul pasageri aeriene zboruri aerian -0.0147 -0.0144  0.0083
+  bge_m3-a-2013      4 0.0359            artificială inteligența inteligență online openai -0.0313 -0.0157  0.0226
+  bge_m3-a-2013      5 0.0149                           grade cod temperaturile vremea anm -0.0136 -0.0109  0.0286
+  bge_m3-a-2013     21 0.0269          persoane căldură autoritățile aproximativ incendiul -0.0170 -0.0197  0.0221
+  bge_m3-a-3013      9 0.0380              artificială inteligența inteligență online date -0.0310 -0.0166  0.0283
+  bge_m3-a-3013     28 0.0100                căldură climatice temperaturile grade celsius -0.0093 -0.0071  0.0110
+  bge_m3-a-4013      3 0.0299      artificială inteligența inteligență openai inteligenței -0.0242 -0.0157  0.0152
+  bge_m3-a-4013      8 0.0159                           grade cod galben anm temperaturile -0.0124 -0.0116  0.0425
+  bge_m3-a-4013     28 0.0233           căldură persoane autoritățile aproximativ incendii -0.0155 -0.0166  0.0107
+  bge_m3-a-5013     16 0.0173                           grade cod temperaturile anm galben -0.0146 -0.0121  0.0441
+  bge_m3-a-5013     18 0.0379      artificială inteligența inteligență online inteligenței -0.0310 -0.0167  0.0220
+  bge_m3-a-5013     24 0.0274              persoane căldură autoritățile cauza aproximativ -0.0167 -0.0205  0.0269
+  bge_m3-a-6013      3 0.0211                           grade cod temperaturile vremea anm -0.0178 -0.0153  0.0160
+  bge_m3-a-6013     10 0.0323 artificială inteligența inteligență inteligenței artificiale -0.0264 -0.0158  0.0354
+  bge_m3-a-6013     18 0.0157                    aeroportul aeriene pasageri zboruri avion -0.0096 -0.0095  0.0401
+  bge_m3-a-7013     13 0.0353          artificială inteligență openai inteligența compania -0.0317 -0.0185  0.0020
+  bge_m3-a-7013     19 0.0160                           grade cod anm temperaturile galben -0.0148 -0.0119  0.0137
+  bge_m3-a-7013     28 0.0372              persoane autoritățile aproximativ cauza căldură -0.0237 -0.0271  0.0137
+  bge_m3-a-8013      5 0.0325 artificială inteligența inteligență inteligenței artificiale -0.0263 -0.0151  0.0246
+  bge_m3-a-8013     26 0.0305             persoane căldură autoritățile aproximativ spania -0.0174 -0.0216  0.0367
+  bge_m3-a-8013     29 0.0142                                  grade cod vremea anm galben -0.0141 -0.0109  0.0115
+  bge_m3-a-9013     19 0.0167                            aeroportul aeriene avion zbor air -0.0098 -0.0099  0.0278
+  bge_m3-a-9013     27 0.0164                           grade cod anm temperaturile galben -0.0134 -0.0119  0.0156
+  bge_m3-a-9013     28 0.0212        căldură climatice persoane temperaturile autoritățile -0.0138 -0.0148  0.0141
+  bge_m3-b-1013     25 0.0206                   grade temperaturile cod vremea temperaturi -0.0176 -0.0150  0.0106
+  bge_m3-b-1013     26 0.0379           artificială inteligență inteligența compania putea -0.0360 -0.0201  0.0062
+    bge_m3-b-13     13 0.0404           artificială inteligență inteligența compania putea -0.0359 -0.0186  0.0100
+    bge_m3-b-13     23 0.0193                           grade cod temperaturile vremea anm -0.0162 -0.0135  0.0245
+  bge_m3-b-3013     25 0.0163                           grade cod temperaturile vremea anm -0.0139 -0.0118  0.0403
+  bge_m3-b-4013     17 0.0018                             rabla lei afm programul mediului -0.0016 -0.0018  0.0040
+  bge_m3-b-4013     25 0.0218                   grade temperaturile cod vremea temperaturi -0.0181 -0.0155  0.0115
+e5_large-a-1013     10 0.0176                  bucurești primăria ciucu capitalei primarul -0.0187 -0.0127  0.0049
+e5_large-a-1013     17 0.0133                           grade cod temperaturile anm galben -0.0101 -0.0103  0.0235
+  e5_large-a-13     10 0.0362      artificială inteligența inteligență openai inteligenței -0.0275 -0.0205  0.0058
+e5_large-a-2013     15 0.0142                        grade cod temperaturile vremea galben -0.0107 -0.0109  0.0244
+e5_large-a-2013     29 0.0361      artificială inteligența inteligență openai inteligenței -0.0288 -0.0185  0.0120
+e5_large-a-3013      4 0.0322                             fifa fotbal mondială cupa madrid -0.0160 -0.0249  0.0407
+e5_large-a-4013     10 0.0312      artificială inteligența inteligență openai inteligenței -0.0233 -0.0180  0.0148
+e5_large-a-4013     28 0.0331              persoane autoritățile căldură aproximativ cauza -0.0229 -0.0239  0.0083
+e5_large-b-3013     19 0.0012                             rabla afm lei programul buzoianu -0.0009 -0.0011  0.0408
+e5_large-b-4013      7 0.0134               căldură climatice temperaturile incendii grade -0.0120 -0.0095  0.0453
+     mpnet-a-13     19 0.0213                           grade temperaturile cod anm vremea -0.0176 -0.0150  0.0154
+     mpnet-a-13     21 0.0102                      copiilor online copiii sociale rețelele -0.0075 -0.0043  0.0363
+   mpnet-a-2013      7 0.0198                           grade temperaturile cod vremea anm -0.0172 -0.0146  0.0114
+   mpnet-a-2013     21 0.0323      artificială inteligența online inteligență inteligenței -0.0281 -0.0141  0.0076
+   mpnet-a-2013     23 0.0131                   aeriene zboruri aeroportul zborurile avion -0.0085 -0.0088  0.0271
+   mpnet-a-3013     19 0.0206                   grade temperaturile cod temperaturi vremea -0.0176 -0.0149  0.0111
+   mpnet-a-3013     25 0.0359              artificială inteligența online inteligență date -0.0321 -0.0161  0.0060
+   mpnet-b-2013     13 0.0105                          copiilor sociale online meta copiii -0.0083 -0.0048  0.0406
+qwen3_4b-a-1013     19 0.0186                           grade cod temperaturile anm galben -0.0174 -0.0145  0.0082
+  qwen3_4b-a-13     19 0.0185                           grade cod temperaturile anm vremea -0.0166 -0.0141  0.0102
+qwen3_4b-a-2013      3 0.0420                             fifa mondială fotbal cupa premiu -0.0226 -0.0323  0.0307
+qwen3_4b-a-3013     29 0.0248                      grade temperaturile cod temperaturi anm -0.0222 -0.0177  0.0104
+qwen3_4b-b-1013     14 0.0184                   grade temperaturile cod vremea temperaturi -0.0181 -0.0137  0.0106
+  qwen3_4b-b-13     12 0.0186                           grade temperaturile cod vremea anm -0.0164 -0.0138  0.0124
+qwen3_4b-b-2013      5 0.0179                           grade cod temperaturile vremea anm -0.0160 -0.0135  0.0235
+qwen3_4b-b-2013     28 0.0367             artificială inteligență inteligența putea openai -0.0294 -0.0174  0.0480
+qwen3_4b-b-4013     23 0.0333          artificială inteligență inteligența openai compania -0.0278 -0.0175  0.0323
+qwen3_4b-b-4013     27 0.0168                   grade temperaturile cod vremea temperaturi -0.0161 -0.0123  0.0097
+
+orientation: {'r_pooled_vs_share': np.float64(1.0), 'r_medianb_vs_share': np.float64(0.616), 'r_mean_vs_median': np.float64(0.532), 'sign_mean': 1, 'sign_pooled': 1}

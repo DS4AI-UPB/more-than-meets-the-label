@@ -4,7 +4,7 @@ A robustness check of the paper's 30-topic BERTopic tests, not a search for a be
 `scripts/bertopic_ablation.py` (stages `check`, `embed`, `fit`, `summary`) and `scripts/ablation_reproduce.py`; every
 fit uses the paper's settings and the package's own fitting, labelling, quality and outlet-level test code. The
 reference is the paper's topic model, `data/themes/bertopic` (`summary --reference`). Tables are in `summary/`;
-the printed output is in `summary_output.txt`. The fits themselves (`fits/`) are in the data release.
+the printed output is in `summary_output.txt`. The fits themselves (`fits/`: each article's topic, the topics and the tests of every fit) are in the data release, in `ablation_fits.zip`.
 
 ## Design
 
