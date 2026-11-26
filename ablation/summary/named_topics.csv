@@ -1,0 +1,226 @@
+named,fit,model,data,seed,collapsed,topic,jaccard,articles,words,tested,diff,pooled,p_holm,significant
+air travel,bge_m3-a-1013,bge_m3,a,1013,True,0,0.01807415340429009,287390,românia până timp trebuie putea,True,-0.0739302971046663,-0.0256702662760851,0.5633560616488508,False
+air travel,bge_m3-a-13,bge_m3,a,13,False,27,0.5607787274453941,7747,aeroportul pasageri aeriene zboruri aerian,True,-0.0146867240544958,-0.0144355414276585,0.0083305967138244,True
+air travel,bge_m3-a-2013,bge_m3,a,2013,False,21,0.05882784958871915,9016,persoane căldură autoritățile aproximativ incendiul,True,-0.0169755573572317,-0.019728660000728,0.0220866332004311,True
+air travel,bge_m3-a-3013,bge_m3,a,3013,False,7,0.04269387755102041,7372,euro turiști românia turiștii grecia,True,-0.0101434857956392,-0.0080313119603084,1.0,False
+air travel,bge_m3-a-4013,bge_m3,a,4013,False,22,0.6197057512260365,5498,aeroportul aeriene zboruri zbor pasageri,True,-0.0089744780470314,-0.0088166707156923,0.1109392517817337,False
+air travel,bge_m3-a-5013,bge_m3,a,5013,False,24,0.05756281225110419,9205,persoane căldură autoritățile cauza aproximativ,True,-0.0166966432391589,-0.0205316388804116,0.0269330482514213,True
+air travel,bge_m3-a-6013,bge_m3,a,6013,False,18,0.6294486024133191,5267,aeroportul aeriene pasageri zboruri avion,True,-0.0096356265645372,-0.0095395234613615,0.0400743458633868,True
+air travel,bge_m3-a-7013,bge_m3,a,7013,False,28,0.13640699523052463,12469,persoane autoritățile aproximativ cauza căldură,True,-0.0236640156638354,-0.0271418699540721,0.0136806624885166,True
+air travel,bge_m3-a-8013,bge_m3,a,8013,False,26,0.12115784194311098,10247,persoane căldură autoritățile aproximativ spania,True,-0.0174438155830623,-0.0216482705398147,0.0367233482288857,True
+air travel,bge_m3-a-9013,bge_m3,a,9013,False,19,0.6335164019593291,5604,aeroportul aeriene avion zbor air,True,-0.0098478393519556,-0.0098656158685648,0.0277505280745596,True
+air travel,bge_m3-b-1013,bge_m3,b,1013,False,13,0.2281501842943712,14258,drone aerian dronă aeriene drona,True,-0.0201468872786338,-0.0145904442768141,0.255507978020915,False
+air travel,bge_m3-b-13,bge_m3,b,13,False,2,0.03463279825954019,12195,persoane incendiu incendiul autoritățile urgență,True,-0.0175061888416485,-0.022848616246552,0.3586444990904051,False
+air travel,bge_m3-b-2013,bge_m3,b,2013,False,23,0.46787848605577687,6389,aeroportul avion zbor aeriene zboruri,True,-0.0059070210470711,-0.0068891667893402,1.0,False
+air travel,bge_m3-b-3013,bge_m3,b,3013,False,3,0.02976119757633361,11934,aproximativ până timp putea căldură,True,0.0514353815676857,-0.0086359905588816,1.0,False
+air travel,bge_m3-b-4013,bge_m3,b,4013,False,26,0.16193148602829416,14475,drone dronă aerian apărării drona,True,-0.0215401464470354,-0.0144131621750679,0.2456131510152886,False
+air travel,e5_large-a-1013,e5_large,a,1013,False,26,0.0596566184033547,7992,euro turiști aproximativ turiștii vacanță,True,-0.013217353999384,-0.0101733497648354,0.9768331715035782,False
+air travel,e5_large-a-13,e5_large,a,13,False,20,0.060039975399753996,8388,euro turiști destinații turiștii românia,True,-0.0147004696950753,-0.0111728998160869,0.7360973697676314,False
+air travel,e5_large-a-2013,e5_large,a,2013,False,26,0.060372219700408535,8615,euro turiști turiștii românia grecia,True,-0.0152779549363084,-0.0107696048495813,0.8777377609413205,False
+air travel,e5_large-a-3013,e5_large,a,3013,True,1,0.017885910337901142,296620,românia până timp trebuie putea,True,-0.046924123780061,-0.0132783035722057,0.8150783394677577,False
+air travel,e5_large-a-4013,e5_large,a,4013,False,28,0.07221319467013325,11095,persoane autoritățile căldură aproximativ cauza,True,-0.0229040937559975,-0.0239414149099159,0.0082974528977334,True
+air travel,e5_large-b-1013,e5_large,b,1013,False,12,0.12258729924856343,2218,dubai români mae mijlociu orientul,True,-0.0020904778372633,-0.0038912318822108,1.0,False
+air travel,e5_large-b-13,e5_large,b,13,False,4,0.13223202272387502,9746,prețurile petrol prețul litru prețurilor,True,-0.0131122674082172,-0.0147275834234305,1.0,False
+air travel,e5_large-b-2013,e5_large,b,2013,False,5,0.31190906193562096,6948,aeriene zboruri avion dubai zbor,True,-0.0095382737989326,-0.0110829821530162,0.366272807652118,False
+air travel,e5_large-b-3013,e5_large,b,3013,False,3,0.031060175349352164,63513,românia timp până trebuie precum,True,0.0509444142282442,0.1281020700803026,1.0,False
+air travel,e5_large-b-4013,e5_large,b,4013,False,8,0.1700487012987013,3248,mae români dubai zboruri mijlociu,True,-0.0037945670356052,-0.005559975755579,1.0,False
+air travel,mpnet-a-1013,mpnet,a,1013,True,0,0.016496666032219515,320375,românia până timp trebuie două,True,-0.1089991893918563,-0.0749851606627899,0.6651010610192309,False
+air travel,mpnet-a-13,mpnet,a,13,False,27,0.48131562693020385,4192,aeroportul avion aerian pasageri zboruri,True,-0.0071104401562872,-0.0078714346705978,0.1097753627134098,False
+air travel,mpnet-a-2013,mpnet,a,2013,False,23,0.48136928203574675,4379,aeriene zboruri aeroportul zborurile avion,True,-0.0085090365254159,-0.0088157123887938,0.0270788134017809,True
+air travel,mpnet-a-3013,mpnet,a,3013,False,21,0.48932275777913364,4363,aeroportul zboruri aeriene aerian pasageri,True,-0.0072885273241162,-0.0082459383985149,0.0958803251205437,False
+air travel,mpnet-a-4013,mpnet,a,4013,True,0,0.016489175759694375,320274,românia până timp trebuie două,True,-0.1095494060713694,-0.075024412397044,0.6668656197504677,False
+air travel,mpnet-b-1013,mpnet,b,1013,False,24,0.3919633415579838,6446,aeriene aerian avion aeroportul aeriană,True,-0.0105399679379082,-0.0102172102173293,0.068253579053018,False
+air travel,mpnet-b-13,mpnet,b,13,False,27,0.40073652494141276,7151,aeriene aerian avion aeroportul zbor,True,-0.0119338065403217,-0.0117839116144408,0.0526127642247001,False
+air travel,mpnet-b-2013,mpnet,b,2013,False,28,0.06071354058001252,4767,nava persoane navei salvare nave,True,-0.0053256040287811,-0.0075312591443973,0.95835932699114,False
+air travel,mpnet-b-3013,mpnet,b,3013,False,10,0.1989531909831678,14757,drone dronă aerian aeriene apărării,True,-0.0221907728663629,-0.0171096084536772,0.1821502061962477,False
+air travel,mpnet-b-4013,mpnet,b,4013,False,10,0.3833529979620294,7496,aerian aeriene avion aeriană aeroportul,True,-0.0113738743774242,-0.0116556889740105,0.1314574384362071,False
+air travel,qwen3_4b-a-1013,qwen3_4b,a,1013,False,16,0.4972639259155325,5270,aeroportul aeriene avion zbor zboruri,True,-0.0079987786959538,-0.0087362135693744,0.1330185798145366,False
+air travel,qwen3_4b-a-13,qwen3_4b,a,13,False,27,0.5428094111095643,5681,aeroportul avion aeriene zbor aerian,True,-0.0090176376160699,-0.0097478652938039,0.0807501054345374,False
+air travel,qwen3_4b-a-2013,qwen3_4b,a,2013,True,1,0.018027273158790543,294858,românia până timp trebuie putea,True,-0.05677761763296,-0.0162269706477575,0.746815989704223,False
+air travel,qwen3_4b-a-3013,qwen3_4b,a,3013,False,24,0.5549738219895288,6479,aeroportul aeriene zbor zboruri avion,True,-0.0092806485947908,-0.0108795476551058,0.1448633003597456,False
+air travel,qwen3_4b-a-4013,qwen3_4b,a,4013,True,1,0.01816529804049305,291552,românia până timp trebuie trump,True,-0.0509399543945822,-0.0138570125806771,0.7712716617103134,False
+air travel,qwen3_4b-b-1013,qwen3_4b,b,1013,False,6,0.1263914142534037,19998,drone aerian dronă apărării aeriene,True,-0.0146669317962694,-0.0131106143260193,1.0,False
+air travel,qwen3_4b-b-13,qwen3_4b,b,13,False,10,0.05224855383467065,22794,persoane urgență zona autoritățile accident,True,-0.0123862078783286,-0.0272823031359081,1.0,False
+air travel,qwen3_4b-b-2013,qwen3_4b,b,2013,False,11,0.04608133374883141,21454,persoane urgență locului accident zona,True,-0.0093392885778013,-0.02748250387281,1.0,False
+air travel,qwen3_4b-b-3013,qwen3_4b,b,3013,False,21,0.4894133513149022,5643,aeriene aeroportul avion zboruri zbor,True,-0.0070796940214229,-0.008514772398842,0.668598139459483,False
+air travel,qwen3_4b-b-4013,qwen3_4b,b,4013,False,26,0.16054998449291843,17051,drone dronă aerian aeriene ucraina,True,-0.0265202616351961,-0.0203221466590051,0.1980844903512602,False
+weather alerts,bge_m3-a-1013,bge_m3,a,1013,True,0,0.021154448349048397,287390,românia până timp trebuie putea,True,-0.0739302971046663,-0.0256702662760851,0.5633560616488508,False
+weather alerts,bge_m3-a-13,bge_m3,a,13,False,15,0.9444803098773402,5948,grade cod anm vremea galben,True,-0.0142534355490768,-0.0122104492864032,0.0946652322383811,False
+weather alerts,bge_m3-a-2013,bge_m3,a,2013,False,5,0.7809141940657578,5004,grade cod temperaturile vremea anm,True,-0.0135666708972787,-0.0109338732312667,0.0286482520075401,True
+weather alerts,bge_m3-a-3013,bge_m3,a,3013,False,24,0.8386530481966167,5421,grade cod temperaturile anm vremea,True,-0.0121240509064561,-0.011521628440159,0.0586885442909043,False
+weather alerts,bge_m3-a-4013,bge_m3,a,4013,False,8,0.8702402353325707,5344,grade cod galben anm temperaturile,True,-0.0124211893521209,-0.0115654588106426,0.0425295134972554,True
+weather alerts,bge_m3-a-5013,bge_m3,a,5013,False,16,0.8997130102040817,5815,grade cod temperaturile anm galben,True,-0.0146167451971286,-0.0121450358999817,0.0440673865638802,True
+weather alerts,bge_m3-a-6013,bge_m3,a,6013,False,3,0.7378973750164886,7075,grade cod temperaturile vremea anm,True,-0.0178495265864592,-0.0152683022688403,0.0160422833924792,True
+weather alerts,bge_m3-a-7013,bge_m3,a,7013,False,19,0.829719387755102,5376,grade cod anm temperaturile galben,True,-0.0148485852217698,-0.0118918845441501,0.0136806624885166,True
+weather alerts,bge_m3-a-8013,bge_m3,a,8013,False,29,0.759229274611399,4765,grade cod vremea anm galben,True,-0.0140578764306287,-0.0108913576539938,0.0115083446321053,True
+weather alerts,bge_m3-a-9013,bge_m3,a,9013,False,27,0.883777633289987,5489,grade cod anm temperaturile galben,True,-0.0133661693968905,-0.0118918822301493,0.0155735802299617,True
+weather alerts,bge_m3-b-1013,bge_m3,b,1013,False,25,0.6000245911717693,6913,grade temperaturile cod vremea temperaturi,True,-0.0176098178606032,-0.0149971558103906,0.0105813774817982,True
+weather alerts,bge_m3-b-13,bge_m3,b,13,False,23,0.6597938144329897,6458,grade cod temperaturile vremea anm,True,-0.0161561183455729,-0.0135089486257843,0.0244993902777913,True
+weather alerts,bge_m3-b-2013,bge_m3,b,2013,False,7,0.7961165048543689,5555,grade cod temperaturile vremea anm,True,-0.0139230549404304,-0.0119599136329882,0.0556234402537057,False
+weather alerts,bge_m3-b-3013,bge_m3,b,3013,False,25,0.7782220855121501,5462,grade cod temperaturile vremea anm,True,-0.0138853128886386,-0.0118405311367179,0.0403031283816697,True
+weather alerts,bge_m3-b-4013,bge_m3,b,4013,False,25,0.6288283908604764,7302,grade temperaturile cod vremea temperaturi,True,-0.0180681734416389,-0.0155302891408305,0.0114664977459386,True
+weather alerts,e5_large-a-1013,e5_large,a,1013,False,17,0.6710422267910802,4466,grade cod temperaturile anm galben,True,-0.0100719593985295,-0.0102829939540676,0.0234512565508357,True
+weather alerts,e5_large-a-13,e5_large,a,13,False,15,0.6940133037694013,4596,grade cod anm temperaturile vremea,True,-0.0087771035090789,-0.0104494752918417,0.0627945219810577,False
+weather alerts,e5_large-a-2013,e5_large,a,2013,False,15,0.7151649045289569,4769,grade cod temperaturile vremea galben,True,-0.0106601430711394,-0.0109044407940783,0.0244483893852757,True
+weather alerts,e5_large-a-3013,e5_large,a,3013,True,1,0.02055127029505367,296620,românia până timp trebuie putea,True,-0.046924123780061,-0.0132783035722057,0.8150783394677577,False
+weather alerts,e5_large-a-4013,e5_large,a,4013,False,16,0.7399707649829462,4613,grade cod galben anm temperaturile,True,-0.0088690633596099,-0.0106159589436166,0.0586531908870739,False
+weather alerts,e5_large-b-1013,e5_large,b,1013,False,5,0.7080624187256177,4408,grade cod vremea anm temperaturile,True,-0.0084144357446205,-0.0100193682185658,0.0628110037018486,False
+weather alerts,e5_large-b-13,e5_large,b,13,False,16,0.6108936725375081,3778,grade vremea cod anm temperaturile,True,-0.0072683850461476,-0.0084392549830671,0.0849719061065001,False
+weather alerts,e5_large-b-2013,e5_large,b,2013,False,11,0.6808579785505362,4244,grade cod vremea anm temperaturile,True,-0.008158693179997,-0.0097416801900738,0.0673859100226561,False
+weather alerts,e5_large-b-3013,e5_large,b,3013,False,7,0.7069161920260374,4389,grade cod vremea anm temperaturile,True,-0.0083419047062869,-0.0100311435074419,0.0601020491333399,False
+weather alerts,e5_large-b-4013,e5_large,b,4013,False,1,0.7112779500571242,4385,grade cod vremea anm temperaturile,True,-0.0083946823022349,-0.0099441401630802,0.0585648524711251,False
+weather alerts,mpnet-a-1013,mpnet,a,1013,True,0,0.019037006517342123,320375,românia până timp trebuie două,True,-0.1089991893918563,-0.0749851606627899,0.6651010610192309,False
+weather alerts,mpnet-a-13,mpnet,a,13,False,19,0.596244131455399,7160,grade temperaturile cod anm vremea,True,-0.0175841363029838,-0.0150288775656938,0.0153868475191684,True
+weather alerts,mpnet-a-2013,mpnet,a,2013,False,7,0.5581936115530535,6632,grade temperaturile cod vremea anm,True,-0.017166813761174,-0.0145955066493991,0.0113725451733866,True
+weather alerts,mpnet-a-3013,mpnet,a,3013,False,19,0.5385161519346823,6902,grade temperaturile cod temperaturi vremea,True,-0.0175523958582665,-0.0149242170730197,0.0111371564386992,True
+weather alerts,mpnet-a-4013,mpnet,a,4013,True,0,0.01904300991335571,320274,românia până timp trebuie două,True,-0.1095494060713694,-0.075024412397044,0.6668656197504677,False
+weather alerts,mpnet-b-1013,mpnet,b,1013,False,5,0.20296052631578948,26813,grade până energie lei românia,True,-0.035202369409452,-0.03073422902037,1.0,False
+weather alerts,mpnet-b-13,mpnet,b,13,False,1,0.3136812900988382,16628,grade apă temperaturile până cod,True,-0.0252633903896493,-0.0254838134586374,1.0,False
+weather alerts,mpnet-b-2013,mpnet,b,2013,False,4,0.1272075055187638,42920,românia lei până grade euro,True,-0.060452747923011,-0.0467729482109231,0.95835932699114,False
+weather alerts,mpnet-b-3013,mpnet,b,3013,False,2,0.1275337643512873,42906,românia lei până grade euro,True,-0.0611841340729074,-0.0443280213666361,1.0,False
+weather alerts,mpnet-b-4013,mpnet,b,4013,False,3,0.14346827220153688,37202,grade românia lei până euro,True,-0.0530059857563111,-0.0381943966611698,1.0,False
+weather alerts,qwen3_4b-a-1013,qwen3_4b,a,1013,False,19,0.6814895648615469,6227,grade cod temperaturile anm galben,True,-0.0173579283004147,-0.0144535619842853,0.0082216956038109,True
+weather alerts,qwen3_4b-a-13,qwen3_4b,a,13,False,19,0.7226808451098363,6212,grade cod temperaturile anm vremea,True,-0.016625267484947,-0.0141088193918594,0.0102427919809551,True
+weather alerts,qwen3_4b-a-2013,qwen3_4b,a,2013,True,1,0.0206810011530896,294858,românia până timp trebuie putea,True,-0.05677761763296,-0.0162269706477575,0.746815989704223,False
+weather alerts,qwen3_4b-a-3013,qwen3_4b,a,3013,False,29,0.6166610606570243,8319,grade temperaturile cod temperaturi anm,True,-0.0222210802646537,-0.0177478744431426,0.0103523694953786,True
+weather alerts,qwen3_4b-a-4013,qwen3_4b,a,4013,True,1,0.020890997081228286,291552,românia până timp trebuie trump,True,-0.0509399543945822,-0.0138570125806771,0.7712716617103134,False
+weather alerts,qwen3_4b-b-1013,qwen3_4b,b,1013,False,14,0.5681934493346981,6157,grade temperaturile cod vremea temperaturi,True,-0.0181423336394754,-0.0137071656028662,0.0105803177815558,True
+weather alerts,qwen3_4b-b-13,qwen3_4b,b,13,False,12,0.589984552008239,6251,grade temperaturile cod vremea anm,True,-0.0164303276744618,-0.0138298188841576,0.0124298329066912,True
+weather alerts,qwen3_4b-b-2013,qwen3_4b,b,2013,False,5,0.5981246698362388,6001,grade cod temperaturile vremea anm,True,-0.0159730144849751,-0.0134926039566818,0.0234813790938954,True
+weather alerts,qwen3_4b-b-3013,qwen3_4b,b,3013,False,1,0.25674320905141546,20225,grade cod temperaturile până persoane,True,-0.0249130919877827,-0.0331832159443285,1.0,False
+weather alerts,qwen3_4b-b-4013,qwen3_4b,b,4013,False,27,0.5282258064516129,5649,grade temperaturile cod vremea temperaturi,True,-0.0161379026870298,-0.0123043275271114,0.0096996392397079,True
+heat waves,bge_m3-a-1013,bge_m3,a,1013,True,0,0.027584194326132724,287390,românia până timp trebuie putea,True,-0.0739302971046663,-0.0256702662760851,0.5633560616488508,False
+heat waves,bge_m3-a-13,bge_m3,a,13,False,20,0.7071412972264687,7238,căldură climatice persoane autoritățile temperaturile,True,-0.0131167711803319,-0.0150589673994875,0.0375573097728149,True
+heat waves,bge_m3-a-2013,bge_m3,a,2013,False,21,0.6191184675469593,9016,persoane căldură autoritățile aproximativ incendiul,True,-0.0169755573572317,-0.019728660000728,0.0220866332004311,True
+heat waves,bge_m3-a-3013,bge_m3,a,3013,False,28,0.3292586304470855,3348,căldură climatice temperaturile grade celsius,True,-0.0092990105956336,-0.0070665067411061,0.0110206570524798,True
+heat waves,bge_m3-a-4013,bge_m3,a,4013,False,28,0.7122172902134856,7805,căldură persoane autoritățile aproximativ incendii,True,-0.0155493977479694,-0.0165808615872107,0.0107169514723802,True
+heat waves,bge_m3-a-5013,bge_m3,a,5013,False,24,0.659532340184801,9205,persoane căldură autoritățile cauza aproximativ,True,-0.0166966432391589,-0.0205316388804116,0.0269330482514213,True
+heat waves,bge_m3-a-6013,bge_m3,a,6013,False,0,0.11313489896231567,32367,persoane polițiștii bărbat urma autoritățile,True,-0.0252672152464456,-0.0376708395475223,1.0,False
+heat waves,bge_m3-a-7013,bge_m3,a,7013,False,28,0.5190011648223646,12469,persoane autoritățile aproximativ cauza căldură,True,-0.0236640156638354,-0.0271418699540721,0.0136806624885166,True
+heat waves,bge_m3-a-8013,bge_m3,a,8013,False,26,0.5823289764046851,10247,persoane căldură autoritățile aproximativ spania,True,-0.0174438155830623,-0.0216482705398147,0.0367233482288857,True
+heat waves,bge_m3-a-9013,bge_m3,a,9013,False,28,0.6829586184424894,7099,căldură climatice persoane temperaturile autoritățile,True,-0.0137848985820156,-0.0147521686901075,0.0141030319489477,True
+heat waves,bge_m3-b-1013,bge_m3,b,1013,False,0,0.2757660167130919,10840,persoane incendiu incendiul autoritățile pompierii,True,-0.015306131122083,-0.0202277475477381,0.2119000955195761,False
+heat waves,bge_m3-b-13,bge_m3,b,13,False,2,0.2326249625860521,12195,persoane incendiu incendiul autoritățile urgență,True,-0.0175061888416485,-0.022848616246552,0.3586444990904051,False
+heat waves,bge_m3-b-2013,bge_m3,b,2013,False,9,0.3126898190941503,11486,aproximativ putea până timp căldură,True,0.0572621626964066,-0.0067510346058133,1.0,False
+heat waves,bge_m3-b-3013,bge_m3,b,3013,False,3,0.30479430075091457,11934,aproximativ până timp putea căldură,True,0.0514353815676857,-0.0086359905588816,1.0,False
+heat waves,bge_m3-b-4013,bge_m3,b,4013,False,16,0.2724489795918367,9062,persoane incendiu incendiul pompierii autoritățile,True,-0.0119285114319796,-0.0172212595427371,0.5089986024357549,False
+heat waves,e5_large-a-1013,e5_large,a,1013,False,1,0.11602069374946994,31081,polițiștii persoane bărbat bărbatul urma,True,-0.0222511071689738,-0.0384944546862492,1.0,False
+heat waves,e5_large-a-13,e5_large,a,13,False,1,0.10795351605973548,34412,polițiștii persoane bărbat urma bărbatul,True,-0.0203834305988863,-0.0426257409002025,1.0,False
+heat waves,e5_large-a-2013,e5_large,a,2013,False,9,0.10707259244312163,35495,polițiștii persoane bărbat urma autoritățile,True,-0.0245648104513601,-0.0453548788310174,1.0,False
+heat waves,e5_large-a-3013,e5_large,a,3013,True,1,0.02771310450788602,296620,românia până timp trebuie putea,True,-0.046924123780061,-0.0132783035722057,0.8150783394677577,False
+heat waves,e5_large-a-4013,e5_large,a,4013,False,28,0.5158656089594027,11095,persoane autoritățile căldură aproximativ cauza,True,-0.0229040937559975,-0.0239414149099159,0.0082974528977334,True
+heat waves,e5_large-b-1013,e5_large,b,1013,False,6,0.42526334907373775,7299,căldură aproximativ persoane climatice temperaturile,True,-0.0067325616479868,-0.0130408791574561,1.0,False
+heat waves,e5_large-b-13,e5_large,b,13,False,3,0.43866344005956814,7061,căldură aproximativ persoane climatice temperaturile,True,-0.0086017749854285,-0.0137408364079774,1.0,False
+heat waves,e5_large-b-2013,e5_large,b,2013,False,2,0.42715793441387107,6749,căldură aproximativ persoane climatice temperaturile,True,-0.0095884221875619,-0.0127203514813902,1.0,False
+heat waves,e5_large-b-3013,e5_large,b,3013,False,24,0.4594072786948547,6722,căldură persoane autoritățile aproximativ climatice,True,-0.0102182693204815,-0.0136701939307236,1.0,False
+heat waves,e5_large-b-4013,e5_large,b,4013,False,7,0.325713108845639,4478,căldură climatice temperaturile incendii grade,True,-0.0119520946577653,-0.0095091211272706,0.0452932568229758,True
+heat waves,mpnet-a-1013,mpnet,a,1013,True,0,0.02573934313196327,320375,românia până timp trebuie două,True,-0.1089991893918563,-0.0749851606627899,0.6651010610192309,False
+heat waves,mpnet-a-13,mpnet,a,13,False,7,0.1565455255959359,6402,incendiu incendiul pompierii persoane urgență,True,-0.0065942162510112,-0.010849457821312,1.0,False
+heat waves,mpnet-a-2013,mpnet,a,2013,False,25,0.15455039180696717,6485,incendiu incendiul pompierii persoane incendiului,True,-0.0064811170598956,-0.0107513319566779,1.0,False
+heat waves,mpnet-a-3013,mpnet,a,3013,False,27,0.14246442432082795,5734,incendiu incendiul pompierii incendiului persoane,True,-0.0056957830000108,-0.0094407355721204,1.0,False
+heat waves,mpnet-a-4013,mpnet,a,4013,True,0,0.025760261659842205,320274,românia până timp trebuie două,True,-0.1095494060713694,-0.075024412397044,0.6668656197504677,False
+heat waves,mpnet-b-1013,mpnet,b,1013,False,2,0.14646525679758307,10578,incendiu incendiul persoane pompierii urgență,True,-0.0080246631006853,-0.0121972712722864,1.0,False
+heat waves,mpnet-b-13,mpnet,b,13,False,1,0.19298245614035087,16628,grade apă temperaturile până cod,True,-0.0252633903896493,-0.0254838134586374,1.0,False
+heat waves,mpnet-b-2013,mpnet,b,2013,False,16,0.14333931019934606,2444,cutremur persoane magnitudinea produs salvare,True,-0.0049250261674904,-0.0048521899098143,0.1444994624275951,False
+heat waves,mpnet-b-3013,mpnet,b,3013,False,21,0.16035611952517398,2943,persoane cutremur magnitudinea salvare produs,True,-0.0053010199262205,-0.0058929500011311,0.4550025911925607,False
+heat waves,mpnet-b-4013,mpnet,b,4013,False,9,0.21591340676034942,10813,persoane incendiu incendiul pompierii urgență,True,-0.0139576034788889,-0.018217511040958,0.6878530957846138,False
+heat waves,qwen3_4b-a-1013,qwen3_4b,a,1013,False,19,0.07926784264521367,6227,grade cod temperaturile anm galben,True,-0.0173579283004147,-0.0144535619842853,0.0082216956038109,True
+heat waves,qwen3_4b-a-13,qwen3_4b,a,13,False,7,0.1916753848453146,7551,incendiu incendiul pompierii persoane incendiului,True,-0.0086693299738331,-0.0130183054186086,1.0,False
+heat waves,qwen3_4b-a-2013,qwen3_4b,a,2013,True,1,0.02786467954432216,294858,românia până timp trebuie putea,True,-0.05677761763296,-0.0162269706477575,0.746815989704223,False
+heat waves,qwen3_4b-a-3013,qwen3_4b,a,3013,False,17,0.18542022618175902,6174,incendiul incendiu pompierii persoane incendiului,True,-0.0077461798993159,-0.0106581203685781,1.0,False
+heat waves,qwen3_4b-a-4013,qwen3_4b,a,4013,True,1,0.02806063867343476,291552,românia până timp trebuie trump,True,-0.0509399543945822,-0.0138570125806771,0.7712716617103134,False
+heat waves,qwen3_4b-b-1013,qwen3_4b,b,1013,False,14,0.11372158873498125,6157,grade temperaturile cod vremea temperaturi,True,-0.0181423336394754,-0.0137071656028662,0.0105803177815558,True
+heat waves,qwen3_4b-b-13,qwen3_4b,b,13,False,10,0.14723948946187515,22794,persoane urgență zona autoritățile accident,True,-0.0123862078783286,-0.0272823031359081,1.0,False
+heat waves,qwen3_4b-b-2013,qwen3_4b,b,2013,False,11,0.11747529200359388,21454,persoane urgență locului accident zona,True,-0.0093392885778013,-0.02748250387281,1.0,False
+heat waves,qwen3_4b-b-3013,qwen3_4b,b,3013,False,1,0.1868546547791831,20225,grade cod temperaturile până persoane,True,-0.0249130919877827,-0.0331832159443285,1.0,False
+heat waves,qwen3_4b-b-4013,qwen3_4b,b,4013,False,2,0.1245701479850083,20709,persoane urgență zona accident pompierii,True,-0.0075086619129283,-0.0200561552433625,1.0,False
+religious,bge_m3-a-1013,bge_m3,a,1013,True,0,0.04775094172390871,287390,românia până timp trebuie putea,True,-0.0739302971046663,-0.0256702662760851,0.5633560616488508,False
+religious,bge_m3-a-13,bge_m3,a,13,False,4,0.9306937005865851,15047,dumnezeu românia sfântul române hristos,True,0.1040739371834625,0.1720309399743235,1.0,False
+religious,bge_m3-a-2013,bge_m3,a,2013,False,7,0.7417928219084878,15486,dumnezeu românia sfântul române bucurești,True,0.0895693497039771,0.1613180797132525,1.0,False
+religious,bge_m3-a-3013,bge_m3,a,3013,False,3,0.72890559732665,13739,dumnezeu românia sfântul hristos române,True,0.0900456404684748,0.1545765867244101,1.0,False
+religious,bge_m3-a-4013,bge_m3,a,4013,False,2,0.5889349762108088,10815,dumnezeu sfântul hristos domnului ioan,True,0.0696733724209323,0.1196740884683213,1.0,False
+religious,bge_m3-a-5013,bge_m3,a,5013,False,4,0.7292043663533945,14389,dumnezeu sfântul românia hristos cluj,True,0.0923935480369401,0.1534115391162917,1.0,False
+religious,bge_m3-a-6013,bge_m3,a,6013,False,6,0.4454824673662657,7356,dumnezeu sfântul hristos domnului ioan,True,0.064944444204879,0.1214520275045779,1.0,False
+religious,bge_m3-a-7013,bge_m3,a,7013,False,7,0.3952338129496403,6487,dumnezeu sfântul hristos domnului ioan,True,0.0536067596706111,0.1038184431031101,1.0,False
+religious,bge_m3-a-8013,bge_m3,a,8013,False,4,0.492061475930395,8260,dumnezeu sfântul hristos române ioan,True,0.0736967665355877,0.1286994968207817,1.0,False
+religious,bge_m3-a-9013,bge_m3,a,9013,False,6,0.7332556785090274,14526,dumnezeu românia sfântul române hristos,True,0.0945335974728367,0.1571029730079286,1.0,False
+religious,bge_m3-b-1013,bge_m3,b,1013,False,16,0.382089552238806,6990,dumnezeu sfântul hristos domnului ziua,True,0.0620298145849143,0.1113023834657381,1.0,False
+religious,bge_m3-b-13,bge_m3,b,13,False,24,0.38924959420651767,7019,dumnezeu sfântul hristos domnului ziua,True,0.0657438018603985,0.1179712293914997,1.0,False
+religious,bge_m3-b-2013,bge_m3,b,2013,False,18,0.3987655075475157,7654,dumnezeu sfântul hristos domnului ziua,True,0.0685377057181375,0.1231080423901729,1.0,False
+religious,bge_m3-b-3013,bge_m3,b,3013,False,24,0.3433335325404889,7244,dumnezeu sfântul hristos lea domnului,True,0.0570727306579133,0.1028274044977161,1.0,False
+religious,bge_m3-b-4013,bge_m3,b,4013,False,24,0.3921507843015686,7220,dumnezeu sfântul hristos domnului ziua,True,0.0696143235749831,0.1225251760038063,1.0,False
+religious,e5_large-a-1013,e5_large,a,1013,False,2,0.49366046435040345,11979,dumnezeu românia sfântul hristos române,True,0.0959606525558791,0.1684274307299343,1.0,False
+religious,e5_large-a-13,e5_large,a,13,False,2,0.47888804777525446,19931,dumnezeu sfântul românia hristos române,True,0.0669454093063048,0.1393537305495571,1.0,False
+religious,e5_large-a-2013,e5_large,a,2013,False,20,0.591470918722243,14509,dumnezeu sfântul hristos românia române,True,0.0990665483664278,0.1680618064841907,1.0,False
+religious,e5_large-a-3013,e5_large,a,3013,True,1,0.04931392539653699,296620,românia până timp trebuie putea,True,-0.046924123780061,-0.0132783035722057,0.8150783394677577,False
+religious,e5_large-a-4013,e5_large,a,4013,False,3,0.5628662759722962,14101,dumnezeu sfântul hristos românia ioan,True,0.0866658852046488,0.1449286991570152,1.0,False
+religious,e5_large-b-1013,e5_large,b,1013,False,4,0.09293477437055676,56868,psd bolojan pnl dan românia,True,0.1414492701082757,0.153626646756472,1.0,False
+religious,e5_large-b-13,e5_large,b,13,False,0,0.16439987811971968,68838,timp persoane două până fiind,True,0.099881283863547,0.1315185357758997,1.0,False
+religious,e5_large-b-2013,e5_large,b,2013,False,12,0.16283584723787284,70417,timp românia două până fiind,True,0.0763277494952672,0.1284400858724326,1.0,False
+religious,e5_large-b-3013,e5_large,b,3013,False,3,0.17891789927540572,63513,românia timp până trebuie precum,True,0.0509444142282442,0.1281020700803026,1.0,False
+religious,e5_large-b-4013,e5_large,b,4013,False,5,0.16274133519423123,64744,românia lei euro până milioane,True,0.0673708178052861,0.1555153711149217,1.0,False
+religious,mpnet-a-1013,mpnet,a,1013,True,0,0.04605837322960303,320375,românia până timp trebuie două,True,-0.1089991893918563,-0.0749851606627899,0.6651010610192309,False
+religious,mpnet-a-13,mpnet,a,13,False,5,0.29222178252649167,14155,românia cultural culturale bucurești românești,True,0.015808611953097,0.062855031996658,1.0,False
+religious,mpnet-a-2013,mpnet,a,2013,False,2,0.45034345224905825,17493,dumnezeu românia sfântul hristos bucurești,True,0.0615018129927307,0.131888394092136,1.0,False
+religious,mpnet-a-3013,mpnet,a,3013,False,2,0.2866846561831209,12422,românia cultural bucurești culturale românești,True,0.0155332156077344,0.0585071147586712,1.0,False
+religious,mpnet-a-4013,mpnet,a,4013,True,0,0.04602721788336529,320274,românia până timp trebuie două,True,-0.1095494060713694,-0.075024412397044,0.6668656197504677,False
+religious,mpnet-b-1013,mpnet,b,1013,False,0,0.0873325858478826,73015,psd românia bolojan pnl dan,True,0.1212802127078492,0.1373331327185739,1.0,False
+religious,mpnet-b-13,mpnet,b,13,False,26,0.11475409836065574,6526,muzeul lea artă până sfântul,True,0.0290457208366061,0.0263258656741333,1.0,False
+religious,mpnet-b-2013,mpnet,b,2013,False,2,0.4341501361338001,21638,românia dumnezeu bucurești româniei sfântul,True,0.0695307638540701,0.1523342841471855,1.0,False
+religious,mpnet-b-3013,mpnet,b,3013,False,1,0.08963109727332767,77158,psd bolojan pnl românia guvern,True,0.1387125558251994,0.1439189844716278,1.0,False
+religious,mpnet-b-4013,mpnet,b,4013,False,7,0.44814883035549824,16214,românia dumnezeu bucurești sfântul loc,True,0.0817926829264821,0.1355173266020596,1.0,False
+religious,qwen3_4b-a-1013,qwen3_4b,a,1013,False,12,0.45961159583450606,10696,dumnezeu sfântul hristos române domnului,True,0.0817309231814384,0.1398771974171739,1.0,False
+religious,qwen3_4b-a-13,qwen3_4b,a,13,False,5,0.5822111034225794,14491,dumnezeu sfântul românia hristos române,True,0.0811987874766997,0.1469490836591637,1.0,False
+religious,qwen3_4b-a-2013,qwen3_4b,a,2013,True,1,0.04991010695748448,294858,românia până timp trebuie putea,True,-0.05677761763296,-0.0162269706477575,0.746815989704223,False
+religious,qwen3_4b-a-3013,qwen3_4b,a,3013,False,5,0.4058669268768677,7818,dumnezeu hristos sfântul ioan române,True,0.0648366534644647,0.1185799426157357,1.0,False
+religious,qwen3_4b-a-4013,qwen3_4b,a,4013,True,1,0.049016758362939436,291552,românia până timp trebuie trump,True,-0.0509399543945822,-0.0138570125806771,0.7712716617103134,False
+religious,qwen3_4b-b-1013,qwen3_4b,b,1013,False,13,0.4256952545817183,22651,românia film dumnezeu the loc,True,0.0839469569965177,0.1372905619358536,1.0,False
+religious,qwen3_4b-b-13,qwen3_4b,b,13,False,6,0.4522313516996939,20822,românia dumnezeu bucurești loc sfântul,True,0.0889381951803401,0.1423727021480569,1.0,False
+religious,qwen3_4b-b-2013,qwen3_4b,b,2013,False,7,0.4367829106280193,22835,românia film dumnezeu the loc,True,0.0851427205442545,0.1394509327973046,1.0,False
+religious,qwen3_4b-b-3013,qwen3_4b,b,3013,False,8,0.49920669898633757,18783,românia dumnezeu sfântul bucurești lea,True,0.0975924846498114,0.1516018922087367,1.0,False
+religious,qwen3_4b-b-4013,qwen3_4b,b,4013,False,5,0.44402739620013154,22084,românia film dumnezeu the loc,True,0.0820148043293315,0.1398712159455133,1.0,False
+artificial intelligence,bge_m3-a-1013,bge_m3,a,1013,True,0,0.040114453789108814,287390,românia până timp trebuie putea,True,-0.0739302971046663,-0.0256702662760851,0.5633560616488508,False
+artificial intelligence,bge_m3-a-13,bge_m3,a,13,False,6,0.9156995486782721,11995,artificială inteligența inteligență openai online,True,-0.03192913117892,-0.0175342155878378,0.0118093220477512,True
+artificial intelligence,bge_m3-a-2013,bge_m3,a,2013,False,4,0.7734654350417163,12032,artificială inteligența inteligență online openai,True,-0.0313468655109366,-0.0157333093224089,0.022618895830677,True
+artificial intelligence,bge_m3-a-3013,bge_m3,a,3013,False,9,0.753162295433431,12757,artificială inteligența inteligență online date,True,-0.0309592984890102,-0.0166262243771696,0.0283120339221321,True
+artificial intelligence,bge_m3-a-4013,bge_m3,a,4013,False,3,0.7417964071856288,10041,artificială inteligența inteligență openai inteligenței,True,-0.0242273040692022,-0.0156522341174991,0.0152061122608107,True
+artificial intelligence,bge_m3-a-5013,bge_m3,a,5013,False,18,0.778819595871493,12698,artificială inteligența inteligență online inteligenței,True,-0.0310457493511026,-0.0167289288780332,0.0220406377005496,True
+artificial intelligence,bge_m3-a-6013,bge_m3,a,6013,False,10,0.7702490991696694,10824,artificială inteligența inteligență inteligenței artificiale,True,-0.0263870564895916,-0.0158478122521566,0.0353580033804437,True
+artificial intelligence,bge_m3-a-7013,bge_m3,a,7013,False,13,0.7613297555158021,11855,artificială inteligență openai inteligența compania,True,-0.0316510951929585,-0.0185144788832684,0.0019676604287524,True
+artificial intelligence,bge_m3-a-8013,bge_m3,a,8013,False,5,0.7937687806421002,10909,artificială inteligența inteligență inteligenței artificiale,True,-0.0263322273589955,-0.0150909461190688,0.0246092383539788,True
+artificial intelligence,bge_m3-a-9013,bge_m3,a,9013,False,5,0.6152613016992626,8377,artificială inteligența openai inteligență inteligenței,True,-0.0218919169583535,-0.0129816555027663,0.0678601371545222,False
+artificial intelligence,bge_m3-b-1013,bge_m3,b,1013,False,26,0.64824661775594,12713,artificială inteligență inteligența compania putea,True,-0.0360003889790043,-0.0201011290608077,0.0062493003441883,True
+artificial intelligence,bge_m3-b-13,bge_m3,b,13,False,13,0.6364458220328039,13567,artificială inteligență inteligența compania putea,True,-0.0359410062822327,-0.0186070076207542,0.010019578525648,True
+artificial intelligence,bge_m3-b-2013,bge_m3,b,2013,False,25,0.5132240075092486,15631,artificială online compania inteligență date,True,-0.0351854867133201,-0.0183757193851466,0.0707859695236974,False
+artificial intelligence,bge_m3-b-3013,bge_m3,b,3013,False,0,0.2004853675945753,30272,timp trebuie face putea decât,True,0.0459987476367062,0.0491091469899098,1.0,False
+artificial intelligence,bge_m3-b-4013,bge_m3,b,4013,False,22,0.19033181264345017,30233,timp trebuie face putea decât,True,0.0250863646508263,0.0332025648475991,1.0,False
+artificial intelligence,e5_large-a-1013,e5_large,a,1013,False,11,0.650138746896451,10822,artificială inteligență inteligența compania openai,True,-0.0232062748362427,-0.0173837826168745,0.0695920706463822,False
+artificial intelligence,e5_large-a-13,e5_large,a,13,False,10,0.6541810642709053,12161,artificială inteligența inteligență openai inteligenței,True,-0.0275297898894607,-0.0204903663623249,0.0058008442203441,True
+artificial intelligence,e5_large-a-2013,e5_large,a,2013,False,29,0.6613318488622921,12100,artificială inteligența inteligență openai inteligenței,True,-0.0288478242593496,-0.018529846713466,0.0120366164763321,True
+artificial intelligence,e5_large-a-3013,e5_large,a,3013,True,1,0.03927680798004988,296620,românia până timp trebuie putea,True,-0.046924123780061,-0.0132783035722057,0.8150783394677577,False
+artificial intelligence,e5_large-a-4013,e5_large,a,4013,False,10,0.660690273419991,10455,artificială inteligența inteligență openai inteligenței,True,-0.0233492776878151,-0.01803468040608,0.014805951411842,True
+artificial intelligence,e5_large-b-1013,e5_large,b,1013,False,10,0.5308925768109442,15530,artificială dolari compania putea inteligență,True,-0.0127123978423814,-0.0212043141718118,1.0,False
+artificial intelligence,e5_large-b-13,e5_large,b,13,False,8,0.5269986749116607,15882,artificială dolari putea compania inteligență,True,-0.0176489589699945,-0.0232838853046375,1.0,False
+artificial intelligence,e5_large-b-2013,e5_large,b,2013,False,9,0.5305054553551548,15719,artificială dolari putea compania inteligență,True,-0.0102287672965529,-0.0213093033627885,1.0,False
+artificial intelligence,e5_large-b-3013,e5_large,b,3013,False,11,0.529805797917253,15402,artificială dolari compania putea inteligență,True,-0.014859814996401,-0.0226542649730752,1.0,False
+artificial intelligence,e5_large-b-4013,e5_large,b,4013,False,3,0.23182979584608768,36918,timp dolari putea the aproximativ,True,0.0216057692083629,-0.0317420845714086,1.0,False
+artificial intelligence,mpnet-a-1013,mpnet,a,1013,True,0,0.03586141942485756,320375,românia până timp trebuie două,True,-0.1089991893918563,-0.0749851606627899,0.6651010610192309,False
+artificial intelligence,mpnet-a-13,mpnet,a,13,False,24,0.4913381335994867,9144,artificială inteligența inteligență openai inteligenței,True,-0.0217900064137069,-0.0136292593669427,0.0526790969505096,False
+artificial intelligence,mpnet-a-2013,mpnet,a,2013,False,21,0.5413856529736358,10851,artificială inteligența online inteligență inteligenței,True,-0.0280573051885192,-0.0140750352007094,0.0075709945613703,True
+artificial intelligence,mpnet-a-3013,mpnet,a,3013,False,25,0.5465108730931516,12049,artificială inteligența online inteligență date,True,-0.0320715087999793,-0.0161323474089855,0.0060051183521706,True
+artificial intelligence,mpnet-a-4013,mpnet,a,4013,True,0,0.0358436356489757,320274,românia până timp trebuie două,True,-0.1095494060713694,-0.075024412397044,0.6668656197504677,False
+artificial intelligence,mpnet-b-1013,mpnet,b,1013,False,6,0.44506279611942545,7440,artificială inteligență inteligența openai inteligenței,True,-0.0184972891686323,-0.01186927378129,0.505654504126236,False
+artificial intelligence,mpnet-b-13,mpnet,b,13,False,5,0.44040178571428573,7584,artificială inteligență inteligența openai inteligenței,True,-0.0203342500891379,-0.0125620274371622,0.2031545472470171,False
+artificial intelligence,mpnet-b-2013,mpnet,b,2013,False,7,0.40849963045084997,7282,artificială inteligența inteligență inteligenței artificiale,True,-0.0189541540947842,-0.0117894694035758,0.1444994624275951,False
+artificial intelligence,mpnet-b-3013,mpnet,b,3013,False,11,0.44347240915208613,7530,artificială inteligența inteligență openai inteligenței,True,-0.0199398771593571,-0.0125397870246189,0.1813519813519813,False
+artificial intelligence,mpnet-b-4013,mpnet,b,4013,False,4,0.44415718717683556,7776,artificială inteligență inteligența openai inteligenței,True,-0.0199900784718481,-0.012746496935552,0.2244090001017988,False
+artificial intelligence,qwen3_4b-a-1013,qwen3_4b,a,1013,False,11,0.5591249364052621,9677,artificială inteligența inteligență inteligenței artificiale,True,-0.0228115554532196,-0.0141964060848012,0.1081018705625757,False
+artificial intelligence,qwen3_4b-a-13,qwen3_4b,a,13,False,28,0.5765054294175715,8986,artificială inteligența inteligență inteligenței artificiale,True,-0.0207524012359611,-0.0125646153715693,0.1692127543266489,False
+artificial intelligence,qwen3_4b-a-2013,qwen3_4b,a,2013,True,1,0.039374002176145784,294858,românia până timp trebuie putea,True,-0.05677761763296,-0.0162269706477575,0.746815989704223,False
+artificial intelligence,qwen3_4b-a-3013,qwen3_4b,a,3013,False,14,0.6387635977712921,12931,artificială online inteligența inteligență inteligenței,True,-0.0288578818062427,-0.0153407942938683,0.0563115239132069,False
+artificial intelligence,qwen3_4b-a-4013,qwen3_4b,a,4013,True,1,0.03965985275367088,291552,românia până timp trebuie trump,True,-0.0509399543945822,-0.0138570125806771,0.7712716617103134,False
+artificial intelligence,qwen3_4b-b-1013,qwen3_4b,b,1013,False,9,0.4759731543624161,15715,artificială compania premiu marele putea,True,-0.0362273695003645,-0.0254043516632306,0.0582410576800478,False
+artificial intelligence,qwen3_4b-b-13,qwen3_4b,b,13,False,2,0.20815959741193385,21836,timp putea trebuie precum artificială,True,-0.032871548222986,-0.0263488354376874,1.0,False
+artificial intelligence,qwen3_4b-b-2013,qwen3_4b,b,2013,False,28,0.6256247467243009,12294,artificială inteligență inteligența putea openai,True,-0.0294278818735533,-0.0173696879278734,0.0479774549900777,True
+artificial intelligence,qwen3_4b-b-3013,qwen3_4b,b,3013,False,13,0.6306875269125879,10947,artificială inteligență inteligența openai google,True,-0.0273282926650936,-0.0176143718038626,0.0709061214937309,False
+artificial intelligence,qwen3_4b-b-4013,qwen3_4b,b,4013,False,23,0.6324135969278908,11180,artificială inteligență inteligența openai compania,True,-0.0277560250613518,-0.0174926930474753,0.0322717955256524,True
