@@ -1,0 +1,2 @@
+passages,human_targets,model_targets,matched,human_mentions,model_mentions,recall,recall_low,recall_high,precision,precision_low,precision_high,category_agreement,category_agreement_low,category_agreement_high,polarity_agreement,polarity_agreement_low,polarity_agreement_high,agreemint
+283,919,1059,652,919,1085,0.7094668117519043,0.6792893712793379,0.737900317612017,0.615675165250236,0.5860093953831645,0.644504728264235,0.6196319018404908,0.5817688431666824,0.6560934699284308,0.8190184049079755,0.7876245954641363,0.8466749061228322,0.1.0

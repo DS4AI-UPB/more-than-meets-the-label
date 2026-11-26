@@ -1,0 +1,817 @@
+{
+  "package": "rona-outlets 1.1.0",
+  "python": "3.13.5",
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pyarrow": "not installed"
+  },
+  "settings": {
+    "seed": 13,
+    "root": ".",
+    "paths": {
+      "raw": "<outside the repository>/raw",
+      "data": "<outside the repository>/data",
+      "cleaning": "<outside the repository>/cleaning",
+      "annotations": "<outside the repository>/annotations",
+      "results": "results",
+      "outlets": "config/outlets.csv",
+      "macro_categories": "config/macro_categories.json",
+      "taxonomy": "config/taxonomy.json",
+      "prompts": "config/prompts",
+      "other_split": "config/other_split.json"
+    },
+    "classification": {
+      "per_outlet": 1000,
+      "folds": 5,
+      "max_features": 200000,
+      "variants": [
+        "plain",
+        "masked",
+        "normalized",
+        "entities",
+        "content",
+        "function",
+        "masked_lead"
+      ],
+      "leave_one_outlet_out": true,
+      "released_split": true,
+      "outlet_id_min_articles": 5,
+      "outlet_id_test_size": 0.2,
+      "top_features": 25,
+      "heldout_repeats": 20
+    },
+    "style": {
+      "per_outlet": 2000,
+      "min_outlets": 3,
+      "leave_one_out": true,
+      "sensitivity": {
+        "all listed outlets (non-news domains included)": [],
+        "main sample without secretele.com": [
+          "@non_news",
+          "secretele.com"
+        ]
+      }
+    },
+    "vocabulary": {
+      "min_outlets": 3,
+      "top_terms": 30,
+      "similarity_vocabulary": 5000,
+      "neighbour_permutations": 100000,
+      "signature_top": 8,
+      "signature_min_count": 20,
+      "matched_min_articles": 50,
+      "matched_tokens": 20000
+    },
+    "specifications": {
+      "main": {
+        "name": "main",
+        "macros": "all",
+        "min_outlet_articles": 10,
+        "min_outlet_mentions": 10,
+        "fallback_to_suggested": true,
+        "split_macros": [],
+        "assignment": "dominant"
+      },
+      "strict": {
+        "name": "strict",
+        "macros": "substantive",
+        "min_outlet_articles": 20,
+        "min_outlet_mentions": 10,
+        "fallback_to_suggested": false,
+        "split_macros": [],
+        "assignment": "dominant"
+      },
+      "power": {
+        "name": "power",
+        "macros": "all",
+        "min_outlet_articles": 20,
+        "min_outlet_mentions": 10,
+        "fallback_to_suggested": false,
+        "split_macros": [],
+        "assignment": "dominant"
+      },
+      "identity_split": {
+        "name": "identity_split",
+        "macros": "all",
+        "min_outlet_articles": 10,
+        "min_outlet_mentions": 10,
+        "fallback_to_suggested": true,
+        "split_macros": [
+          "IDENTITY_VALUES"
+        ],
+        "assignment": "dominant"
+      },
+      "main_fractional": {
+        "name": "main_fractional",
+        "macros": "all",
+        "min_outlet_articles": 10,
+        "min_outlet_mentions": 10,
+        "fallback_to_suggested": true,
+        "split_macros": [],
+        "assignment": "fractional"
+      }
+    },
+    "outlet_tests": {
+      "permutations": 10000,
+      "bootstrap": 2000,
+      "exact": true
+    },
+    "topics": {
+      "specifications": [
+        "main",
+        "strict",
+        "identity_split",
+        "main_fractional"
+      ]
+    },
+    "tone": {
+      "specifications": [
+        "main",
+        "strict",
+        "identity_split"
+      ]
+    },
+    "power": {
+      "specification": "power",
+      "sesoi": 0.05,
+      "sesoi_relative": 0.25,
+      "power": 0.8,
+      "reps": 200,
+      "permutations": 499,
+      "step": 0.01,
+      "max_effect": 0.3,
+      "bootstrap": 4000,
+      "ci_level": 0.9,
+      "shift": "additive"
+    },
+    "models": {
+      "primary": "gemma4_31b",
+      "specification": "strict",
+      "names": {
+        "e4b": "Gemma 4 E4B",
+        "gemma4_31b": "Gemma 4 31B",
+        "qwen36_27b": "Qwen3.6 27B"
+      }
+    },
+    "robustness": {
+      "specification": "main",
+      "jackknife_permutations": 2000,
+      "wild_bootstrap": 9999,
+      "group_definitions": [
+        {
+          "name": "main sample (non-news domains excluded)",
+          "reliable": [
+            "@group=reliable"
+          ],
+          "unreliable": [
+            "@group=unreliable",
+            "-@non_news"
+          ]
+        },
+        {
+          "name": "all listed outlets (non-news domains included)",
+          "reliable": [
+            "@group=reliable"
+          ],
+          "unreliable": [
+            "@group=unreliable"
+          ]
+        },
+        {
+          "name": "listed news outlets without secretele.com",
+          "reliable": [
+            "@group=reliable"
+          ],
+          "unreliable": [
+            "@group=unreliable",
+            "-@non_news",
+            "-secretele.com"
+          ]
+        },
+        {
+          "name": "established: externally rated (MBFC high)",
+          "reliable": [
+            "@mbfc_rating=high"
+          ],
+          "unreliable": [
+            "@group=unreliable",
+            "-@non_news"
+          ]
+        },
+        {
+          "name": "established: the three news agencies",
+          "reliable": [
+            "@agency"
+          ],
+          "unreliable": [
+            "@group=unreliable",
+            "-@non_news"
+          ]
+        },
+        {
+          "name": "established without libertatea.ro (captcha-limited crawl)",
+          "reliable": [
+            "@group=reliable",
+            "-libertatea.ro"
+          ],
+          "unreliable": [
+            "@group=unreliable",
+            "-@non_news"
+          ]
+        },
+        {
+          "name": "listed: externally corroborated news outlets",
+          "reliable": [
+            "@group=reliable"
+          ],
+          "unreliable": [
+            "@corroborated_by",
+            "-@non_news"
+          ]
+        }
+      ],
+      "common_window": [
+        "2026-07-01",
+        "2026-09-30"
+      ],
+      "leave_two_out": [
+        "IDENTITY_VALUES",
+        "INFORMATION_SCIENCE",
+        "ECONOMY"
+      ],
+      "month_adjusted": true,
+      "thresholds": [
+        30,
+        100
+      ],
+      "betabinomial_bootstrap": 999
+    },
+    "validation": {
+      "design": "outlet_polarity",
+      "per_outlet": 30,
+      "recall_per_outlet": 10,
+      "double_coded": 0.3,
+      "bootstrap": 1000,
+      "sample_size": 300,
+      "min_per_stratum": 5
+    },
+    "selection": {
+      "specification": "strict"
+    },
+    "embeddings": {
+      "name": "bge_m3",
+      "model": "BAAI/bge-m3",
+      "max_length": 512,
+      "batch_size": 256,
+      "precision": "auto",
+      "article_words": 300,
+      "dimensions": 256,
+      "chunk": 20000
+    },
+    "themes": {
+      "min_share": 0.0,
+      "min_count": 30,
+      "min_outlets": 3,
+      "systems": [
+        "categories",
+        "bertopic",
+        "lda",
+        "nmf",
+        "targets"
+      ],
+      "fit_sample": 60000,
+      "vocabulary": 20000,
+      "top_words": 10,
+      "stability_runs": 3,
+      "bertopic": {
+        "reduce": "umap",
+        "components": 5,
+        "neighbors": 15,
+        "min_cluster_size": 150,
+        "topics": 30,
+        "outliers": "nearest"
+      },
+      "lda": {
+        "topics": 30
+      },
+      "nmf": {
+        "topics": 30
+      },
+      "targets": {
+        "themes": 50,
+        "min_mentions": 1,
+        "max_cluster": 6000,
+        "context_weight": 0.5
+      }
+    },
+    "unsupervised": {
+      "per_outlet": 2000,
+      "permutations": 9999,
+      "max_k": 8,
+      "neighbours": 10,
+      "knn_sample": 20000,
+      "function_words": 150
+    },
+    "transformer": {
+      "models": [
+        "dumitrescustefan/bert-base-romanian-cased-v1",
+        "readerbench/RoBERT-base",
+        "FacebookAI/xlm-roberta-base"
+      ],
+      "variant": "masked",
+      "epochs": 5,
+      "early_stopping": true,
+      "validation": 0.1,
+      "evals_per_epoch": 2,
+      "patience": 2,
+      "learning_rate": 2e-05,
+      "batch_size": 16,
+      "micro_batch_size": 0,
+      "eval_batch_size": 128,
+      "gradient_checkpointing": false,
+      "precision": "auto",
+      "max_length": 512,
+      "warmup": 0.1,
+      "probe_outlets": true
+    },
+    "primary": {
+      "tests": [
+        "style/outlet_tests[specification=main sample]: p_student",
+        "topics/main_tests: p_mean_student",
+        "tone/strict_tests: p_mean_student",
+        "themes/bertopic_tests: topic_p_mean_student",
+        "unsupervised/tests: p_welch_wd"
+      ]
+    },
+    "sample": {
+      "exclude": [
+        "@non_news",
+        "@stratum=mass",
+        "@stratum=late"
+      ]
+    },
+    "calibration": {
+      "specification": "main",
+      "sims": 2000,
+      "permutations": 999,
+      "wild_reps": 999,
+      "alpha": 0.05,
+      "mde": true,
+      "mde_reps": 200,
+      "mde_step": 0.01,
+      "mde_max": 0.3,
+      "null_mean": "all",
+      "hold": "concentration",
+      "sensitivity": true,
+      "tail_alphas": [
+        0.01,
+        0.005
+      ]
+    },
+    "simstudy": {
+      "designs": [
+        [
+          5,
+          5
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          42,
+          20
+        ]
+      ],
+      "ratios": [
+        1.0,
+        4.0,
+        16.0
+      ],
+      "volume_sd": [
+        0.0,
+        1.5
+      ],
+      "rho": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "distributions": [
+        "beta",
+        "logitnormal",
+        "mixture"
+      ],
+      "mean": 0.3,
+      "tau": 0.05,
+      "median_n": 500.0,
+      "min_n": 10,
+      "sims": 1000,
+      "power_sims": 400,
+      "interval_sims": 200,
+      "effect": 1.0,
+      "glmm_sims": 200,
+      "glmm_designs": [
+        [
+          21,
+          10
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "permutations": 999,
+      "wild_reps": 999,
+      "alpha": 0.05,
+      "calibrated_outer": 300,
+      "calibrated_inner": 199,
+      "calibrated_designs": [
+        [
+          21,
+          10
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "calibrated_ratios": [
+        4.0,
+        16.0
+      ],
+      "calibrated_volume_sd": 1.5,
+      "tail_designs": [
+        [
+          21,
+          10
+        ]
+      ],
+      "tail_sims": 2000,
+      "tail_permutations": 1999,
+      "tail_alphas": [
+        0.05,
+        0.01,
+        0.005
+      ],
+      "bootstrap_outer": 200,
+      "bootstrap_reps": 99,
+      "workers": 0
+    },
+    "strata": {
+      "data": "<outside the repository>/mass",
+      "comparisons": [
+        {
+          "name": "established vs mass-audience listed outlets",
+          "reliable": [
+            "@group=reliable"
+          ],
+          "unreliable": [
+            "@stratum=mass"
+          ],
+          "label_a": "established newsrooms",
+          "label_b": "mass-audience listed outlets"
+        },
+        {
+          "name": "small and mid-sized listed vs mass-audience listed outlets",
+          "reliable": [
+            "@group=unreliable",
+            "-@non_news",
+            "-@stratum=mass",
+            "-@stratum=late"
+          ],
+          "unreliable": [
+            "@stratum=mass"
+          ],
+          "label_a": "small and mid-sized listed outlets",
+          "label_b": "mass-audience listed outlets"
+        },
+        {
+          "name": "established vs listed news outlets, with the five collected later",
+          "reliable": [
+            "@group=reliable"
+          ],
+          "unreliable": [
+            "@group=unreliable",
+            "-@non_news",
+            "-@stratum=mass"
+          ],
+          "label_a": "established newsrooms",
+          "label_b": "small and mid-sized listed outlets, with the five collected later"
+        }
+      ]
+    },
+    "cleaning": {
+      "min_words": 50,
+      "min_share": 0.03,
+      "min_docs": 5,
+      "keep_duplicates": false,
+      "sentence_boilerplate": true,
+      "sentence_min_share": 0.1,
+      "sentence_min_docs": 20
+    },
+    "verification": {
+      "period_start": "2026-01-01",
+      "period_end": "2026-09-30",
+      "max_outside_period": 0.01,
+      "max_undated": 0.2,
+      "max_cleaning_loss": 0.5,
+      "max_failure": 0.02,
+      "max_failure_gap": 0.01,
+      "audit_articles": 5000
+    },
+    "annotation": {
+      "source": "gemma4_31b",
+      "model": "google/gemma-4-31B-it",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "api_key_env": "",
+      "structured": "json_schema",
+      "temperature": 0.0,
+      "seed": 13,
+      "max_tokens": 2048,
+      "timeout": 600,
+      "retries": 4,
+      "concurrency": 48,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "per_outlet": 0,
+      "min_words": 0,
+      "outlets": [],
+      "passages_from": "",
+      "mask_titles": true,
+      "passages": {
+        "prompt": "passage_selection_v1",
+        "max_passages": 5,
+        "max_words": 300,
+        "min_words": 40,
+        "window_words": 1200,
+        "random_control": 1,
+        "random_control_share": 0.1
+      },
+      "aspects": {
+        "prompt": "aspect_extraction_v1"
+      }
+    }
+  },
+  "analyses": {
+    "composition": {
+      "status": "ok",
+      "detail": {
+        "corpus_articles": 335420,
+        "annotated_articles": 335420
+      },
+      "fingerprint": "dcab4bb61fd4593f",
+      "seconds": 11.6,
+      "finished": "2026-11-25T23:05:03"
+    },
+    "classification": {
+      "status": "ok",
+      "detail": {
+        "articles": 17298,
+        "A": 0.864,
+        "B": 0.66,
+        "loo_pooled_macro_f1": 0.661
+      },
+      "fingerprint": "e5b7666f3d1f9fd0",
+      "seconds": 15962.1,
+      "finished": "2026-11-26T03:31:05"
+    },
+    "style": {
+      "status": "ok",
+      "detail": {
+        "articles": 44764,
+        "holm_significant_typical_outlet": [
+          "exclam_per_1k"
+        ]
+      },
+      "fingerprint": "5b0b6f46e50b79f5",
+      "seconds": 1503.7,
+      "finished": "2026-11-26T03:56:09"
+    },
+    "vocabulary": {
+      "status": "ok",
+      "detail": {
+        "outlets": 31,
+        "same_group_neighbour_p_reliable": 0.105,
+        "same_group_neighbour_p_unreliable": 0.028
+      },
+      "fingerprint": "5b0b6f46e50b79f5",
+      "seconds": 64.7,
+      "finished": "2026-11-26T03:57:14"
+    },
+    "topics": {
+      "status": "ok",
+      "detail": {
+        "holm_significant_typical_outlet": {
+          "main": [
+            "ECONOMY"
+          ],
+          "strict": [
+            "ECONOMY"
+          ],
+          "identity_split": [
+            "ECONOMY"
+          ],
+          "main_fractional": [
+            "ECONOMY"
+          ]
+        }
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 485.7,
+      "finished": "2026-11-26T04:05:19"
+    },
+    "tone": {
+      "status": "ok",
+      "detail": {
+        "holm_significant_typical_outlet": {
+          "main": [],
+          "strict": [],
+          "identity_split": []
+        }
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 276.4,
+      "finished": "2026-11-26T04:09:56"
+    },
+    "themes": {
+      "status": "ok",
+      "detail": {
+        "categories": {
+          "selected": 25,
+          "topic_significant": 0
+        },
+        "bertopic": {
+          "selected": 30,
+          "topic_significant": 3
+        },
+        "lda": {
+          "selected": 30,
+          "topic_significant": 0
+        },
+        "nmf": {
+          "selected": 30,
+          "topic_significant": 0
+        },
+        "targets": {
+          "selected": 50,
+          "topic_significant": 1
+        }
+      },
+      "fingerprint": "fdd75c96dd854a92",
+      "seconds": 2928.6,
+      "finished": "2026-11-26T04:58:44"
+    },
+    "unsupervised": {
+      "status": "ok",
+      "detail": {
+        "representations": 10,
+        "outlets": 31,
+        "largest_r2": "style (0.10, p = 0.006)",
+        "separating_at_05": [
+          "vocabulary",
+          "function words",
+          "style",
+          "topics (bertopic)",
+          "topics (lda)",
+          "topics (nmf)",
+          "categories",
+          "target themes"
+        ]
+      },
+      "fingerprint": "fdd75c96dd854a92",
+      "seconds": 202.0,
+      "finished": "2026-11-26T05:02:06"
+    },
+    "nulls": {
+      "status": "ok",
+      "detail": {
+        "share_equivalent": 1,
+        "neg_equivalent": 0
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 81.5,
+      "finished": "2026-11-26T05:03:28"
+    },
+    "models": {
+      "status": "ok",
+      "detail": {
+        "sources": [
+          "gemma4_31b",
+          "qwen36_27b"
+        ],
+        "common_articles": 15288,
+        "same_direction": 13,
+        "comparisons": 14,
+        "significant_with_all": 1
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 395.1,
+      "finished": "2026-11-26T05:10:03"
+    },
+    "selection": {
+      "status": "ok",
+      "detail": {
+        "articles_with_controls": 17815,
+        "did_all_units": 0.0272,
+        "p_did_all_units": 0.0064993500649935,
+        "typical_all_units": 0.021,
+        "p_typical_all_units": 0.2022654506912378,
+        "groups": [
+          "reliable",
+          "unreliable"
+        ]
+      },
+      "fingerprint": "a786b2b8b854b92e",
+      "seconds": 17.7,
+      "finished": "2026-11-26T19:03:47"
+    },
+    "macro_validation": {
+      "status": "ok",
+      "detail": {
+        "co-occurrence (NPMI)": 0.418
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 61.6,
+      "finished": "2026-11-26T05:11:10"
+    },
+    "agreement": {
+      "status": "ok",
+      "detail": {
+        "pairs": 1
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 146.9,
+      "finished": "2026-11-26T05:13:37"
+    },
+    "robustness": {
+      "status": "ok",
+      "detail": {
+        "specification": "main",
+        "group_definitions": 7
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 5090.3,
+      "finished": "2026-11-26T06:38:27"
+    },
+    "calibration": {
+      "status": "ok",
+      "detail": {
+        "measures": 16,
+        "size_permutation_pooled": 0.147,
+        "size_permutation_mean": 0.091,
+        "size_studentized_pooled": 0.07,
+        "size_studentized_mean": 0.073,
+        "size_cr2_pooled": 0.09,
+        "size_cr2_mean": 0.075,
+        "size_wild_pooled": 0.063,
+        "size_mann_whitney": 0.128,
+        "size_betabinomial": 0.064
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 1320.7,
+      "finished": "2026-11-26T07:00:28"
+    },
+    "strata": {
+      "status": "ok",
+      "detail": {
+        "comparisons": 3,
+        "called_unreliable_mean": 0.482
+      },
+      "fingerprint": "2f01d62982a2adb0",
+      "seconds": 133.9,
+      "finished": "2026-11-26T07:02:42"
+    },
+    "validation": {
+      "status": "ok",
+      "detail": {
+        "scored_items": 929
+      },
+      "fingerprint": "0790b0aac2e43108",
+      "seconds": 1247.6,
+      "finished": "2026-11-26T07:23:30"
+    },
+    "primary": {
+      "status": "ok",
+      "detail": {
+        "tests": 70,
+        "families": 5,
+        "holm_family_significant": 5,
+        "holm_all_significant": 3,
+        "missing": []
+      },
+      "fingerprint": "1f6c2edc1c3aa08f",
+      "seconds": 0.1,
+      "finished": "2026-11-26T07:23:30"
+    }
+  }
+}
