@@ -254,7 +254,7 @@ def test_demo_from_raw_runs_every_step(tmp_path):
     assert main(["demo", str(tmp_path), "--from-raw"]) == 0
     res = tmp_path / "results"
     tests = pd.read_csv(res / "selection" / "tests.csv")
-    assert "did" in tests.columns and (tests["unit"] == "ALL").any()
+    assert {"did", "typical", "p_typical"} <= set(tests.columns) and (tests["unit"] == "ALL").any()
     groups = pd.read_csv(res / "composition" / "groups.csv")
     assert {"corpus", "annotated", "with passages"} <= set(groups["data"])
     topics = pd.read_csv(res / "topics" / "main_tests.csv").set_index("unit")

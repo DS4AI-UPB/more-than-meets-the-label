@@ -605,15 +605,19 @@ class Tables:
         # on the common outlet set (enough mentions in both passage types) the selection effect equals the
         # difference of the two columns; older result files have only the per-passage-type sets
         c = "_common" if "diff_selected_common" in t.columns else ""
+
+        def cell(r, sel: str) -> str:
+            return f"{pct(r[f'diff_{sel}{c}'])} [{pct(r[f'ci_low_{sel}{c}'])}, {pct(r[f'ci_high_{sel}{c}'])}]"
+
         return "\n".join(
             row(
                 [
                     "All macro-categories" if r["unit"] == "ALL" else self.tax.short(r["unit"]),
-                    f"{pct(r['diff_random' + c])} [{pct(r['ci_low_random' + c])}, {pct(r['ci_high_random' + c])}]",
-                    f"{pct(r['diff_selected' + c])} [{pct(r['ci_low_selected' + c])}, {pct(r['ci_high_selected' + c])}]",
+                    cell(r, "random"),
+                    cell(r, "selected"),
                     pct(r["did"]),
-                    p_value(r["p_did"]),
-                    p_value(r.get("p_did_holm")),
+                    pct(r.get("typical")),
+                    p_value(r.get("p_typical")),
                 ]
             )
             for _, r in t.iterrows()

@@ -15,7 +15,7 @@ from outletwise.outlet_level import OutletCounts
 from scipy.spatial.distance import cdist
 
 from rona_outlets.analyses.robustness import fixed_outlets, thresholds, tipping
-from rona_outlets.analyses.selection import topic_agreement
+from rona_outlets.analyses.selection import group_tests, topic_agreement, typical_test
 from rona_outlets.data import schema as S
 from rona_outlets.outlets import RELIABLE, UNRELIABLE
 
@@ -92,3 +92,26 @@ def test_topic_agreement_compares_random_and_selected_passages():
     assert 0.5 < allrow["agreement"] <= 1 and allrow["articles"] == 120
     econ = t[t["unit"] == "ECON"].iloc[0]
     assert econ["diff_selected"] < 0 and -1 <= econ["outlet_corr"] <= 1
+
+
+def test_typical_selection_effect_is_the_difference_of_mean_outlet_gaps():
+    rng = np.random.default_rng(3)
+    groups = [RELIABLE] * 6 + [UNRELIABLE] * 5
+    gaps = pd.DataFrame(
+        {
+            "outlet": [f"o{i:02d}" for i in range(11)],
+            "group": groups,
+            "k_selected": rng.integers(20, 60, 11),
+            "n_selected": 100,
+            "k_random": rng.integers(20, 60, 11),
+            "n_random": 100,
+        }
+    )
+    gaps["gap"] = gaps["k_selected"] / 100 - gaps["k_random"] / 100
+    t = typical_test(gaps, 1000, 13)
+    m = gaps.groupby("group")["gap"].mean()
+    assert t["typical"] == pytest.approx(m[UNRELIABLE] - m[RELIABLE]) and 0 < t["p_typical"] <= 1
+    one = gaps[gaps["group"] == RELIABLE]
+    assert np.isnan(typical_test(one, 1000, 13)["typical"])
+    f = one.rename(columns={"k_random": "k", "n_random": "n"})
+    assert np.isnan(group_tests(f, 10, 1000, 100, 13)["diff"])

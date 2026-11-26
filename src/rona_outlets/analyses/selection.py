@@ -5,7 +5,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from outletwise.multiple import holm
-from outletwise.outlet_level import bootstrap_interval, permutation_test, studentized_permutation_test
+from outletwise.outlet_level import (
+    bootstrap_interval,
+    permutation_test,
+    studentized_permutation_test,
+    studentized_permutation_values,
+)
 
 from rona_outlets.analyses import units as U
 from rona_outlets.analyses.base import Context
@@ -58,6 +63,29 @@ def did_test(gaps: pd.DataFrame, n_perm: int, seed: int) -> dict:
     null = stat(label_permutations(n_perm, len(g), int(is_b.sum()), seed))
     out.update(did=obs, p_did=permutation_p(null, obs))
     return out
+
+
+def typical_test(gaps: pd.DataFrame, n_perm: int, seed: int) -> dict:
+    g = gaps[(gaps["n_selected"] > 0) & (gaps["n_random"] > 0)].sort_values("outlet", kind="stable")
+    is_b = (g["group"] == UNRELIABLE).to_numpy()
+    out = {"typical": np.nan, "p_typical": np.nan}
+    if is_b.sum() < 2 or (~is_b).sum() < 2:
+        return out
+    t = studentized_permutation_values(g["gap"].to_numpy(float), is_b, n_perm, seed, exact=True)
+    out.update(typical=t["diff"], p_typical=t["p"])
+    return out
+
+
+def group_tests(frame: pd.DataFrame, min_n: int, n_perm: int, n_boot: int, seed: int) -> dict:
+    f = frame[frame["n"] >= min_n]
+    is_b = (f["group"] == UNRELIABLE).to_numpy()
+    if is_b.sum() < 2 or (~is_b).sum() < 2:
+        return {"diff": np.nan, "ci_low": np.nan, "ci_high": np.nan, "p": np.nan, "outlets": len(f)}
+    c = U.counts(f, min_n)
+    perm = permutation_test(c, n_perm, seed)
+    lo, hi = bootstrap_interval(c, n_boot, seed)
+    outlets = perm["outlets_a"] + perm["outlets_b"]
+    return {"diff": perm["diff"], "ci_low": lo, "ci_high": hi, "p": perm["p"], "outlets": outlets}
 
 
 def _majority(m: pd.DataFrame) -> pd.Series:
@@ -155,23 +183,16 @@ def run(ctx: Context) -> dict:
         eligible = per[(per["n_selected"] >= spec.min_outlet_mentions) & (per["n_random"] >= spec.min_outlet_mentions)]
         for sel in ("random", "selected"):
             for frame, suffix in ((per, ""), (eligible, "_common")):
-                c = U.counts(frame.rename(columns={f"k_{sel}": "k", f"n_{sel}": "n"}), spec.min_outlet_mentions)
-                perm = permutation_test(c, s.permutations, ctx.seed)
-                lo, hi = bootstrap_interval(c, s.bootstrap, ctx.seed)
-                row.update(
-                    {
-                        f"diff_{sel}{suffix}": perm["diff"],
-                        f"ci_low_{sel}{suffix}": lo,
-                        f"ci_high_{sel}{suffix}": hi,
-                        f"p_{sel}{suffix}": perm["p"],
-                        f"outlets_{sel}{suffix}": perm["outlets_a"] + perm["outlets_b"],
-                    }
-                )
+                f = frame.rename(columns={f"k_{sel}": "k", f"n_{sel}": "n"})
+                t = group_tests(f, spec.min_outlet_mentions, s.permutations, s.bootstrap, ctx.seed)
+                row.update({f"{key}_{sel}{suffix}": v for key, v in t.items()})
         row.update(did_test(eligible, s.permutations, ctx.seed))
+        row.update(typical_test(eligible, s.permutations, ctx.seed))
         test_rows.append(row)
     tests = pd.DataFrame(test_rows)
     units_only = tests["unit"] != ALL
-    tests.loc[units_only, "p_did_holm"] = holm(tests.loc[units_only, "p_did"].to_numpy())
+    for col in ("p_did", "p_typical"):
+        tests.loc[units_only, f"{col}_holm"] = holm(tests.loc[units_only, col].to_numpy(float))
     ctx.store.write(NAME, "negativity", pd.DataFrame(neg_rows))
     ctx.store.write(NAME, "outlet_gaps", pd.concat(gap_rows, ignore_index=True))
     ctx.store.write(NAME, "tests", tests)
@@ -189,7 +210,9 @@ def run(ctx: Context) -> dict:
     return {
         "articles_with_controls": len(controls),
         "did_all_units": round(float(overall["did"]), 4) if pd.notna(overall["did"]) else None,
-        "p_did_all_units": float(overall["p_did"]),
+        "p_did_all_units": float(overall["p_did"]) if pd.notna(overall["p_did"]) else None,
+        "typical_all_units": round(float(overall["typical"]), 4) if pd.notna(overall["typical"]) else None,
+        "p_typical_all_units": float(overall["p_typical"]) if pd.notna(overall["p_typical"]) else None,
         "groups": [g for g in GROUPS if g in set(passages["group"])],
     }
 
