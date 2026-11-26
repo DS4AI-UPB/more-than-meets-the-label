@@ -1,46 +1,46 @@
 a,b,mantel_r,p_mantel
-vocabulary,function words,0.8997412278748239,0.001
-vocabulary,style,0.8089298554234096,0.001
-vocabulary,embeddings,0.8744675347268367,0.001
-vocabulary,topics (bertopic),0.8711288380984618,0.001
-vocabulary,topics (lda),0.9399665401576806,0.001
-vocabulary,topics (nmf),0.898305923133261,0.001
-vocabulary,categories,0.8881155161474609,0.001
-vocabulary,target themes,0.9356654026161642,0.001
-vocabulary,tone,0.6125617402766079,0.001
-function words,style,0.8872792445825621,0.001
-function words,embeddings,0.8318085830226681,0.001
-function words,topics (bertopic),0.7702849395646508,0.001
-function words,topics (lda),0.8288585083661782,0.001
-function words,topics (nmf),0.7349673625307086,0.001
-function words,categories,0.7494588301818946,0.001
-function words,target themes,0.7889772685480275,0.001
-function words,tone,0.5054274892774158,0.003
-style,embeddings,0.778078753437789,0.001
-style,topics (bertopic),0.6731622299610092,0.001
-style,topics (lda),0.7622899699081225,0.001
-style,topics (nmf),0.6467015678818311,0.001
-style,categories,0.6649967173339827,0.001
-style,target themes,0.7097026249546251,0.001
-style,tone,0.5403170063630315,0.002
-embeddings,topics (bertopic),0.923939799759667,0.001
-embeddings,topics (lda),0.8883556637475826,0.001
-embeddings,topics (nmf),0.7857619040982979,0.001
-embeddings,categories,0.9154701662967019,0.001
-embeddings,target themes,0.9024976399755759,0.001
-embeddings,tone,0.43748807901817777,0.004
-topics (bertopic),topics (lda),0.932267447182978,0.001
-topics (bertopic),topics (nmf),0.8372757540737468,0.001
-topics (bertopic),categories,0.9680251235852321,0.001
-topics (bertopic),target themes,0.9469992264362012,0.001
-topics (bertopic),tone,0.4031512833638921,0.005
-topics (lda),topics (nmf),0.9171750641162164,0.001
-topics (lda),categories,0.9228115822643467,0.001
-topics (lda),target themes,0.9426502896954038,0.001
-topics (lda),tone,0.5984737619230082,0.001
-topics (nmf),categories,0.8253091397480703,0.001
-topics (nmf),target themes,0.8615377035353049,0.001
-topics (nmf),tone,0.5122255203756721,0.003
-categories,target themes,0.9691592800599601,0.001
-categories,tone,0.48099753453909044,0.002
-target themes,tone,0.5160743692877595,0.002
+vocabulary,function words,0.898827399437103,0.001
+vocabulary,style,0.8142095273322976,0.001
+vocabulary,embeddings,0.8956003814909947,0.001
+vocabulary,topics (bertopic),0.8989663063469479,0.001
+vocabulary,topics (lda),0.9449157736282001,0.001
+vocabulary,topics (nmf),0.932342834259195,0.001
+vocabulary,categories,0.9125751819484733,0.001
+vocabulary,target themes,0.9508765265822017,0.001
+vocabulary,tone,0.6023524115094917,0.001
+function words,style,0.8884100088172565,0.001
+function words,embeddings,0.8426910809674473,0.001
+function words,topics (bertopic),0.790511349011,0.001
+function words,topics (lda),0.8241321418499553,0.001
+function words,topics (nmf),0.7846558656068988,0.001
+function words,categories,0.7624195546919083,0.001
+function words,target themes,0.7929627514637846,0.001
+function words,tone,0.4921334641114285,0.004
+style,embeddings,0.7755215643244305,0.001
+style,topics (bertopic),0.686197297686057,0.001
+style,topics (lda),0.7527420773533733,0.001
+style,topics (nmf),0.7087617831310581,0.001
+style,categories,0.6615054701076847,0.001
+style,target themes,0.7008782299769676,0.001
+style,tone,0.5392476392275741,0.002
+embeddings,topics (bertopic),0.9264247866190539,0.001
+embeddings,topics (lda),0.8910313299756779,0.001
+embeddings,topics (nmf),0.8982088053777879,0.001
+embeddings,categories,0.915863364524817,0.001
+embeddings,target themes,0.9021282428288454,0.001
+embeddings,tone,0.4371356550120511,0.004
+topics (bertopic),topics (lda),0.9500798575462575,0.001
+topics (bertopic),topics (nmf),0.9549478977846948,0.001
+topics (bertopic),categories,0.9638923181646576,0.001
+topics (bertopic),target themes,0.9507263637080472,0.001
+topics (bertopic),tone,0.42387107983316796,0.004
+topics (lda),topics (nmf),0.9768771380760836,0.001
+topics (lda),categories,0.9369253124232463,0.001
+topics (lda),target themes,0.9612682390849525,0.001
+topics (lda),tone,0.5377882630431495,0.002
+topics (nmf),categories,0.9492294134939812,0.001
+topics (nmf),target themes,0.9651829357683324,0.001
+topics (nmf),tone,0.5286883154561526,0.002
+categories,target themes,0.9704490516437672,0.001
+categories,tone,0.4799271072589121,0.002
+target themes,tone,0.5069691427130147,0.002

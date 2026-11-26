@@ -1,7 +1,7 @@
 outlet,articles,group,in_unit,unit
 activenews.ro,6813,unreliable,2142,POLITICS
 adevarul.ro,29135,reliable,5161,POLITICS
-agerpres.ro,406,reliable,132,POLITICS
+agerpres.ro,403,reliable,132,POLITICS
 biziday.ro,3095,reliable,530,POLITICS
 comisarul.ro,8063,unreliable,1656,POLITICS
 context.ro,98,reliable,39,POLITICS
@@ -9,7 +9,7 @@ criterii.ro,1928,unreliable,483,POLITICS
 curentul.info,453,unreliable,199,POLITICS
 digi24.ro,26786,reliable,6262,POLITICS
 edupedu.ro,4925,reliable,785,POLITICS
-euronews.ro,127,reliable,3,POLITICS
+euronews.ro,126,reliable,3,POLITICS
 flux24.ro,3469,unreliable,720,POLITICS
 g4media.ro,32415,reliable,7374,POLITICS
 gandeste.org,663,unreliable,233,POLITICS
@@ -32,7 +32,7 @@ zf.ro,1269,reliable,99,POLITICS
 ziare.com,44147,reliable,9886,POLITICS
 activenews.ro,6813,unreliable,564,JUSTICE_ORDER
 adevarul.ro,29135,reliable,3917,JUSTICE_ORDER
-agerpres.ro,406,reliable,50,JUSTICE_ORDER
+agerpres.ro,403,reliable,50,JUSTICE_ORDER
 biziday.ro,3095,reliable,304,JUSTICE_ORDER
 comisarul.ro,8063,unreliable,981,JUSTICE_ORDER
 context.ro,98,reliable,8,JUSTICE_ORDER
@@ -40,7 +40,7 @@ criterii.ro,1928,unreliable,541,JUSTICE_ORDER
 curentul.info,453,unreliable,96,JUSTICE_ORDER
 digi24.ro,26786,reliable,3048,JUSTICE_ORDER
 edupedu.ro,4925,reliable,70,JUSTICE_ORDER
-euronews.ro,127,reliable,1,JUSTICE_ORDER
+euronews.ro,126,reliable,1,JUSTICE_ORDER
 flux24.ro,3469,unreliable,151,JUSTICE_ORDER
 g4media.ro,32415,reliable,3766,JUSTICE_ORDER
 gandeste.org,663,unreliable,11,JUSTICE_ORDER
@@ -63,7 +63,7 @@ zf.ro,1269,reliable,13,JUSTICE_ORDER
 ziare.com,44147,reliable,4275,JUSTICE_ORDER
 activenews.ro,6813,unreliable,350,ECONOMY
 adevarul.ro,29135,reliable,4779,ECONOMY
-agerpres.ro,406,reliable,59,ECONOMY
+agerpres.ro,403,reliable,59,ECONOMY
 biziday.ro,3095,reliable,621,ECONOMY
 comisarul.ro,8063,unreliable,1068,ECONOMY
 context.ro,98,reliable,14,ECONOMY
@@ -71,7 +71,7 @@ criterii.ro,1928,unreliable,309,ECONOMY
 curentul.info,453,unreliable,39,ECONOMY
 digi24.ro,26786,reliable,3911,ECONOMY
 edupedu.ro,4925,reliable,150,ECONOMY
-euronews.ro,127,reliable,18,ECONOMY
+euronews.ro,126,reliable,18,ECONOMY
 flux24.ro,3469,unreliable,820,ECONOMY
 g4media.ro,32415,reliable,5132,ECONOMY
 gandeste.org,663,unreliable,60,ECONOMY
@@ -94,7 +94,7 @@ zf.ro,1269,reliable,932,ECONOMY
 ziare.com,44147,reliable,7011,ECONOMY
 activenews.ro,6813,unreliable,1312,GEOPOLITICS
 adevarul.ro,29135,reliable,7196,GEOPOLITICS
-agerpres.ro,406,reliable,41,GEOPOLITICS
+agerpres.ro,403,reliable,41,GEOPOLITICS
 biziday.ro,3095,reliable,1241,GEOPOLITICS
 comisarul.ro,8063,unreliable,1939,GEOPOLITICS
 context.ro,98,reliable,14,GEOPOLITICS
@@ -102,7 +102,7 @@ criterii.ro,1928,unreliable,23,GEOPOLITICS
 curentul.info,453,unreliable,45,GEOPOLITICS
 digi24.ro,26786,reliable,9179,GEOPOLITICS
 edupedu.ro,4925,reliable,70,GEOPOLITICS
-euronews.ro,127,reliable,5,GEOPOLITICS
+euronews.ro,126,reliable,5,GEOPOLITICS
 flux24.ro,3469,unreliable,1390,GEOPOLITICS
 g4media.ro,32415,reliable,7180,GEOPOLITICS
 gandeste.org,663,unreliable,247,GEOPOLITICS
@@ -125,7 +125,7 @@ zf.ro,1269,reliable,25,GEOPOLITICS
 ziare.com,44147,reliable,9283,GEOPOLITICS
 activenews.ro,6813,unreliable,677,SOCIAL
 adevarul.ro,29135,reliable,2794,SOCIAL
-agerpres.ro,406,reliable,46,SOCIAL
+agerpres.ro,403,reliable,46,SOCIAL
 biziday.ro,3095,reliable,87,SOCIAL
 comisarul.ro,8063,unreliable,716,SOCIAL
 context.ro,98,reliable,9,SOCIAL
@@ -133,7 +133,7 @@ criterii.ro,1928,unreliable,216,SOCIAL
 curentul.info,453,unreliable,50,SOCIAL
 digi24.ro,26786,reliable,1925,SOCIAL
 edupedu.ro,4925,reliable,3515,SOCIAL
-euronews.ro,127,reliable,35,SOCIAL
+euronews.ro,126,reliable,35,SOCIAL
 flux24.ro,3469,unreliable,144,SOCIAL
 g4media.ro,32415,reliable,2554,SOCIAL
 gandeste.org,663,unreliable,62,SOCIAL
@@ -156,7 +156,7 @@ zf.ro,1269,reliable,102,SOCIAL
 ziare.com,44147,reliable,2678,SOCIAL
 activenews.ro,6813,unreliable,225,SUVERANITATE_IDENTITATE
 adevarul.ro,29135,reliable,65,SUVERANITATE_IDENTITATE
-agerpres.ro,406,reliable,1,SUVERANITATE_IDENTITATE
+agerpres.ro,403,reliable,1,SUVERANITATE_IDENTITATE
 biziday.ro,3095,reliable,0,SUVERANITATE_IDENTITATE
 comisarul.ro,8063,unreliable,30,SUVERANITATE_IDENTITATE
 context.ro,98,reliable,0,SUVERANITATE_IDENTITATE
@@ -164,7 +164,7 @@ criterii.ro,1928,unreliable,21,SUVERANITATE_IDENTITATE
 curentul.info,453,unreliable,2,SUVERANITATE_IDENTITATE
 digi24.ro,26786,reliable,55,SUVERANITATE_IDENTITATE
 edupedu.ro,4925,reliable,5,SUVERANITATE_IDENTITATE
-euronews.ro,127,reliable,1,SUVERANITATE_IDENTITATE
+euronews.ro,126,reliable,1,SUVERANITATE_IDENTITATE
 flux24.ro,3469,unreliable,13,SUVERANITATE_IDENTITATE
 g4media.ro,32415,reliable,51,SUVERANITATE_IDENTITATE
 gandeste.org,663,unreliable,4,SUVERANITATE_IDENTITATE
@@ -187,7 +187,7 @@ zf.ro,1269,reliable,0,SUVERANITATE_IDENTITATE
 ziare.com,44147,reliable,32,SUVERANITATE_IDENTITATE
 activenews.ro,6813,unreliable,921,RELIGIE_VALORI
 adevarul.ro,29135,reliable,206,RELIGIE_VALORI
-agerpres.ro,406,reliable,4,RELIGIE_VALORI
+agerpres.ro,403,reliable,4,RELIGIE_VALORI
 biziday.ro,3095,reliable,3,RELIGIE_VALORI
 comisarul.ro,8063,unreliable,59,RELIGIE_VALORI
 context.ro,98,reliable,0,RELIGIE_VALORI
@@ -195,7 +195,7 @@ criterii.ro,1928,unreliable,24,RELIGIE_VALORI
 curentul.info,453,unreliable,0,RELIGIE_VALORI
 digi24.ro,26786,reliable,234,RELIGIE_VALORI
 edupedu.ro,4925,reliable,1,RELIGIE_VALORI
-euronews.ro,127,reliable,0,RELIGIE_VALORI
+euronews.ro,126,reliable,0,RELIGIE_VALORI
 flux24.ro,3469,unreliable,24,RELIGIE_VALORI
 g4media.ro,32415,reliable,172,RELIGIE_VALORI
 gandeste.org,663,unreliable,12,RELIGIE_VALORI
@@ -218,7 +218,7 @@ zf.ro,1269,reliable,1,RELIGIE_VALORI
 ziare.com,44147,reliable,186,RELIGIE_VALORI
 activenews.ro,6813,unreliable,276,INFORMATION_SCIENCE
 adevarul.ro,29135,reliable,791,INFORMATION_SCIENCE
-agerpres.ro,406,reliable,10,INFORMATION_SCIENCE
+agerpres.ro,403,reliable,10,INFORMATION_SCIENCE
 biziday.ro,3095,reliable,211,INFORMATION_SCIENCE
 comisarul.ro,8063,unreliable,284,INFORMATION_SCIENCE
 context.ro,98,reliable,14,INFORMATION_SCIENCE
@@ -226,7 +226,7 @@ criterii.ro,1928,unreliable,28,INFORMATION_SCIENCE
 curentul.info,453,unreliable,8,INFORMATION_SCIENCE
 digi24.ro,26786,reliable,868,INFORMATION_SCIENCE
 edupedu.ro,4925,reliable,213,INFORMATION_SCIENCE
-euronews.ro,127,reliable,21,INFORMATION_SCIENCE
+euronews.ro,126,reliable,21,INFORMATION_SCIENCE
 flux24.ro,3469,unreliable,67,INFORMATION_SCIENCE
 g4media.ro,32415,reliable,1423,INFORMATION_SCIENCE
 gandeste.org,663,unreliable,25,INFORMATION_SCIENCE
@@ -249,7 +249,7 @@ zf.ro,1269,reliable,62,INFORMATION_SCIENCE
 ziare.com,44147,reliable,2315,INFORMATION_SCIENCE
 activenews.ro,6813,unreliable,346,CULTURE_SPORT_LEISURE
 adevarul.ro,29135,reliable,4226,CULTURE_SPORT_LEISURE
-agerpres.ro,406,reliable,63,CULTURE_SPORT_LEISURE
+agerpres.ro,403,reliable,60,CULTURE_SPORT_LEISURE
 biziday.ro,3095,reliable,98,CULTURE_SPORT_LEISURE
 comisarul.ro,8063,unreliable,1330,CULTURE_SPORT_LEISURE
 context.ro,98,reliable,0,CULTURE_SPORT_LEISURE
@@ -257,7 +257,7 @@ criterii.ro,1928,unreliable,283,CULTURE_SPORT_LEISURE
 curentul.info,453,unreliable,14,CULTURE_SPORT_LEISURE
 digi24.ro,26786,reliable,1304,CULTURE_SPORT_LEISURE
 edupedu.ro,4925,reliable,116,CULTURE_SPORT_LEISURE
-euronews.ro,127,reliable,43,CULTURE_SPORT_LEISURE
+euronews.ro,126,reliable,42,CULTURE_SPORT_LEISURE
 flux24.ro,3469,unreliable,140,CULTURE_SPORT_LEISURE
 g4media.ro,32415,reliable,4763,CULTURE_SPORT_LEISURE
 gandeste.org,663,unreliable,9,CULTURE_SPORT_LEISURE
