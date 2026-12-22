@@ -15,7 +15,7 @@ Ana-Maria Luisa Mocanu, Ciprian-Octavian Truică, Elena-Simona Apostol
 
 Lists of unreliable sources label **outlets**, yet corpora built from them label every **article** with its outlet's
 label, so comparisons silently treat articles as replicates of their group. This repository contains the code of
-the paper, an outlet-level methodology for comparing groups of news outlets:
+the paper, an outlet-level methodology for comparing groups of news outlets: 
 
 1. **Two estimands.** The *pooled* difference (what a group publishes, weighted by volume) and the *typical-outlet*
    difference (whether the outlets that carry a label differ), and the condition under which they diverge.
