@@ -77,9 +77,10 @@ Every difference is *listed minus established* (the code calls the groups `unrel
 ## Setup
 
 The outlet-level statistics (estimands, tests, calibration, the simulation study) live in a separate library,
-[outletwise](https://github.com/DS4AI-UPB/outletwise), which this repository installs at a pinned version
-(`v0.1.0`), so the paper's results do not change when the library does. To work on both at once, install your
-local copy of the library after the steps below: `python -m pip install -e ../outletwise`.
+[outletwise](https://github.com/DS4AI-UPB/outletwise), which this repository installs from
+[PyPI](https://pypi.org/project/outletwise/) at a pinned version (`0.1.0`), so the paper's results do not change
+when the library does. To work on both at once, install your local copy of the library after the steps below:
+`python -m pip install -e ../outletwise`.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate

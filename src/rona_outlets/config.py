@@ -145,7 +145,7 @@ class Specification:
 class OutletTestSettings:
     permutations: int = 10_000
     bootstrap: int = 2000
-    exact: bool = False  # exact p of the studentized tests on the observed data (outletwise >= 0.2)
+    exact: bool = False  # exact p of the studentized tests on the observed data
 
 
 @dataclass(frozen=True)

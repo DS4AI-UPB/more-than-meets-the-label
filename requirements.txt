@@ -1,4 +1,4 @@
-outletwise @ git+https://github.com/DS4AI-UPB/outletwise@v0.1.0
+outletwise==0.1.0
 numpy>=1.26
 pandas>=2.1
 scipy>=1.11

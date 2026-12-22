@@ -79,7 +79,7 @@ def jackknife(
     for o in outlets:
         # an outlet below a measure's minimum volume is absent from that measure's counts: leaving it out is then a
         # no-op (the run repeats the full-sample test), as in the in-repo stats package that produced the results,
-        # whereas outletwise >= 0.3 raises on an unknown outlet
+        # whereas outletwise raises on an unknown outlet
         left = [(u, ms, c.without(o) if o in set(c.outlet) else c) for u, ms, c in items]
         runs.append(_tests(left, n_perm, seed, residual, exact).assign(left_out=o))
     runs = pd.concat(runs, ignore_index=True)

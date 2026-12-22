@@ -1,4 +1,4 @@
-outletwise @ git+https://github.com/DS4AI-UPB/outletwise@v0.1.0
+outletwise==0.1.0
 agreemint @ git+https://github.com/DS4AI-UPB/agreemint@d9bac73301a70a45567a6dd4441d15708b2fd92d
 numpy==2.5.4
 pandas==3.0.6
